@@ -1,0 +1,22 @@
+{
+  "title": "Branding",
+  "description": "Manage your brand settings.",
+  "updateSuccess": "Branding updated successfully.",
+  "enableTip": "You haven't enabled branding setting, click to continue.",
+  "loginPageLogo.title": "Login Page Logo",
+  "loginPageLogo.usageDescription": "Usage: Shown in the login page.",
+  "loginPageLogo.requirementsDescription": "Requirements: For best results, any width * 40px (PNG. 100 KB max size).",
+  "loginPageLogo.required": "You must upload a logo for the login page.",
+  "workspaceLogo.title": "Workspace Logo",
+  "workspaceLogo.usageDescription": "Usage: Shown in the top left corner of the workspace.",
+  "workspaceLogo.requirementsDescription": "Requirements: For best results, any width * 40px (PNG. 100 KB max size).",
+  "workspaceLogo.required": "You must upload a logo for the workspace.",
+  "favicon.title": "Favicon",
+  "favicon.usageDescription": "Usage: Shown in the address bar.",
+  "favicon.requirementsDescription": "Requirements: For best results, at least 32*32 px with a 1:1 aspect ratio (ICO. 100 KB max size).",
+  "favicon.required": "You must upload a favicon.",
+  "application.title": "Application Title",
+  "application.description": "Usage: Shown in browser tab and emails (50 max length).",
+  "application.required": "You must enter an application title.",
+  "application.maxLengthLimit": " The maximum length is 50 characters."
+}

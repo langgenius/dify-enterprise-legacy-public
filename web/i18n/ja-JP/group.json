@@ -1,0 +1,13 @@
+{
+  "manageButton": "グループ管理",
+  "manageDialog.title": "グループ管理",
+  "manageDialog.description": "グループを管理します",
+  "manageDialog.modifyTip": "更新に成功しました",
+  "manageDialog.createTip": "作成に成功しました",
+  "manageDialog.memberNotEmpty": "グループにメンバーがいるため、削除できません",
+  "deleteDialog.title": "グループを削除",
+  "deleteDialog.description": "このグループを削除してもよろしいですか？",
+  "deleteDialog.inputDelete": "[DELETE]と入力して削除を確認してください",
+  "deleteDialog.deleteTip": "削除に成功しました",
+  "joinedGroup": "参加中のグループ"
+}

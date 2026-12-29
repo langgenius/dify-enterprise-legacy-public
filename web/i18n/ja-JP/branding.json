@@ -1,0 +1,22 @@
+{
+  "title": "ブランディング",
+  "description": "ブランド設定を管理します。",
+  "updateSuccess": "ブランディングが正常に更新されました。",
+  "enableTip": "ブランディング設定は有効になっていません。続行するにはクリックしてください。",
+  "loginPageLogo.title": "ログインページのロゴ",
+  "loginPageLogo.usageDescription": "使用: ログインページに表示されます。",
+  "loginPageLogo.requirementsDescription": "要件: 最適な結果を得るには、幅は任意 x 40px（PNG. 最大サイズ100KB）。",
+  "loginPageLogo.required": "ログインページのロゴは必須です。",
+  "workspaceLogo.title": "ワークスペースロゴ",
+  "workspaceLogo.usageDescription": "使用: ワークスペースの左上に表示されます。",
+  "workspaceLogo.requirementsDescription": "要件: 最適な結果を得るには、幅は任意 x 40px（PNG. 最大サイズ100KB）。",
+  "workspaceLogo.required": "ワークスペースロゴは必須です。",
+  "favicon.title": "ファビコン",
+  "favicon.usageDescription": "使用: アドレスバーに表示されます。",
+  "favicon.requirementsDescription": "要件: 最適な結果を得るには、少なくとも32x32ピクセルで1:1のアスペクト比（ICO. 最大サイズ100KB）。",
+  "favicon.required": "ファビコンは必須です。",
+  "application.title": "アプリケーション名",
+  "application.description": "使用: ブラウザタブとメールに表示されます（最大50文字）。",
+  "application.required": "アプリケーション名は必須です。",
+  "application.maxLengthLimit": "アプリケーション名は最大50文字です。"
+}

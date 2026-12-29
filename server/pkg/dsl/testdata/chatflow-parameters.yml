@@ -1,0 +1,44 @@
+app:
+  mode: advanced-chat
+  name: chatflow-parameters
+workflow:
+  features:
+    file_upload:
+      enabled: true
+      allowed_file_types:
+        - image
+    opening_statement: How can I help?
+    suggested_questions:
+      - Where is my order?
+      - How do I cancel?
+    suggested_questions_after_answer:
+      enabled: true
+    speech_to_text:
+      enabled: true
+    text_to_speech:
+      enabled: true
+    retriever_resource:
+      enabled: true
+  conversation_variables:
+    - id: memo
+      name: memo
+      value_type: string
+      value: ""
+  graph:
+    nodes:
+      - id: start
+        data:
+          type: start
+          variables:
+            - variable: customer_name
+              label: Customer name
+              type: text-input
+              required: true
+              max_length: 48
+              default: ""
+      - id: llm
+        data:
+          type: llm
+      - id: answer
+        data:
+          type: answer

@@ -1,0 +1,235 @@
+# Generated with protoc-gen-openapi
+# https://github.com/google/gnostic/tree/master/cmd/protoc-gen-openapi
+
+openapi: 3.0.3
+info:
+    title: ""
+    version: 0.0.1
+paths:
+    /v1/healthz:
+        get:
+            tags:
+                - SandboxHealthService
+            operationId: SandboxHealthService_Healthz
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.sandbox_gateway.HealthzReply'
+    /v1/home-snapshots/**:
+        delete:
+            tags:
+                - SandboxService
+            description: DeleteHomeSnapshot removes a snapshot's stored artifacts. Idempotent.
+            operationId: SandboxService_DeleteHomeSnapshot
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /v1/sandboxes:
+        get:
+            tags:
+                - SandboxService
+            description: |-
+                ListSandboxes lists published hot Claims in the managed namespace and,
+                 when include_suspended is true, merges unexpired suspended sandboxes.
+            operationId: SandboxService_ListSandboxes
+            parameters:
+                - name: includeSuspended
+                  in: query
+                  description: |-
+                    When true, merges unexpired Suspended sandboxes from the cold index with
+                     published hot Claims. Defaults to false (hot Claims only).
+                  schema:
+                    type: boolean
+                - name: tenantId
+                  in: query
+                  description: Optional filter matching sandboxes belonging to this tenant_id.
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.sandbox_gateway.ListSandboxesReply'
+        post:
+            tags:
+                - SandboxService
+            description: CreateSandbox provisions a new sandbox from the warm pool.
+            operationId: SandboxService_CreateSandbox
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.sandbox_gateway.CreateSandboxRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.sandbox_gateway.CreateSandboxReply'
+    /v1/sandboxes/{sandboxId}:
+        get:
+            tags:
+                - SandboxService
+            description: GetSandbox returns the status of a hot or suspended sandbox.
+            operationId: SandboxService_GetSandbox
+            parameters:
+                - name: sandboxId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.sandbox_gateway.GetSandboxReply'
+        delete:
+            tags:
+                - SandboxService
+            description: |-
+                DeleteSandbox removes the Claim and all cold archive objects for the
+                 sandbox ID. Repeating a deletion succeeds when both are already absent.
+            operationId: SandboxService_DeleteSandbox
+            parameters:
+                - name: sandboxId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /v1/sandboxes/{sandboxId}/home-snapshots:
+        post:
+            tags:
+                - SandboxService
+            description: |-
+                CreateHomeSnapshot wakes a suspended sandbox before saving its Home as
+                 an immutable snapshot.
+            operationId: SandboxService_CreateHomeSnapshot
+            parameters:
+                - name: sandboxId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.sandbox_gateway.CreateHomeSnapshotRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.sandbox_gateway.CreateHomeSnapshotReply'
+components:
+    schemas:
+        dify.enterprise.api.sandbox_gateway.CreateHomeSnapshotReply:
+            type: object
+            properties:
+                snapshotRef:
+                    type: string
+        dify.enterprise.api.sandbox_gateway.CreateHomeSnapshotRequest:
+            type: object
+            properties:
+                sandboxId:
+                    type: string
+                tenantId:
+                    type: string
+                agentId:
+                    type: string
+                homeSnapshotId:
+                    type: string
+        dify.enterprise.api.sandbox_gateway.CreateSandboxReply:
+            type: object
+            properties:
+                sandboxId:
+                    type: string
+                status:
+                    type: string
+        dify.enterprise.api.sandbox_gateway.CreateSandboxRequest:
+            type: object
+            properties:
+                tenantId:
+                    type: string
+                    description: 'Optional: identifier for the caller (tenant/agent)'
+                template:
+                    type: string
+                    description: |-
+                        Optional: template to provision from. If empty, the gateway's default
+                         template is used. The template is mapped to a warm pool internally.
+                homeSnapshotRef:
+                    type: string
+                    description: |-
+                        Optional: initialize the sandbox Home from this exact immutable snapshot.
+                         Fails (never falls back) when the snapshot is unavailable.
+        dify.enterprise.api.sandbox_gateway.GetSandboxReply:
+            type: object
+            properties:
+                sandbox:
+                    $ref: '#/components/schemas/dify.enterprise.api.sandbox_gateway.SandboxInfo'
+        dify.enterprise.api.sandbox_gateway.HealthzReply:
+            type: object
+            properties:
+                status:
+                    type: string
+        dify.enterprise.api.sandbox_gateway.ListSandboxesReply:
+            type: object
+            properties:
+                sandboxes:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.sandbox_gateway.SandboxInfo'
+        dify.enterprise.api.sandbox_gateway.SandboxInfo:
+            type: object
+            properties:
+                sandboxId:
+                    type: string
+                    description: |-
+                        Stable sandbox ID across suspension and resume. Legacy IDs use the
+                         original SandboxClaim name.
+                status:
+                    type: string
+                    description: Pending, Running, Terminated, or Suspended.
+                sandboxName:
+                    type: string
+                    description: sandbox_name is the underlying Sandbox resource name (may differ from id).
+                warmPool:
+                    type: string
+                    description: warm_pool is the warm pool the claim was checked out from.
+                podIps:
+                    type: array
+                    items:
+                        type: string
+                    description: pod_ips are the IPs of the backing pod.
+                tenantId:
+                    type: string
+                    description: tenant_id is the owning tenant identifier recorded on the sandbox.
+                template:
+                    type: string
+                    description: template is the resolved sandbox template name.
+            description: |-
+                SandboxInfo describes a logical sandbox and its backing runtime, when
+                 present.
+tags:
+    - name: SandboxHealthService
+      description: SandboxHealthService provides health check.
+    - name: SandboxService
+      description: |-
+        SandboxService provides the control-plane API for sandbox lifecycle.
+         Called by dify-api to create/delete sandboxes.

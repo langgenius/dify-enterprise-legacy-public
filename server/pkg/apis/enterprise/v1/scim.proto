@@ -1,0 +1,58 @@
+syntax = "proto3";
+package dify.enterprise.api.enterprise;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/enterprise/v1;v1";
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+
+service SCIMProvisioning {
+  rpc CreateBearerToken(google.protobuf.Empty)
+      returns (CreateBearerTokenResponse) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/scim/token"
+      body: "*"
+    };
+  }
+
+  rpc GetBearerToken(google.protobuf.Empty) returns (GetBearerTokenResponse) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/scim/token"
+    };
+  }
+
+  rpc DeleteBearerToken(google.protobuf.Empty) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      delete: "/v1/dashboard/api/scim/token"
+    };
+  }
+
+  rpc GetSettings(google.protobuf.Empty) returns (ScimSettings) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/scim/settings"
+    };
+  }
+
+  rpc UpdateSettings(ScimSettings) returns (ScimSettings) {
+    option (google.api.http) = {
+      put: "/v1/dashboard/api/scim/settings"
+      body: "*"
+    };
+  }
+}
+
+message ScimSettings {
+  // Indicates whether SCIM synchronization is enabled
+  bool enabled = 1;
+  // last sync time
+  google.protobuf.Timestamp last_sync_time = 2;
+}
+
+message CreateBearerTokenResponse {
+  string token = 1;
+}
+
+message GetBearerTokenResponse {
+  string masked_token = 1;
+}

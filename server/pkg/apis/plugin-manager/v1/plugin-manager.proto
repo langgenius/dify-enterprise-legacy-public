@@ -1,0 +1,1120 @@
+syntax = "proto3";
+package dify.enterprise.api.plugin_manager;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/plugin-manager/v1;v1";
+
+import "google/api/annotations.proto";
+import "google/api/httpbody.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/struct.proto";
+import "validate/validate.proto";
+import "pagination/pagination.proto";
+import "v1/plugin-manager-common.proto";
+import "v1/plugin-instance.proto";
+
+service PluginManagerTelemetry {
+  rpc Healthz(google.protobuf.Empty) returns (HealthzReply) {
+    option (google.api.http) = {
+      get: "/v1/healthz",
+    };
+  }
+}
+
+message HealthzReply {
+  string message = 1;
+  string status = 2;
+}
+
+service PluginManagerCredential {
+  rpc CreateCredential(CreateCredentialRequest)
+      returns (CreateCredentialReply) {
+    option (google.api.http) = {
+      post: "/v1/plugin-manager/credentials",
+      body: "*"
+    };
+  }
+
+  rpc ListCredentials(ListCredentialsRequest) returns (ListCredentialsReply) {
+    option (google.api.http) = {
+      get: "/v1/plugin-manager/credentials",
+    };
+  }
+
+  rpc GetCredential(GetCredentialRequest) returns (GetCredentialReply) {
+    option (google.api.http) = {
+      get: "/v1/plugin-manager/credentials/{id}",
+    };
+  }
+
+  rpc UpdateCredential(UpdateCredentialRequest)
+      returns (UpdateCredentialReply) {
+    option (google.api.http) = {
+      put: "/v1/plugin-manager/credentials/{id}",
+      body: "*"
+    };
+  }
+
+  rpc DeleteCredential(DeleteCredentialRequest)
+      returns (DeleteCredentialReply) {
+    option (google.api.http) = {
+      delete: "/v1/plugin-manager/credentials/{id}",
+      body: "*"
+    };
+  }
+
+  rpc DeleteCredentialWithUsageCheck(DeleteCredentialWithUsageCheckRequest)
+      returns (DeleteCredentialWithUsageCheckReply) {
+    option (google.api.http) = {
+      post: "/v1/plugin-manager/credentials/delete-with-usage-check",
+      body: "*"
+    };
+  }
+
+  rpc GetAllUsedWorkspaceAndWorkflows(GetAllUsedWorkspaceAndWorkflowsRequest)
+      returns (GetAllUsedWorkspaceAndWorkflowsReply) {
+    option (google.api.http) = {
+      get: "/v1/plugin-manager/credentials/get-all-used-workspace-and-workflows",
+    };
+  }
+
+  rpc SyncCredentialForNewWorkspace(SyncCredentialForNewWorkspaceRequest)
+      returns (SyncCredentialForNewWorkspaceReply) {
+    option (google.api.http) = {
+      post: "/v1/plugin-manager/credentials/sync-for-new-workspace",
+      body: "*"
+    };
+  }
+
+  rpc DeleteAllCredentialForWorkspace(DeleteAllCredentialForWorkspaceRequest)
+      returns (DeleteAllCredentialForWorkspaceReply) {
+    option (google.api.http) = {
+      delete: "/v1/plugin-manager/credentials/delete-all-for-workspace",
+      body: "*"
+    };
+  }
+}
+
+message DeleteAllCredentialForWorkspaceRequest {
+  string workspace_id = 1;
+}
+
+message DeleteAllCredentialForWorkspaceReply {
+  string message = 1;
+}
+
+message SyncCredentialForNewWorkspaceRequest {
+  string workspace_id = 1;
+}
+
+message SyncCredentialForNewWorkspaceReply {
+  string message = 1;
+}
+
+message GetAllUsedWorkspaceAndWorkflowsRequest {
+  CredentialType type = 1;
+}
+
+message GetAllUsedWorkspaceAndWorkflowsReply {
+  repeated DeleteCredentialWithUsageCheckReplyItem items = 1;
+}
+
+message DeleteCredentialWithUsageCheckRequest {
+  string id = 1;
+}
+
+message Workflow {
+  string app_id = 4;
+  string app_icon = 5;
+  string app_name = 6;
+  string app_icon_background = 7;
+  string type = 8;
+}
+
+message DeleteCredentialWithUsageCheckReplyItem {
+  string credential_id = 1;
+  string credential_name = 2;
+  string provider_name = 3;
+  string provider_version = 4;
+  string provider_id = 5;
+  Workspace workspace = 6;
+  repeated Workflow workflows = 7;
+  GeneralModel general_model = 8;
+  string customer_model_name = 9;
+  bool is_default = 10;
+}
+
+message DeleteCredentialWithUsageCheckReply {
+  repeated DeleteCredentialWithUsageCheckReplyItem items = 1;
+}
+
+enum GeneralModel {
+  GENERAL_MODEL_UNSPECIFIED = 0;
+  GENERAL_MODEL_GENERAL = 1;
+  GENERAL_MODEL_CUSTOMER = 2;
+}
+
+enum CredentialType {
+  CREDENTIAL_TYPE_MODEL = 0;
+  CREDENTIAL_TYPE_PLUGIN = 1;
+  CREDENTIAL_TYPE_ALL = 2;
+}
+
+message CreateCredentialRequest {
+  string display_name = 1;
+  string plugin_name = 2;
+  string plugin_version = 3;
+  string plugin_id = 4;
+  google.protobuf.Struct plugin_args = 5;
+  GeneralModel general_model = 6;
+  google.protobuf.Struct custom_model_args = 7;
+  CredentialType type = 9;
+  string customer_model_name = 10;
+  string customer_model_type = 11;
+}
+
+message CreateCredentialReply {
+  string id = 1;
+  string display_name = 2;
+  string plugin_name = 3;
+  string plugin_version = 4;
+  string plugin_id = 5;
+  google.protobuf.Struct plugin_args = 6;
+  GeneralModel general_model = 7;
+  google.protobuf.Struct custom_model_args = 8;
+  CredentialType type = 10;
+  string customer_model_name = 11;
+  string customer_model_type = 12;
+}
+
+message ListCredentialsRequest {
+  string search = 1;
+  CredentialType type = 2;
+  int32 page_number = 3 [(validate.rules).int32 = { gte: 1 }];
+  int32 results_per_page = 4 [(validate.rules).int32 = { gte: 1, lte: 100 }];
+  bool reverse = 5;
+}
+
+message ListCredentialItem {
+  string id = 1;
+  string display_name = 2;
+  string plugin_name = 3;
+  string plugin_version = 4;
+  string plugin_id = 5;
+  google.protobuf.Timestamp created_at = 6;
+  google.protobuf.Timestamp updated_at = 7;
+  repeated Workspace allocate_workspaces = 8;
+  repeated Workspace used_workspaces = 9;
+  string customer_model_name = 10;
+  string customer_model_type = 11;
+  bool is_all_tenant = 12;
+}
+
+message ListCredentialGroupByPluginItem {
+  string plugin_id = 1;
+  string plugin_name = 2;
+  string plugin_icon = 3;
+  string plugin_icon_dark = 4;
+  repeated ListCredentialItem credentials = 5;
+}
+
+message ListCredentialsReply {
+  repeated ListCredentialGroupByPluginItem items = 1;
+  pagination.Pagination pagination = 2;
+}
+
+message GetCredentialRequest {
+  string id = 1;
+}
+
+message GetCredentialReply {
+  string id = 1;
+  string display_name = 2;
+  string plugin_name = 3;
+  string plugin_version = 4;
+  string plugin_id = 5;
+  string plugin_icon = 6;
+  string plugin_icon_dark = 7;
+  google.protobuf.Struct plugin_args = 8;
+  GeneralModel general_model = 9;
+  google.protobuf.Struct custom_model_args = 10;
+  CredentialType type = 11;
+  string customer_model_name = 12;
+  string customer_model_type = 13;
+  bool is_all_tenant = 14;
+}
+
+message UpdateCredentialRequest {
+  string id = 1;
+  string display_name = 2;
+  string plugin_name = 3;
+  string plugin_version = 4;
+  string plugin_id = 5;
+  google.protobuf.Struct plugin_args = 6;
+  GeneralModel general_model = 7;
+  google.protobuf.Struct custom_model_args = 8;
+  string customer_model_name = 9;
+  string customer_model_type = 10;
+}
+
+message UpdateCredentialReply {
+  string id = 1;
+  string display_name = 2;
+  string plugin_name = 3;
+  string plugin_version = 4;
+  string plugin_id = 5;
+  google.protobuf.Struct plugin_args = 6;
+  GeneralModel general_model = 7;
+  google.protobuf.Struct custom_model_args = 8;
+  string customer_model_name = 9;
+  string customer_model_type = 10;
+}
+
+message DeleteCredentialRequest {
+  string id = 1;
+}
+
+message DeleteCredentialReply {
+  string id = 1;
+}
+
+service PluginManagerCredentialTenantJoin {
+  rpc CreateCredentialTenantJoin(CreateCredentialTenantJoinRequest)
+      returns (CreateCredentialTenantJoinReply) {
+    option (google.api.http) = {
+      post: "/v1/plugin-manager/credential-tenant-joins",
+      body: "*"
+    };
+  }
+
+  rpc ListCredentialTenantJoins(ListCredentialTenantJoinsRequest)
+      returns (ListCredentialTenantJoinsReply) {
+    option (google.api.http) = {
+      get: "/v1/plugin-manager/credential-tenant-joins",
+    };
+  }
+
+  rpc BatchCreateCredentialTenantJoins(BatchCreateCredentialTenantJoinsRequest)
+      returns (BatchCreateCredentialTenantJoinsReply) {
+    option (google.api.http) = {
+      post: "/v1/plugin-manager/credential-tenant-joins/batch-create",
+      body: "*"
+    };
+  }
+
+  rpc DeleteCredentialTenantJoin(DeleteCredentialTenantJoinRequest)
+      returns (DeleteCredentialTenantJoinReply) {
+    option (google.api.http) = {
+      delete: "/v1/plugin-manager/credential-tenant-joins/{id}",
+      body: "*"
+    };
+  }
+
+  rpc BatchDeleteCredentialTenantJoins(BatchDeleteCredentialTenantJoinsRequest)
+      returns (BatchDeleteCredentialTenantJoinsReply) {
+    option (google.api.http) = {
+      delete: "/v1/plugin-manager/credential-tenant-joins",
+      body: "*"
+    };
+  }
+
+  rpc GetWorkspaceList(ListWorkSpacesReq) returns (ListWorkspacesReply) {
+    option (google.api.http) = {
+      get: "/v1/plugin-manager/workspaces/list",
+    };
+  }
+
+  rpc DeleteCredentialTenantJoinsWithUsageCheck(
+      DeleteCredentialTenantJoinsWithUsageCheckRequest)
+      returns (DeleteCredentialTenantJoinsWithUsageCheckReply) {
+    option (google.api.http) = {
+      post: "/v1/plugin-manager/credential-tenant-joins/delete-with-usage-check",
+      body: "*"
+    };
+  }
+
+  rpc OperateCredentialTenantJoins(OperateCredentialTenantJoinsRequest)
+      returns (OperateCredentialTenantJoinsReply) {
+    option (google.api.http) = {
+      post: "/v1/plugin-manager/credential-tenant-joins/operate",
+      body: "*"
+    };
+  }
+}
+
+message OperateCredentialTenantJoinsRequest {
+  string credential_id = 1;
+  bool is_all = 2;
+  repeated string batch_delete_ids = 3;
+  repeated CreateCredentialTenantJoinRequest
+      batch_create_credential_tenant_joins = 4;
+}
+
+message OperateCredentialTenantJoinsReply {
+  string message = 1;
+}
+
+message BatchDeleteCredentialTenantJoinsRequest {
+  repeated string ids = 1;
+}
+
+message BatchDeleteCredentialTenantJoinsReplyItem {
+  string message = 1;
+}
+
+message BatchDeleteCredentialTenantJoinsReply {
+  string message = 1;
+}
+
+message DeleteCredentialTenantJoinsWithUsageCheckRequest {
+  repeated string ids = 1;
+}
+
+message DeleteCredentialTenantJoinsWithUsageCheckReply {
+  repeated DeleteCredentialWithUsageCheckReplyItem items = 1;
+}
+
+message CreateCredentialTenantJoinRequest {
+  string display_name = 1;
+  string allocated_tenant = 2;
+  string credential_id = 3;
+}
+
+message CreateCredentialTenantJoinReply {
+  string id = 1;
+}
+
+message ListCredentialTenantJoinsRequest {
+  string credential_id = 1;
+}
+
+message ListCredentialTenantJoinItem {
+  string id = 1;
+  string display_name = 2;
+  string allocated_tenant = 3;
+  string tenant_name = 4;
+  Workspace workspace = 6;
+}
+
+message ListCredentialTenantJoinsReply {
+  repeated ListCredentialTenantJoinItem credential_tenant_joins = 1;
+}
+
+message BatchCreateCredentialTenantJoinsRequest {
+  bool is_all = 1;
+  string credential_id = 2;
+  repeated CreateCredentialTenantJoinRequest credential_tenant_joins = 3;
+}
+
+message BatchCreateCredentialTenantJoinsReply {
+  string message = 1;
+}
+
+message DeleteCredentialTenantJoinRequest {
+  string id = 1;
+}
+
+message DeleteCredentialTenantJoinReply {
+  string id = 1;
+}
+
+message ListWorkSpacesReq {
+  string name = 1;
+  string status = 2;
+  string workspace_id = 3;
+  int32 page_number = 4 [(validate.rules).int32 = { gte: 1 }];
+  int32 results_per_page = 5 [(validate.rules).int32 = { gte: 1, lte: 100 }];
+  bool reverse = 6;
+}
+
+message Workspace {
+  string id = 1;
+  string name = 2;
+  string status = 3;
+  google.protobuf.Timestamp created_at = 4;
+  WorkspaceOwner owner = 5;
+}
+
+message WorkspaceOwner {
+  string email = 1;
+  string name = 2;
+  string id = 3;
+}
+
+message ListWorkspacesReply {
+  repeated Workspace data = 1;
+  pagination.Pagination pagination = 2;
+}
+
+service PluginManagerCredentialPolicy {
+  rpc CreateCredentialPolicy(CreateCredentialPolicyRequest)
+      returns (CreateCredentialPolicyReply) {
+    option (google.api.http) = {
+      post: "/v1/plugin-manager/credential-policies",
+      body: "*"
+    };
+  }
+
+  rpc GetCredentialPolicy(google.protobuf.Empty)
+      returns (GetCredentialPolicyReply) {
+    option (google.api.http) = {
+      get: "/v1/plugin-manager/credential-policies",
+    };
+  }
+
+  rpc UpdateCredentialPolicy(UpdateCredentialPolicyRequest)
+      returns (UpdateCredentialPolicyReply) {
+    option (google.api.http) = {
+      put: "/v1/plugin-manager/credential-policies",
+      body: "*"
+    };
+  }
+
+  rpc DeleteCredentialPolicy(DeleteCredentialPolicyRequest)
+      returns (DeleteCredentialPolicyReply) {
+    option (google.api.http) = {
+      delete: "/v1/plugin-manager/credential-policies/{id}",
+      body: "*"
+    };
+  }
+
+  rpc CheckCredentialPolicy(CheckCredentialPolicyRequest)
+      returns (CheckCredentialPolicyReply) {
+    option (google.api.http) = {
+      post: "/v1/plugin-manager/credential-policies/check",
+      body: "*"
+    };
+  }
+}
+
+message CheckCredentialPolicyRequest {
+  bool allow_tools_use_custom_token = 2;
+  repeated string except_tool_plugins = 3;
+  bool allow_models_use_custom_token = 4;
+  repeated string except_model_plugins = 5;
+  CredentialType type = 6;
+}
+
+message CheckCredentialPolicyReply {
+  int32 usage_count = 1;
+  repeated CheckCredentialPolicyReplyItem items = 3;
+}
+
+message CheckCredentialPolicyReplyItem {
+  string credential_id = 1;
+  string credential_name = 2;
+  string provider_name = 3;
+  string provider_version = 4;
+  string provider_id = 5;
+  Workspace workspace = 6;
+  Workflow workflow = 7;
+  GeneralModel general_model = 8;
+  string customer_model_name = 9;
+  bool is_default = 10;
+}
+
+message CreateCredentialPolicyRequest {
+  bool allow_tools_use_custom_token = 1;
+  repeated string except_tool_plugins = 2;
+  bool allow_models_use_custom_token = 3;
+  repeated string except_model_plugins = 4;
+}
+
+message CreateCredentialPolicyReply {
+  string id = 1;
+}
+
+message GetCredentialPolicyRequest {
+  string id = 1;
+}
+
+message GetCredentialPolicyReply {
+  string id = 1;
+  bool allow_tools_use_custom_token = 2;
+  repeated ExceptPlugin except_tool_plugins = 3;
+  bool allow_models_use_custom_token = 4;
+  repeated ExceptPlugin except_model_plugins = 5;
+  google.protobuf.Timestamp created_at = 6;
+  google.protobuf.Timestamp updated_at = 7;
+}
+
+message ExceptPlugin {
+  string plugin_id = 1;
+  string plugin_name = 2;
+  string plugin_icon = 3;
+  string plugin_icon_dark = 4;
+}
+
+message UpdateCredentialPolicyRequest {
+  bool allow_tools_use_custom_token = 2;
+  repeated string except_tool_plugins = 3;
+  bool allow_models_use_custom_token = 4;
+  repeated string except_model_plugins = 5;
+  CredentialType type = 6;
+}
+
+message UpdateCredentialPolicyReply {
+  string id = 1;
+  bool allow_tools_use_custom_token = 2;
+  repeated string except_tool_plugins = 3;
+  bool allow_models_use_custom_token = 4;
+  repeated string except_model_plugins = 5;
+  google.protobuf.Timestamp created_at = 6;
+  google.protobuf.Timestamp updated_at = 7;
+}
+
+message DeleteCredentialPolicyRequest {
+  string id = 1;
+}
+
+message DeleteCredentialPolicyReply {
+  string id = 1;
+}
+
+service InstalledPlugin {
+  rpc ListInstalledModels(ListInstalledModelsRequest)
+      returns (ListInstalledModelsReply) {
+    option (google.api.http) = {
+      get: "/v1/plugin-manager/installed-plugins/models"
+    };
+  }
+
+  rpc ListInstalledTools(ListInstalledToolsRequest)
+      returns (ListInstalledToolsReply) {
+    option (google.api.http) = {
+      get: "/v1/plugin-manager/installed-plugins/tools"
+    };
+  }
+
+  rpc GetInstalledModel(GetInstalledModelRequest)
+      returns (GetInstalledModelReply) {
+    option (google.api.http) = {
+      get: "/v1/plugin-manager/installed-plugins/model/{plugin_id=**}"
+    };
+  }
+
+  rpc GetInstalledTool(GetInstalledToolRequest)
+      returns (GetInstalledToolReply) {
+    option (google.api.http) = {
+      get: "/v1/plugin-manager/installed-plugins/tool/{plugin_id=**}"
+    };
+  }
+
+  rpc GetInstalledPluginIcon(GetInstalledPluginIconRequest)
+      returns (google.api.HttpBody) {
+    option (google.api.http) = {
+      get: "/v1/plugin-manager/installed-plugins/icon/{icon}"
+    };
+  }
+}
+
+message GetInstalledPluginIconRequest {
+  string icon = 1;
+}
+
+message ListInstalledModelsRequest {
+  string keyword = 1;
+  int32 page_number = 2 [(validate.rules).int32 = { gte: 1 }];
+  int32 results_per_page = 3 [(validate.rules).int32 = { gte: 1, lte: 100 }];
+}
+
+message ListInstalledToolsRequest {
+  string keyword = 1;
+  int32 page_number = 2 [(validate.rules).int32 = { gte: 1 }];
+  int32 results_per_page = 3 [(validate.rules).int32 = { gte: 1, lte: 100 }];
+}
+
+// message PluginDeclaration {
+//   string version = 1;
+//   string type = 2;
+//   string author = 3;
+//   string name = 4;
+//   google.protobuf.Struct label = 5;
+//   google.protobuf.Struct description = 6;
+//   string icon = 7;
+//   google.protobuf.Struct resource = 8;
+//   google.protobuf.Struct plugins = 9;
+//   google.protobuf.Struct meta = 10;
+//   repeated string tags = 11;
+//   string created_at = 12;
+//   bool verified = 13;
+//   google.protobuf.Struct model = 14;
+// }
+
+// message PluginInstallation {
+//   string id = 1;
+//   string name = 2;
+//   string plugin_id = 3;
+//   string tenant_id = 4;
+//   string plugin_unique_identifier = 5;
+//   int32 endpoints_active = 6;
+//   int32 endpoints_setups = 7;
+//   string installation_id = 8;
+//   PluginDeclaration declaration = 9;
+//   string created_at = 10;
+//   string updated_at = 11;
+//   string source = 12;
+//   string checksum = 13;
+//   google.protobuf.Struct meta = 14;
+// }
+
+message ListInstalledPluginItem {
+  string plugin_id = 1;
+  string author = 2;
+  string name = 3;
+  google.protobuf.Struct label = 4;
+  string icon = 5;
+  string icon_dark = 6;
+}
+
+message ListInstalledModelsReply {
+  repeated ListInstalledPluginItem data = 1;
+  pagination.Pagination pagination = 2;
+}
+
+message ListInstalledToolsReply {
+  repeated ListInstalledPluginItem data = 1;
+  pagination.Pagination pagination = 2;
+}
+
+message GetInstalledModelRequest {
+  string plugin_id = 1;
+}
+
+message GetInstalledToolRequest {
+  string plugin_id = 1;
+}
+
+message GetInstalledModelItem {
+  string plugin_id = 1;
+  string provider_name = 2;
+  string version = 3;
+  google.protobuf.Value provider_credential_schema = 4;
+  google.protobuf.Value model_credential_schema = 5;
+  google.protobuf.Value models = 6;
+  google.protobuf.Value supported_model_types = 7;
+  google.protobuf.Value help = 8;
+  string icon = 9;
+  string icon_dark = 10;
+  string plugin_unique_identifier = 11;
+}
+
+message GetInstalledToolItem {
+  string plugin_id = 1;
+  string provider_name = 2;
+  string version = 3;
+  google.protobuf.Value credentials_schema = 4;
+  google.protobuf.Value oauth_schema = 5;
+  string icon = 6;
+  string icon_dark = 7;
+}
+
+message GetInstalledModelReply {
+  repeated GetInstalledModelItem data = 1;
+}
+
+message GetInstalledToolReply {
+  repeated GetInstalledToolItem data = 1;
+}
+
+service PluginManagerPlugin {
+  // List installed plugins
+  rpc ListPlugins(ListPluginsRequest) returns (ListPluginsReply) {
+    option (google.api.http) = {
+      get: "/v1/plugin-manager/plugins"
+    };
+  }
+
+  // List installed plugin ids
+  // each plugin id contains multiple versions
+  rpc ListPluginIds(ListPluginIdsRequest) returns (ListPluginIdsReply) {
+    option (google.api.http) = {
+      get: "/v1/plugin-manager/plugins/ids"
+    };
+  }
+
+  // Apply plugin to tenants
+  // If the plugin is already installed with an older version, it will be
+  // upgraded to the latest version Plugins will be uninstalled fromtenants that
+  // already installed the plugin but is not declared in the request
+  rpc ApplyPlugin(ApplyPluginRequest) returns (ApplyPluginReply) {
+    option (google.api.http) = {
+      post: "/v1/plugin-manager/plugins/apply",
+      body: "*"
+    };
+  }
+
+  // install plugin runtime and allocate to tenants
+  rpc InstallPlugin(InstallPluginRequest) returns (InstallPluginReply) {
+    option (google.api.http) = {
+      post: "/v1/plugin-manager/plugins/install",
+      body: "*"
+    };
+  }
+
+  // uninstall plugin and runtime from all tenants
+  rpc UninstallPlugin(dify.enterprise.api.plugin_manager.PluginSimpleRequest)
+      returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/v1/plugin-manager/plugins/uninstall",
+      body: "*"
+    };
+  }
+
+  // List installed workspaces by plugin unique identifier
+  rpc ListInstalledWorkspaces(
+      dify.enterprise.api.plugin_manager.PluginSimpleRequest)
+      returns (ListInstalledWorkspacesReply) {
+    option (google.api.http) = {
+      get: "/v1/plugin-manager/plugins/installed-workspaces"
+    };
+  }
+
+  // List installed workspaces by plugin id
+  rpc ListInstalledWorkspacesByPluginId(PluginTypeSimpleRequest)
+      returns (ListInstalledWorkspacesReply) {
+    option (google.api.http) = {
+      get: "/v1/plugin-manager/plugins/types/installed-workspaces"
+    };
+  }
+
+  // List workspaces and workflows that are using given plugin
+  rpc ListInstalledWorkspacesAndWorkflows(
+      dify.enterprise.api.plugin_manager.PluginSimpleRequest)
+      returns (PluginWorkspaceAndWorkflowsReply) {
+    option (google.api.http) = {
+      get: "/v1/plugin-manager/plugins/installed-workspaces-and-workflows"
+    };
+  }
+
+  rpc ListUsedWorkflows(ListUsedWorkflowsRequest)
+      returns (ListUsedWorkflowsReply) {
+    option (google.api.http) = {
+      get: "/v1/plugin-manager/plugins/used-workflows"
+    };
+  }
+
+  rpc GetPluginId(dify.enterprise.api.plugin_manager.PluginIdSimpleRequest)
+      returns (PluginTypeItem) {
+    option (google.api.http) = {
+      get: "/v1/plugin-manager/plugins/types/{plugin_id=**}"
+    };
+  }
+
+  rpc UninstallAllPluginsForTenant(UninstallAllPluginsForTenantRequest)
+      returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      delete: "/v1/plugin-manager/plugins/tenants/{tenant_id=**}"
+    };
+  }
+
+  rpc SetPluginAllWorkspacePolicy(SetPluginAllWorkspacePolicyRequest)
+      returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      put: "/v1/plugin-manager/plugins/all-workspace-policy",
+      body: "*"
+    };
+  }
+}
+
+message ListUsedWorkflowsRequest {
+  string plugin_unique_identifier = 1;
+  string tenant_id = 2;
+}
+
+message ListUsedWorkflowsReply {
+  repeated Workflow data = 1;
+}
+
+message UninstallAllPluginsForTenantRequest {
+  string tenant_id = 1;
+}
+message ListInstalledWorkspacesReply {
+  repeated ListInstalledWorkspaceItem data = 1;
+}
+
+message ListInstalledWorkspaceItem {
+  string id = 1;
+  string name = 2;
+  WorkspaceOwner owner = 3;
+  string installed_version = 4;
+  string installed_plugin_unique_identifier = 5;
+}
+
+service PluginInstallTask {
+  rpc ListPluginInstallTasks(ListInstallTasksRequest)
+      returns (ListInstallTasksReply) {
+    option (google.api.http) = {
+      get: "/v1/plugin-manager/install-tasks"
+    };
+  }
+
+  rpc GetPluginInstallTaskLogs(GetInstallTaskLogsRequest)
+      returns (GetInstallTaskLogsReply) {
+    option (google.api.http) = {
+      get: "/v1/plugin-manager/install-tasks/{id}/logs"
+    };
+  }
+
+  rpc CleanUpPluginInstallTask(google.protobuf.Empty)
+      returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      delete: "/v1/plugin-manager/install-tasks/cleanup"
+    };
+  }
+
+  rpc DeleteInstallTask(DeleteInstallTaskRequest)
+      returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      delete: "/v1/plugin-manager/install-tasks/{id}"
+    };
+  }
+}
+
+message DeleteInstallTaskRequest {
+  string id = 1;
+}
+
+message GetInstallTaskLogsRequest {
+  string id = 1;
+}
+
+message GetInstallTaskLogsReply {
+  string logs = 1;
+}
+
+message PluginTypeSimpleRequest {
+  string plugin_id = 1;
+}
+
+message PluginUpgradeItem {
+  string original_plugin_unique_identifier = 1;
+  string tenant_id = 2;
+}
+message InstallPluginRequest {
+  // full identifier with hash
+  // for example
+  // yzddmr6/chatflow_invoker:0.0.4@0ce8b043c62cf5dd1c82e28c23658e2f0068cf9e1404ae9ad80c3f345917cc43
+  string plugin_unique_identifier = 1;
+  // can be marketplace or package
+  string source = 2;
+}
+
+message ApplyPluginRequest {
+  string plugin_unique_identifier = 1;
+  repeated string tenant_ids = 2;
+  // source is used for first installation and upgrade
+  // ignored for allocations.
+  string source = 3;
+}
+
+message ApplyPluginReply {
+  repeated string task_ids = 1;
+}
+
+message SetPluginAllWorkspacePolicyRequest {
+  string plugin_unique_identifier = 1;
+  bool enabled = 2;
+}
+
+message InstallPluginReply {
+  repeated string task_ids = 1;
+}
+
+message ListInstallTasksRequest {
+  int32 page_number = 1 [(validate.rules).int32 = { gte: 1 }];
+  int32 results_per_page = 2 [(validate.rules).int32 = { gte: 1, lte: 100 }];
+}
+
+message ListInstallTasksReply {
+  repeated ListInstallTasksItem data = 1;
+  pagination.Pagination pagination = 2;
+}
+
+message InstallTaskPluginItem {
+  string plugin_unique_identifier = 1;
+  string status = 2;
+  string icon = 3;
+  string icon_dark = 4;
+  string message = 5;
+  map<string, string> labels = 6;
+  string plugin_id = 7;
+  string version = 8;
+}
+
+message ListInstallTasksItem {
+  string id = 1;
+  string status = 2;
+  int32 total_plugins = 3;
+  repeated InstallTaskPluginItem plugins = 4;
+  google.protobuf.Timestamp created_at = 5;
+  google.protobuf.Timestamp updated_at = 6;
+}
+
+message ListPluginIdsRequest {
+  optional string category = 1;
+  optional string keyword = 2;
+  int32 page_number = 3 [(validate.rules).int32 = { gte: 1 }];
+  int32 results_per_page = 4 [(validate.rules).int32 = { gte: 1, lte: 100 }];
+}
+
+message ListPluginsRequest {
+  optional string category = 1;
+  optional string keyword = 2;
+  int32 page_number = 3 [(validate.rules).int32 = { gte: 1 }];
+  int32 results_per_page = 4 [(validate.rules).int32 = { gte: 1, lte: 100 }];
+}
+
+message ListPluginsReply {
+  repeated PluginItem data = 1;
+  pagination.Pagination pagination = 2;
+}
+
+message PluginTypeItem {
+  string id = 1;
+  string plugin_id = 2;
+  string category = 3;
+  repeated PluginItem plugins = 4;
+  bool all_workspace_policy_enabled = 5;
+}
+
+message PluginItem {
+  string version = 1;
+  string checksum = 2;
+  string plugin_unique_identifier = 3;
+  string plugin_icon = 4;
+  string plugin_icon_dark = 5;
+  dify.enterprise.api.plugin_manager.PluginInstanceItem active_instance = 6;
+  repeated InstallationItem installations = 7;
+  string category = 8;
+  string plugin_name = 9;
+  // i18n name, for example
+  // en_US
+  // zh_Hans
+  map<string, string> label = 10;
+}
+
+message InstallationItem {
+  string tenant_id = 1;
+  string source = 2;
+}
+
+message ListPluginIdsReply {
+  repeated PluginTypeItem data = 1;
+  pagination.Pagination pagination = 2;
+}
+
+message PluginWorkspaceAndWorkflowsReply {
+  repeated PluginWorkspaceAndWorkflowItem data = 1;
+}
+
+message PluginWorkspaceAndWorkflowItem {
+  Workspace workspace = 1;
+  repeated Workflow workflows = 2;
+}
+
+service PluginManagerInner {
+  rpc GetInstalledModelForTenant(GetInstalledModelForTenantRequest)
+      returns (GetInstalledModelReply) {
+    option (google.api.http) = {
+      post: "/v1/plugin-manager/inner/get-installed-model-for-tenant",
+      body: "*"
+    };
+  }
+
+  rpc GetInstalledToolForTenant(GetInstalledToolForTenantRequest)
+      returns (GetInstalledToolReply) {
+    option (google.api.http) = {
+      post: "/v1/plugin-manager/inner/get-installed-tool-for-tenant",
+      body: "*"
+    };
+  }
+
+  rpc CheckCredentialPolicyCompliance(CheckCredentialPolicyComplianceRequest)
+      returns (CheckCredentialPolicyComplianceReply) {
+    option (google.api.http) = {
+      post: "/v1/plugin-manager/inner/check-credential-policy-compliance",
+      body: "*"
+    };
+  }
+
+  // Clean up plugin instances whose metadata is not found in plugin daemon
+  rpc CheckStaleInstances(google.protobuf.Empty)
+      returns (CheckStaleInstancesReply) {
+    option (google.api.http) = {
+      post: "/v1/plugin-manager/inner/check-stale-instances",
+      body: "*"
+    };
+  }
+
+  rpc PreUninstallPlugin(PreUninstallPluginRequest)
+      returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/v1/plugin-manager/inner/pre-uninstall-plugin",
+      body: "*"
+    };
+  }
+}
+
+message GetInstalledModelForTenantRequest {
+  string plugin_id = 1 [(validate.rules).string.min_len = 1];
+  string tenant_id = 2 [(validate.rules).string.uuid = true];
+}
+
+message GetInstalledToolForTenantRequest {
+  string plugin_id = 1 [(validate.rules).string.min_len = 1];
+  string tenant_id = 2 [(validate.rules).string.uuid = true];
+}
+
+// PreUninstallPlugin is invoked by dify console to perform necessary
+// pre-uninstall checks one typical use case is to ensure the plugin is globally
+// referenced before uninstalling, otherwise, the plugin will be garbage
+// collected by plugin daemon
+//
+// The uninstallation will block until the pre-uninstall finishes or fails.
+message PreUninstallPluginRequest {
+  string plugin_unique_identifier = 1;
+  string tenant_id = 2;
+}
+
+message CheckCredentialPolicyComplianceRequest {
+  string dify_credential_id = 1;
+  string provider = 2;
+  CredentialType credential_type = 3;
+}
+
+message CheckCredentialPolicyComplianceReply {
+  bool result = 1;
+}
+
+message CheckStaleInstancesReply {
+  repeated string items = 1;
+}
+
+service Features {
+  rpc ListFeatures(google.protobuf.Empty) returns (ListFeaturesReply) {
+    option (google.api.http) = {
+      get: "/v1/plugin-manager/features"
+    };
+  }
+}
+
+message ListFeaturesReply {
+  FeatureItem serverless = 1;
+  FeatureItem metrics = 2;
+  FeatureItem env = 3;
+}
+
+message FeatureItem {
+  bool enabled = 1;
+}
+
+service Admin {
+  rpc MigratePluginInstance(google.protobuf.Empty)
+      returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/v1/plugin-manager/admin/migrate-plugin-instance",
+      body: "*"
+    };
+  }
+}

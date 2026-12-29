@@ -1,0 +1,230 @@
+{
+  "ack": {
+    "request_id": "request-1",
+    "type": "ack"
+  },
+  "load_result_failure": {
+    "data": {
+      "error": {
+        "kind": "revision_invalid",
+        "message": "invalid DSL"
+      },
+      "success": false
+    },
+    "request_id": "request-1",
+    "type": "load_result"
+  },
+  "load_result_success": {
+    "data": {
+      "success": true
+    },
+    "request_id": "request-1",
+    "type": "load_result"
+  },
+  "node_telemetry": {
+    "data": {
+      "app_id": "app-1",
+      "failed": false,
+      "node_exec_id": "exec-1",
+      "node_id": "tool",
+      "node_index": 1,
+      "node_title": "Search",
+      "node_type": "tool",
+      "parent_app_id": "",
+      "parent_node_execution_id": "",
+      "parent_workflow_run_id": "",
+      "plugin_name": "langgenius/search:1.0@test",
+      "status": "succeeded",
+      "tool_name": "run",
+      "trace_run_id": "11111111-1111-4111-8111-111111111111",
+      "workflow_id": "workflow-1",
+      "workflow_run_id": "11111111-1111-4111-8111-111111111111",
+      "workflow_version": "1.0.0"
+    },
+    "request_id": "request-1",
+    "type": "node_telemetry"
+  },
+  "pong": {
+    "request_id": "request-1",
+    "type": "pong"
+  },
+  "task_error_result_too_large": {
+    "data": {
+      "error": {
+        "code": "result_too_large",
+        "message": "boom"
+      }
+    },
+    "request_id": "request-1",
+    "type": "task_error"
+  },
+  "task_error_revision_not_loaded": {
+    "data": {
+      "error": {
+        "code": "revision_not_loaded",
+        "message": "boom"
+      }
+    },
+    "request_id": "request-1",
+    "type": "task_error"
+  },
+  "task_error_worker_busy": {
+    "data": {
+      "error": {
+        "code": "worker_busy",
+        "message": "boom"
+      }
+    },
+    "request_id": "request-1",
+    "type": "task_error"
+  },
+  "task_error_workflow_execute_failed": {
+    "data": {
+      "error": {
+        "code": "workflow_execute_failed",
+        "message": "boom"
+      }
+    },
+    "request_id": "request-1",
+    "type": "task_error"
+  },
+  "task_event": {
+    "data": {
+      "kind": "workflow_started",
+      "public_payload": {
+        "data": {
+          "id": "run-1",
+          "workflow_id": "workflow-1"
+        },
+        "event": "workflow_started",
+        "task_id": "task-1",
+        "workflow_run_id": "run-1"
+      }
+    },
+    "request_id": "request-1",
+    "type": "task_event"
+  },
+  "task_result": {
+    "data": {
+      "effective_inputs": {
+        "query": "hello",
+        "sys.user_id": "user-1"
+      },
+      "outcome": {
+        "created_at": 1,
+        "elapsed_time": 1.5,
+        "error": null,
+        "exceptions_count": 0,
+        "finished_at": 2,
+        "id": "run-1",
+        "outputs": {
+          "answer": "done"
+        },
+        "status": "succeeded",
+        "total_steps": 2,
+        "total_tokens": 7,
+        "workflow_id": "workflow-1"
+      },
+      "public_payload": {
+        "task_id": "task-1",
+        "workflow_run_id": "run-1"
+      }
+    },
+    "request_id": "request-1",
+    "type": "task_result"
+  },
+  "task_result_chat": {
+    "data": {
+      "chat": {
+        "files": [
+          {
+            "extension": ".png",
+            "id": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee",
+            "kind": "tool",
+            "mime_type": "image/png",
+            "name": "chart.png",
+            "size": 12
+          }
+        ],
+        "first_output_at_unix_nano": 1400000000,
+        "last_output_at_unix_nano": 2200000000,
+        "metadata": {
+          "usage": {
+            "total_tokens": 7
+          }
+        },
+        "request_finished_at_unix_nano": 2500000000,
+        "request_started_at_unix_nano": 1000000000,
+        "variable_updates": [
+          {
+            "data": "\"cats\"",
+            "name": "topic",
+            "value_type": "string"
+          }
+        ]
+      },
+      "effective_inputs": {
+        "query": "hello",
+        "sys.query": "hello"
+      },
+      "outcome": {
+        "created_at": 1,
+        "elapsed_time": 1.5,
+        "error": null,
+        "exceptions_count": 0,
+        "finished_at": 2,
+        "id": "run-1",
+        "outputs": {
+          "answer": "done"
+        },
+        "status": "succeeded",
+        "total_steps": 2,
+        "total_tokens": 7,
+        "workflow_id": "workflow-1"
+      },
+      "public_payload": {
+        "conversation_id": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+        "created_at": 1,
+        "data": {
+          "id": "run-1",
+          "status": "succeeded"
+        },
+        "event": "workflow_finished",
+        "message_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+        "task_id": "task-1",
+        "workflow_run_id": "run-1"
+      }
+    },
+    "request_id": "request-1",
+    "type": "task_result"
+  },
+  "workflow_telemetry": {
+    "data": {
+      "app_id": "app-child",
+      "completion_tokens": 4,
+      "end_ns": 2000000000,
+      "error": null,
+      "failed": false,
+      "inputs": {
+        "sys.app_id": "app-child"
+      },
+      "outputs": {
+        "answer": "done"
+      },
+      "parent_app_id": "app-1",
+      "parent_node_execution_id": "33333333-3333-4333-8333-333333333333",
+      "parent_workflow_run_id": "11111111-1111-4111-8111-111111111111",
+      "prompt_tokens": 3,
+      "start_ns": 1000000000,
+      "status": "succeeded",
+      "total_steps": 2,
+      "total_tokens": 7,
+      "trace_run_id": "11111111-1111-4111-8111-111111111111",
+      "workflow_id": "workflow-child",
+      "workflow_run_id": "22222222-2222-4222-8222-222222222222",
+      "workflow_version": "1.0.0"
+    },
+    "request_id": "request-1",
+    "type": "workflow_telemetry"
+  }
+}

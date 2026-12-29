@@ -1,0 +1,22 @@
+{
+  "title": "品牌",
+  "description": "设置您的品牌标识。",
+  "updateSuccess": "品牌设置已成功更新。",
+  "enableTip": "您尚未启用品牌设置，点击继续。",
+  "loginPageLogo.title": "登录页面标志",
+  "loginPageLogo.usageDescription": "用途：显示在登录页面。",
+  "loginPageLogo.requirementsDescription": "要求：为获得最佳效果，任意宽度 * 40 px (PNG 格式，最大尺寸 100 KB)。",
+  "loginPageLogo.required": "您必须上传登录页 logo 才能继续。",
+  "workspaceLogo.title": "工作空间标志",
+  "workspaceLogo.usageDescription": "用途：显示在工作空间左上角。",
+  "workspaceLogo.requirementsDescription": "要求：为获得最佳效果，任意宽度 * 40 px (PNG格式，最大尺寸 100 KB)。",
+  "workspaceLogo.required": "您必须上传工作空间 logo 才能继续。",
+  "favicon.title": "网站图标",
+  "favicon.usageDescription": "用途：显示在地址栏。",
+  "favicon.requirementsDescription": "要求：为获得最佳效果，至少 32 * 32 像素，纵横比为 1 : 1 (ICO 格式，最大尺寸 100 KB)。",
+  "favicon.required": "您必须上传网站图标才能继续。",
+  "application.title": "应用程序标题",
+  "application.description": "用途：显示在浏览器 Tab 和邮件中（最多 50 个字符）。",
+  "application.required": "您必须输入应用程序标题才能继续。",
+  "application.maxLengthLimit": "应用程序标题不能超过 50 个字符。"
+}

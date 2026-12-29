@@ -1,0 +1,105 @@
+syntax = "proto3";
+package dify.enterprise.api.enterprise;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/enterprise/v1;v1";
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+import "v1/common.proto";
+
+service License {
+  rpc GetLicense(google.protobuf.Empty) returns (GetLicenseReply) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/license",
+    };
+  }
+
+  rpc UpdateLicense(UpdateLicenseReq) returns (UpdateLicenseReply) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/license",
+      body: "*",
+    };
+  }
+
+  rpc UpdateOfflineLicense(UpdateOfflineLicenseReq)
+      returns (UpdateOfflineLicenseReply) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/license/offline-code",
+      body: "*",
+    };
+  }
+
+  rpc GetLicenseStatus(google.protobuf.Empty) returns (GetLicenseStatusReply) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/license/status",
+    };
+  }
+
+  rpc GetClusterInfo(google.protobuf.Empty) returns (GetClusterInfoReply) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/license/cluster-info",
+    };
+  }
+}
+
+// License information
+message LicenseInfo {
+  string uuid = 1;
+  google.protobuf.Timestamp expired_at = 2;
+  string cluster_id = 3;
+  string product = 4;
+  LimitFields limits = 5;
+}
+
+message LimitFields {
+  int32 workspace_members = 1;
+  ResourceQuota workspaces = 2;
+  CPUResourceQuota environment_cpu_quota = 3;
+  ResourceQuota licensed_seats = 4;
+}
+
+message CPUResourceQuota {
+  int32 used_millicores = 1;
+  int32 limit_millicores = 2;
+  reserved 3;
+  reserved "enabled";
+}
+
+message LicenseStatus {
+  string status = 1;
+  string expired_at = 2;
+  ResourceQuota workspaces = 3;
+  ResourceQuota licensed_seats = 4;
+}
+
+// License RPC messages
+message GetLicenseReply {
+  LicenseInfo license = 1;
+}
+
+message UpdateLicenseReq {
+  string license_id = 1;
+}
+
+message UpdateLicenseReply {
+  string message = 1;
+}
+
+message UpdateOfflineLicenseReq {
+  string offline_code = 1;
+}
+
+message UpdateOfflineLicenseReply {
+  string message = 1;
+}
+
+message GetLicenseStatusReply {
+  string status = 1;
+}
+
+message GetClusterInfoReply {
+  string mode = 1;
+  string cluster_id = 2;
+  string verify_mode = 3;
+}

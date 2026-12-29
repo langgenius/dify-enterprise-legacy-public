@@ -1,0 +1,45 @@
+[project]
+name = "app-runner"
+version = "0.0.0"
+description = "Graphon worker process driven by the Go app-runner supervisor."
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "graphon",
+    "httpx>=0.27",
+    "jinja2>=3.1",
+    "pydantic>=2.7",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "ruff",
+    "ty",
+]
+
+[tool.uv.sources]
+# Must match GRAPHON_REF in server/hack/dockerfiles/app-runner/Dockerfile;
+# `make check` fails if the two drift apart.
+graphon = { git = "https://github.com/langgenius/graphon.git", rev = "cb0194f35b627f8d1c1e32263ca54dcd1b3c908c" }
+
+[tool.uv]
+override-dependencies = ["filelock==4.2.1"]
+
+[tool.ruff.lint]
+select = [
+    "B",    # bugbear
+    "C4",   # comprehensions
+    "E",    # pycodestyle errors
+    "F",    # pyflakes
+    "I",    # import sorting
+    "RUF",
+    "SIM",  # simplify
+    "UP",   # pyupgrade
+]
+
+[tool.ty.environment]
+# Workers only ever run on linux; check the branches production takes.
+python-platform = "linux"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

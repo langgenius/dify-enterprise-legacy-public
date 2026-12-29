@@ -1,0 +1,244 @@
+syntax = "proto3";
+package dify.enterprise.api.enterprise;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/enterprise/v1;v1";
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "validate/validate.proto";
+import "pagination/pagination.proto";
+import "v1/common.proto";
+
+service EnterpriseUser {
+  rpc CurrentUser(CurrentUserReq) returns (CurrentUserReply) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/current-user",
+    };
+  }
+
+  rpc CheckPasswordStatus(CheckPasswordStatusReq)
+      returns (CheckPasswordStatusReply) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/password/status",
+    };
+  }
+
+  rpc ResetPassword(ResetPasswordReq) returns (ResetPasswordReply) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/reset-password",
+      body: "*",
+    };
+  }
+
+  rpc ResetUserPassword(ResetUserPasswordReq) returns (ResetUserPasswordReply) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/users/{id}/reset-password",
+      body: "*",
+    };
+  }
+
+  rpc ListUsers(ListUsersReq) returns (ListUsersReply) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/users",
+    };
+  }
+
+  rpc GetUser(GetUserReq) returns (GetUserReply) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/users/{id}",
+    };
+  }
+
+  rpc CreateUser(CreateUserReq) returns (CreateUserReply) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/users",
+      body: "*",
+    };
+  }
+
+  rpc UpdateUser(UpdateUserReq) returns (UpdateUserReply) {
+    option (google.api.http) = {
+      put: "/v1/dashboard/api/users/{id}",
+      body: "*",
+    };
+  }
+
+  rpc DeleteUser(DeleteUserReq) returns (DeleteUserReply) {
+    option (google.api.http) = {
+      delete: "/v1/dashboard/api/users/{id}",
+    };
+  }
+}
+
+service EnterpriseSystem {
+  rpc GetEnterpriseSystemUserSetting(google.protobuf.Empty)
+      returns (EnterpriseSystemUserSettingReply) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/enterprise-system-user-setting",
+    };
+  }
+}
+
+// Current user messages
+message CurrentUserReq {}
+
+message CurrentUserReply {
+  string id = 1;
+  string name = 2;
+  string email = 3;
+  string interface_language = 4;
+  string timezone = 5;
+}
+
+// PasswordChangeReason describes why a password change is required
+enum PasswordChangeReason {
+  PASSWORD_CHANGE_REASON_UNSPECIFIED = 0;  // No password change required
+  PASSWORD_CHANGE_REASON_TEMP = 1;         // Temporary password must be changed
+  PASSWORD_CHANGE_REASON_EXPIRED = 2;      // Password has expired
+  PASSWORD_CHANGE_REASON_POLICY = 3;  // Password does not meet current policy
+}
+
+message CheckPasswordStatusReq {}
+
+message CheckPasswordStatusReply {
+  bool require_password_change = 1;
+  PasswordChangeReason change_reason = 2;
+  int32 days_to_expire = 3;  // -1 means no expiry enabled
+  string message = 4;        // User-friendly message
+}
+
+// Password reset messages
+message ResetPasswordReq {
+  string current_password = 1;
+  string new_password = 2;
+  string confirm_password = 3;
+}
+
+message ResetPasswordReply {
+  string message = 1;
+}
+
+message ResetUserPasswordReq {
+  string id = 1;
+}
+
+message ResetUserPasswordReply {
+  string id = 1;
+  string password = 2;
+}
+
+// User CRUD messages
+message ListUsersReq {
+  string email = 1;
+  string status = 2;
+  int32 page_number = 3 [(validate.rules).int32 = { gte: 1 }];
+  int32 results_per_page = 4 [(validate.rules).int32 = { gte: 1, lte: 100 }];
+  bool reverse = 5;
+}
+
+message ListUsersReply {
+  repeated AccountDetail data = 1;
+  pagination.Pagination pagination = 2;
+}
+
+message GetUserReq {
+  string id = 1;
+}
+
+message GetUserReply {
+  AccountDetail account = 1;
+}
+
+message CreateUserReq {
+  string name = 1;
+  string email = 2;
+  string status = 3;
+}
+
+message CreateUserReply {
+  string id = 1;
+  string password = 2;
+}
+
+message UpdateUserReq {
+  string id = 1;
+  string name = 2;
+  string email = 3;
+  string status = 4;
+}
+
+message UpdateUserReply {
+  AccountDetail account = 1;
+}
+
+message DeleteUserReq {
+  string id = 1;
+}
+
+message DeleteUserReply {
+  Account account = 1;
+}
+
+// System user setting messages
+message EnterpriseSystemUserSettingReply {
+  bool sso_enforced_for_signin = 1;
+  string sso_enforced_for_signin_protocol = 2;
+  bool enable_email_password_login = 3;
+}
+
+// System user login req
+message LoginReq {
+  string email = 1;
+  string password = 2;
+}
+
+message PasswordPolicyConfig {
+  uint32 min_length = 1 [(validate.rules).uint32 = { gte: 8, lte: 64 }];
+  bool require_digit = 2;
+  bool require_lowercase = 3;
+  bool require_uppercase = 4;
+  bool require_special = 5;
+  bool forbid_repeated = 6;
+  bool forbid_sequential = 7;
+  bool expiry_enabled = 8;
+  uint32 expiry_days = 9 [(validate.rules).uint32 = { gt: 0 }];
+}
+
+message PasswordStrengthReq {
+  string password = 1;
+}
+
+// PasswordStrengthLevel represents the overall strength of a password
+enum PasswordStrengthLevel {
+  PASSWORD_STRENGTH_LEVEL_UNSPECIFIED = 0;  // Unspecified
+  PASSWORD_STRENGTH_LEVEL_WEAK = 1;         // Weak (score 0-1)
+  PASSWORD_STRENGTH_LEVEL_MEDIUM = 2;       // Medium (score 2-3)
+  PASSWORD_STRENGTH_LEVEL_STRONG = 3;       // Strong (score 4)
+}
+
+message PasswordStrengthReply {
+  PasswordStrengthLevel level = 1;  // Password strength level
+}
+
+service EnterprisePasswordPolicy {
+  rpc GetPasswordPolicy(google.protobuf.Empty) returns (PasswordPolicyConfig) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/password/policy",
+    };
+  }
+
+  rpc UpdatePasswordPolicy(PasswordPolicyConfig)
+      returns (PasswordPolicyConfig) {
+    option (google.api.http) = {
+      put: "/v1/dashboard/api/password/policy",
+      body: "*",
+    };
+  }
+
+  rpc GetPasswordStrength(PasswordStrengthReq) returns (PasswordStrengthReply) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/password/strength",
+      body: "*",
+    };
+  }
+}

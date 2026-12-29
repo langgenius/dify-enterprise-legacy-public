@@ -1,0 +1,135 @@
+syntax = "proto3";
+package dify.enterprise.api.sandbox_gateway_conf;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/sandbox-gateway-conf/v1;conf";
+import "google/protobuf/duration.proto";
+
+import "common/conf.proto";
+
+message Bootstrap {
+  Server server = 1;
+}
+
+message Server {
+  message HTTP {
+    string network = 1;
+    string addr = 2;
+    google.protobuf.Duration timeout = 3;
+    int32 port = 4;
+  }
+  message SandboxGateway {
+    // Namespace where sandbox warm pool and claims live
+    string namespace = 1;
+    // Default template name used when a create request omits the template.
+    string default_template = 2;
+    // Inner API secret key for authenticating requests from dify-api
+    string inner_api_secret_key = 3;
+    // Sandbox ready timeout
+    google.protobuf.Duration sandbox_ready_timeout = 4;
+    // Full name of the SandboxWarmPool resource to provision from.
+    string warm_pool_name = 6;
+    // Sandbox lifecycle settings (previously also held template provisioning
+    // config which is now managed declaratively via Helm).
+    SandboxProvision provision = 7;
+    // Inactive TTL for sandboxes. Each call to the sandbox renews this timer.
+    // The reaper suspends inactive sandboxes when cold storage is enabled.
+    // With suspension disabled, only legacy Claims are reaped by deletion.
+    // LEGACY sentinel: 0s (or unset) selects the gateway default (15m with
+    // cold storage enabled, 6m otherwise); explicit negative values fail
+    // startup.
+    google.protobuf.Duration inactive_ttl = 8;
+    // How often the gateway scans for inactive sandboxes to reap.
+    google.protobuf.Duration reap_interval = 9;
+    // Home snapshot save/restore settings.
+    HomeSnapshot home_snapshot = 10;
+    // Connection settings shared by all shellctl callers.
+    Runtime runtime = 11;
+    // Transparent cold archives for inactive sandboxes.
+    WorkspaceCold workspace_cold = 12;
+  }
+
+  // SandboxProvision holds backend-agnostic hot sandbox lifecycle settings
+  // applied at claim time. Template/WarmPool provisioning fields have been
+  // removed — those resources are now managed declaratively via the Helm chart.
+  message SandboxProvision {
+    // Kubernetes hot Claim sliding shutdown deadline window. The reaper renews
+    // active Claims when less than half the window remains.
+    // LEGACY sentinel: 0s (or unset) defaults to 2h with cold storage
+    // enabled and 30m otherwise; explicit negative values fail startup.
+    // Also acts as the fallback for workspace_cold.retention_ttl when
+    // retention_ttl is unset (nil).
+    google.protobuf.Duration sandbox_ttl = 1;
+    // Maximum continuous lifetime of a single hot Claim. Unset (nil) means
+    // unlimited. Explicit values <= 0s fail startup validation.
+    google.protobuf.Duration max_hot_lifetime = 3;
+  }
+
+  // Runtime configures the shared shellctl connection.
+  message Runtime {
+    int32 port = 1;
+    string auth_token = 2;
+  }
+
+  // WorkspaceCold configures transparent archival of the Home and Workspace.
+  // All fields distinguish unset (nil) from explicit values; explicit invalid
+  // values fail startup validation instead of falling back to defaults.
+  message WorkspaceCold {
+    // Defaults to false when unset (nil).
+    optional bool enabled = 1;
+    // Backend-agnostic policy for non-retryable suspension failures.
+    // String, not enum: protojson's DiscardUnknown silently drops unknown enum
+    // values, so a typo like `failure_policy: DELET` would decay to the default
+    // and quietly fall back to RETAIN. Unset (nil) defaults to "RETAIN";
+    // explicit values must be "RETAIN" or "DELETE" (case-sensitive).
+    optional string failure_policy = 2;
+    // Defaults to 1 GiB when unset (nil). Explicit <= 0 fails startup.
+    optional int64 max_size_bytes = 3;
+    // Defaults to 180s when unset (nil). Explicit <= 0s fails startup.
+    google.protobuf.Duration timeout = 4;
+    // Defaults to 4 when unset (nil). Explicit <= 0 fails startup.
+    optional int32 max_concurrent = 5;
+    // Cold archive retention duration counted from SuspendedAt. Unset (nil)
+    // falls back to effective provision.sandbox_ttl. Explicit <= 0s fails
+    // startup validation.
+    google.protobuf.Duration retention_ttl = 6;
+    // Minimum cluster-wide interval between full-prefix orphan sweeps and
+    // Redis cold index reconciliations. Unset (nil) defaults to 30m. Explicit
+    // <= 0s fails startup validation.
+    google.protobuf.Duration orphan_sweep_interval = 7;
+    // Canonical object-storage cold archive backend settings.
+    // Reserved sibling slot: WorkspaceColdPVC pvc = 9 for a future PVC backend.
+    WorkspaceColdOSS oss = 8;
+  }
+
+  // WorkspaceColdOSS configures the object-storage cold archive backend.
+  // All fields distinguish unset (nil) from explicit values; explicit invalid
+  // values fail startup validation instead of falling back to defaults.
+  message WorkspaceColdOSS {
+    // Falls back to home_snapshot.storage when unset (nil).
+    dify.enterprise.common.conf.ObjectStorage storage = 1;
+    // Defaults to "workspace-cold/" when unset (nil). Explicit "" or
+    // non-relative prefix fails startup validation.
+    optional string key_prefix = 2;
+  }
+
+  // HomeSnapshot configures immutable Home Snapshot save/restore.
+  message HomeSnapshot {
+    optional bool enabled = 1;
+    dify.enterprise.common.conf.ObjectStorage storage = 2;
+    string key_prefix = 3;
+    int64 max_size_bytes = 4;
+    google.protobuf.Duration snapshot_timeout = 5;
+    // Extra Home entries to leave out of an archive, as gitignore patterns
+    // ("*.log", "**/node_modules", "/build", "!keep"). Sent to the runtime per
+    // save; the runtime's own defaults apply regardless and cannot be negated.
+    repeated string excludes = 6;
+    int32 max_concurrent = 9;
+  }
+  HTTP http = 1;
+  SandboxGateway sandbox_gateway = 2;
+  Data data = 3;
+}
+
+message Data {
+  dify.enterprise.common.conf.Redis redis = 1;
+}

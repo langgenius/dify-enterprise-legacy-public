@@ -1,0 +1,32 @@
+services:
+  redis:
+    image: redis:6-alpine
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--requirepass", "redispassword"]
+  server:
+    image: langgenius/dify-enterprise:7772c885
+    ports:
+      - "8082:8082"
+    volumes:
+      - ../conf/config.yaml:/app/conf/config.yaml
+    depends_on:
+      - redis
+    command: ["/app/server"]
+    environment:
+      APP_RUNNER_IMAGE: ${APP_RUNNER_IMAGE:?APP_RUNNER_IMAGE is required}
+      APP_RUNNER_CONTROL_SIGNING_KEY: ${APP_RUNNER_CONTROL_SIGNING_KEY:?APP_RUNNER_CONTROL_SIGNING_KEY is required}
+      APP_RUNNER_CONTROL_ENDPOINT: grpc://server:9000
+      APP_RUNNER_CODE_EXECUTION_ENDPOINT: ${APP_RUNNER_CODE_EXECUTION_ENDPOINT:?APP_RUNNER_CODE_EXECUTION_ENDPOINT is required}
+      APP_RUNNER_CODE_EXECUTION_API_KEY: ${APP_RUNNER_CODE_EXECUTION_API_KEY:?APP_RUNNER_CODE_EXECUTION_API_KEY is required}
+    expose:
+      - "9000"
+volumes:
+  redis_data:
+
+networks:
+  default:
+    name: ${DIFY_DOCKER_NETWORK:?DIFY_DOCKER_NETWORK is required}
+    external: true

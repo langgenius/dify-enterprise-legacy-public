@@ -1,0 +1,98 @@
+Dify Enterprise Legacy License v1.0
+Source Available
+Copyright 2026 LangGenius, Inc.
+
+1. Scope
+
+"Software" means the Dify Enterprise Legacy code and documentation that
+LangGenius, Inc. ("LangGenius") releases under this License, in source or
+compiled form. These terms apply to the Software in modified versions too.
+They do not cover other editions or releases merely because they share a
+name, repository or code. Separately licensed components remain subject to
+their own terms.
+
+"You" means the individual or legal entity exercising these permissions.
+"Internal Use" means your personal use or the operations of your own
+organization, including commercial operations. It includes production use
+across multiple internal tenants and workspaces. It excludes offering the
+Software itself as a platform to outside users.
+
+2. Permissions
+
+Subject to this License, LangGenius grants you a worldwide, non-exclusive,
+royalty-free copyright license to inspect, copy, build, test, run, modify
+and create derivative works of the Software for Internal Use and to share
+copies as permitted below. You may maintain private forks without publishing
+your changes. You may use AI agents, including hosted tools acting on your
+behalf, to analyze code, diagnose issues, generate patches and run tests.
+
+You may use the Software to power a customer-facing application, including
+a paid application, if customers receive the application's specific
+functionality without access to the Software as a platform. For example,
+customers may chat with a support bot you built. They may not be given a
+hosted workspace to build and manage their own bots under this exception.
+
+3. Paid services
+
+You may engage providers to deploy, configure, customize, troubleshoot,
+operate or maintain the Software for you. Providers may charge for that
+work, make necessary copies and deliver modified builds to you under this
+License. Each deployment must be for the client's permitted use and under
+the client's control. A provider may administer a client's cloud account
+on the client's behalf. The client must be able to revoke provider access
+and retain the deployment. Providers may serve multiple clients separately.
+
+4. Sharing and commercial restrictions
+
+You may share original or modified copies free of charge, including public
+forks, under this License. Include this License, retain applicable copyright
+and attribution notices, and clearly identify changes in modified copies.
+Recipients receive rights to the original Software directly from LangGenius.
+You must allow recipients to use your distributed changes under these terms.
+
+Without separate written permission from LangGenius, you may not directly
+or indirectly sell, rent, sublicense for a fee, resell or bundle the Software
+or modified versions as part of a commercial software product. You may not
+offer third parties a hosted substitute for the Software, whether paid or
+free, including through a white-label service or an API exposing its general
+application-building or workflow-management capabilities. These limits
+apply regardless of branding, billing method or use of an intermediary.
+Section 3 permits fees for work performed, including custom development,
+but does not permit conditioning continued use on payment for software
+access disguised as a service fee.
+
+5. Ownership and branding
+
+Each rights holder retains ownership of its work. No trademark rights are
+granted except to identify the origin of the Software accurately and retain
+required notices. Do not represent a fork, service or provider as official,
+sponsored or endorsed by LangGenius without written authorization. All rights
+not expressly granted are reserved.
+
+6. Support and separate agreements
+
+This License creates no obligation to provide support, maintenance, security
+updates, fixes or response times. It does not change any separate written
+agreement, including an existing support or service-level agreement. Where
+terms conflict, that agreement controls for its parties within its scope.
+
+7. Warranty and liability
+
+TO THE EXTENT PERMITTED BY LAW AND EXCEPT AS SEPARATELY AGREED IN WRITING,
+THE SOFTWARE IS PROVIDED "AS IS". LANGGENIUS AND CONTRIBUTORS DISCLAIM ALL
+EXPRESS AND IMPLIED WARRANTIES, INCLUDING TITLE, NON-INFRINGEMENT,
+MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. YOU ARE RESPONSIBLE
+FOR EVALUATING THE SOFTWARE AND ANY PATCHES BEFORE DEPLOYMENT.
+
+TO THE SAME EXTENT, LANGGENIUS AND CONTRIBUTORS WILL NOT BE LIABLE UNDER ANY
+LEGAL THEORY FOR DIRECT, INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR
+PUNITIVE DAMAGES ARISING FROM THIS LICENSE OR USE OF THE SOFTWARE, INCLUDING
+LOST DATA, LOST PROFITS OR BUSINESS INTERRUPTION, EVEN IF ADVISED OF THE RISK.
+
+8. Termination
+
+Your permissions end automatically if you breach this License. Stop using
+and sharing the Software under this License upon termination. Termination
+does not affect compliant recipients' independent rights. Sections 5 through
+8 survive termination. Nothing here limits rights that applicable law does
+not allow the parties to waive.

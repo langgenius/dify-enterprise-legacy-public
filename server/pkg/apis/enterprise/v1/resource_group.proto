@@ -1,0 +1,222 @@
+syntax = "proto3";
+
+package dify.enterprise.api.enterprise;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/enterprise/v1;v1";
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "v1/resource_group_inner.proto";
+
+enum AppStatus {
+  APP_STATUS_UNSPECIFIED = 0;
+  APP_STATUS_PUBLISHED = 1;
+  APP_STATUS_UNPUBLISHED = 2;
+  APP_STATUS_DELETED = 3;
+}
+
+enum LimitStatus {
+  LIMIT_STATUS_UNSPECIFIED = 0;
+  LIMIT_STATUS_NA = 1;
+  LIMIT_STATUS_NORMAL = 2;
+  LIMIT_STATUS_THROTTLED = 3;
+}
+
+enum SortField {
+  SORT_FIELD_UNSPECIFIED = 0;
+  SORT_FIELD_CREATED_AT = 1;
+  SORT_FIELD_APP_NAME = 2;
+  SORT_FIELD_TOKEN_USAGE = 3;
+  SORT_FIELD_RPM = 4;
+  SORT_FIELD_CONCURRENCY = 5;
+}
+
+enum SortOrder {
+  SORT_ORDER_UNSPECIFIED = 0;
+  SORT_ORDER_ASC = 1;
+  SORT_ORDER_DESC = 2;
+}
+
+message ResourceGroupItem {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  bool enabled = 4;
+  int32 rpm_limit = 5 [json_name = "rpm_limit"];
+  int32 concurrency_limit = 6 [json_name = "concurrency_limit"];
+  int64 token_quota = 7 [json_name = "token_quota"];
+  int64 token_usage = 8 [json_name = "token_usage"];
+  int64 app_count = 9 [json_name = "app_count"];
+  LimitStatus rpm_status = 10 [json_name = "rpm_status"];
+  LimitStatus conc_status = 11 [json_name = "conc_status"];
+  string created_at = 12 [json_name = "created_at"];
+  string updated_at = 13 [json_name = "updated_at"];
+}
+
+message ResourceGroupDetail {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  bool enabled = 4;
+  int32 rpm_limit = 5 [json_name = "rpm_limit"];
+  LimitAction rpm_action = 6 [json_name = "rpm_action"];
+  int32 concurrency_limit = 7 [json_name = "concurrency_limit"];
+  LimitAction concurrency_action = 8 [json_name = "concurrency_action"];
+  int64 token_quota = 9 [json_name = "token_quota"];
+  LimitAction token_action = 10 [json_name = "token_action"];
+  string created_at = 11 [json_name = "created_at"];
+  string updated_at = 12 [json_name = "updated_at"];
+}
+
+message GroupAppItem {
+  string app_id = 1 [json_name = "app_id"];
+  string app_name = 2 [json_name = "app_name"];
+  string workspace_id = 3 [json_name = "workspace_id"];
+  string workspace_name = 4 [json_name = "workspace_name"];
+  AppStatus app_status = 5 [json_name = "app_status"];
+  int64 token_usage = 6 [json_name = "token_usage"];
+  int64 rpm = 7;
+  int64 concurrency = 8;
+}
+
+message SearchAppItem {
+  string app_id = 1 [json_name = "app_id"];
+  string app_name = 2 [json_name = "app_name"];
+  string workspace_id = 3 [json_name = "workspace_id"];
+  string workspace_name = 4 [json_name = "workspace_name"];
+  AppStatus app_status = 5 [json_name = "app_status"];
+  string icon = 6;
+  string icon_type = 7 [json_name = "icon_type"];
+  string icon_background = 8 [json_name = "icon_background"];
+  string created_by_name = 9 [json_name = "created_by_name"];
+}
+
+message ListResourceGroupsRequest {
+  string search = 1;
+  SortField sort_by = 2 [json_name = "sort_by"];
+  SortOrder sort_order = 3 [json_name = "sort_order"];
+}
+
+message ListResourceGroupsResponse {
+  repeated ResourceGroupItem items = 1;
+  int64 total = 2;
+}
+
+message CreateResourceGroupRequest {
+  string name = 1;
+  string description = 2;
+}
+
+message GetResourceGroupRequest {
+  string id = 1;
+}
+
+message UpdateResourceGroupRequest {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  bool enabled = 4;
+  int32 rpm_limit = 5 [json_name = "rpm_limit"];
+  LimitAction rpm_action = 6 [json_name = "rpm_action"];
+  int32 concurrency_limit = 7 [json_name = "concurrency_limit"];
+  LimitAction concurrency_action = 8 [json_name = "concurrency_action"];
+  int64 token_quota = 9 [json_name = "token_quota"];
+  LimitAction token_action = 10 [json_name = "token_action"];
+}
+
+message DeleteResourceGroupRequest {
+  string id = 1;
+}
+
+message ListGroupAppsRequest {
+  string id = 1;
+  string search = 2;
+  string workspace_name = 3 [json_name = "workspace_name"];
+  int32 page = 4;
+  int32 limit = 5;
+  SortField sort_by = 6 [json_name = "sort_by"];
+  SortOrder sort_order = 7 [json_name = "sort_order"];
+}
+
+message ListGroupAppsResponse {
+  repeated GroupAppItem items = 1;
+  int64 total = 2;
+}
+
+message AddGroupAppsRequest {
+  string id = 1;
+  repeated string app_ids = 2 [json_name = "app_ids"];
+}
+
+message RemoveGroupAppRequest {
+  string id = 1;
+  string app_id = 2 [json_name = "app_id"];
+}
+
+message SearchAppsRequest {
+  string id = 1;
+  string q = 2;
+  string workspace_name = 3 [json_name = "workspace_name"];
+  int32 page = 4;
+  int32 limit = 5;
+}
+
+message SearchAppsResponse {
+  repeated SearchAppItem items = 1;
+  int64 total = 2;
+}
+
+service ResourceGroupService {
+  rpc ListResourceGroups(ListResourceGroupsRequest)
+      returns (ListResourceGroupsResponse) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/resource-groups"
+    };
+  }
+  rpc CreateResourceGroup(CreateResourceGroupRequest)
+      returns (ResourceGroupDetail) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/resource-groups"
+      body: "*"
+    };
+  }
+  rpc SearchApps(SearchAppsRequest) returns (SearchAppsResponse) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/resource-groups/{id}/available-apps"
+    };
+  }
+  rpc GetResourceGroup(GetResourceGroupRequest) returns (ResourceGroupDetail) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/resource-groups/{id}"
+    };
+  }
+  rpc UpdateResourceGroup(UpdateResourceGroupRequest)
+      returns (ResourceGroupDetail) {
+    option (google.api.http) = {
+      put: "/v1/dashboard/api/resource-groups/{id}"
+      body: "*"
+    };
+  }
+  rpc DeleteResourceGroup(DeleteResourceGroupRequest)
+      returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      delete: "/v1/dashboard/api/resource-groups/{id}"
+    };
+  }
+  rpc ListGroupApps(ListGroupAppsRequest) returns (ListGroupAppsResponse) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/resource-groups/{id}/apps"
+    };
+  }
+  rpc AddGroupApps(AddGroupAppsRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/resource-groups/{id}/apps"
+      body: "*"
+    };
+  }
+  rpc RemoveGroupApp(RemoveGroupAppRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      delete: "/v1/dashboard/api/resource-groups/{id}/apps/{app_id}"
+    };
+  }
+}

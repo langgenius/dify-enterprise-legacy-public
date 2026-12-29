@@ -1,0 +1,225 @@
+syntax = "proto3";
+package dify.enterprise.api.enterprise;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/enterprise/v1;v1";
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/duration.proto";
+import "google/protobuf/timestamp.proto";
+
+enum EndpointMode {
+  // Unified mode: metrics, traces, and logs are sent to the same endpoint
+  OTEL_ENDPOINT_MODE_UNIFIED = 0;
+  // Dedicated mode: metrics, traces, and logs are sent to different endpoints
+  OTEL_ENDPOINT_MODE_DEDICATED = 1;
+}
+
+enum EndpointStatus {
+  RUNNING = 0;
+  ERROR = 1;
+  STOPPED = 2;
+}
+
+enum Protocol {
+  // http/protobuf
+  HTTP_PROTOBUF = 0;
+  // http/json
+  HTTP_JSON = 1;
+  // grpc
+  GRPC = 2;
+}
+
+message OtelExporterEndpoint {
+  string endpoint = 1;
+  // can be one of "gzip" or "none"
+  string compression = 2;
+  Protocol protocol = 3;
+  // timeout for the request to the otel exporter endpoint
+  google.protobuf.Duration timeout = 4;
+  map<string, string> headers = 5;
+  // required if tls is enabled in url and tls_insecure is false
+  // PEM encoded
+  string tls_ca_pem = 6;
+  // whether to use tls
+  bool tls_insecure = 7;
+  // required if client certificate authentication is enabled
+  // PEM encoded
+  string tls_client_cert_pem = 8;
+  // required if client certificate authentication is enabled
+  // PEM encoded
+  string tls_client_key_pem = 9;
+
+  // if the exporter is enabled
+  bool enabled = 10;
+
+  // whether to skip tls verification
+  // this is only used if tls is enabled
+  bool tls_insecure_skip_verify = 11;
+}
+
+message EndpointReply {
+  // can be one of "unified" or "dedicated"
+  EndpointMode mode = 1;
+  OtelExporterEndpoint metrics_endpoint = 2;
+  OtelExporterEndpoint traces_endpoint = 3;
+  OtelExporterEndpoint logs_endpoint = 4;
+}
+
+message TestConnectionReply {
+  bool success = 1;
+  string error = 2;
+}
+
+message OtelExporterStatusReply {
+  google.protobuf.Timestamp connected_at = 1;
+  // bytes pushed to the otel exporter endpoint
+  // since connected
+  int64 bytes_pushed = 2;
+  // items in sending queue
+  int64 items_in_queue = 3;
+  string logs = 4;
+  EndpointStatus status = 5;
+}
+
+message ToggleEndpointRequest {
+  // whether to enable or disable the endpoint
+  bool enabled = 1;
+}
+
+service OtelExporterService {
+  rpc GetOtelExporterEndpoint(google.protobuf.Empty) returns (EndpointReply) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/otel/exporter/endpoints",
+    };
+  }
+  rpc UpdateMetricsEndpoint(OtelExporterEndpoint)
+      returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      put: "/v1/dashboard/api/otel/exporter/metrics/endpoint",
+      body: "*",
+    };
+  }
+
+  rpc UpdateTracesEndpoint(OtelExporterEndpoint)
+      returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      put: "/v1/dashboard/api/otel/exporter/traces/endpoint",
+      body: "*",
+    };
+  }
+
+  rpc UpdateLogsEndpoint(OtelExporterEndpoint) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      put: "/v1/dashboard/api/otel/exporter/logs/endpoint",
+      body: "*",
+    };
+  }
+
+  // Update metrics, traces, and logs endpoints
+  // after updating, the mode will be set to unified automatically
+  rpc UpdateAllEndpoints(OtelExporterEndpoint) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      put: "/v1/dashboard/api/otel/exporter/endpoints",
+      body: "*",
+    };
+  }
+  // Test connection for both metrics and traces endpoints
+  // use this if mode is unified
+  rpc TestConnection(OtelExporterEndpoint) returns (TestConnectionReply) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/otel/exporter/test",
+      body: "*",
+    };
+  }
+
+  rpc TestConnectionForMetrics(OtelExporterEndpoint)
+      returns (TestConnectionReply) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/otel/exporter/test/metrics",
+      body: "*",
+    };
+  }
+
+  rpc TestConnectionForTraces(OtelExporterEndpoint)
+      returns (TestConnectionReply) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/otel/exporter/test/traces",
+      body: "*",
+    };
+  }
+
+  rpc TestConnectionForLogs(OtelExporterEndpoint)
+      returns (TestConnectionReply) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/otel/exporter/test/logs",
+      body: "*",
+    };
+  }
+
+  // Get the status of both metrics and traces endpoints
+  // use this if mode is unified
+  rpc GetOtelExporterStatus(google.protobuf.Empty)
+      returns (OtelExporterStatusReply) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/otel/exporter/status",
+    };
+  }
+
+  rpc GetTraceExporterStatus(google.protobuf.Empty)
+      returns (OtelExporterStatusReply) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/otel/exporter/trace/status",
+    };
+  }
+
+  rpc GetMetricExporterStatus(google.protobuf.Empty)
+      returns (OtelExporterStatusReply) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/otel/exporter/metric/status",
+    };
+  }
+
+  rpc GetLogExporterStatus(google.protobuf.Empty)
+      returns (OtelExporterStatusReply) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/otel/exporter/log/status",
+    };
+  }
+
+  // Toggle metrics endpoint enabled/disabled status
+  rpc ToggleMetricsEndpoint(ToggleEndpointRequest)
+      returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/otel/exporter/metrics/toggle",
+      body: "*",
+    };
+  }
+
+  // Toggle traces endpoint enabled/disabled status
+  rpc ToggleTracesEndpoint(ToggleEndpointRequest)
+      returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/otel/exporter/traces/toggle",
+      body: "*",
+    };
+  }
+
+  // Toggle logs endpoint enabled/disabled status
+  rpc ToggleLogsEndpoint(ToggleEndpointRequest)
+      returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/otel/exporter/logs/toggle",
+      body: "*",
+    };
+  }
+
+  // Toggle both metrics and traces endpoints enabled/disabled status
+  rpc ToggleAllEndpoints(ToggleEndpointRequest)
+      returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/otel/exporter/endpoints/toggle",
+      body: "*",
+    };
+  }
+}

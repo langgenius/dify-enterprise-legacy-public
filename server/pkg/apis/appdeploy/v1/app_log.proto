@@ -1,0 +1,167 @@
+syntax = "proto3";
+package dify.enterprise.api.appdeploy.v1;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/appdeploy/v1;v1";
+
+import "google/api/annotations.proto";
+import "google/api/field_behavior.proto";
+import "google/protobuf/timestamp.proto";
+import "pagination/pagination.proto";
+import "validate/validate.proto";
+import "v1/appdeploy_common.proto";
+import "v1/deployment_operation.proto";
+
+service DashboardAppRunnerLogService {
+  rpc ListAppRunnerLogApps(ListAppRunnerLogAppsRequest)
+      returns (ListAppRunnerLogAppsResponse) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/app-deploy/app-runner-logs/apps"
+    };
+  }
+
+  rpc ListAppRunnerLogs(ListAppRunnerLogsRequest)
+      returns (ListAppRunnerLogsResponse) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/app-deploy/app-runner-logs"
+    };
+  }
+
+  rpc GetAppRunnerLogSummary(GetAppRunnerLogSummaryRequest)
+      returns (GetAppRunnerLogSummaryResponse) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/app-deploy/app-runner-logs/summary"
+    };
+  }
+}
+
+message ListAppRunnerLogAppsRequest {
+  optional string workspace_id = 1 [(validate.rules).string.uuid = true];
+  optional string search = 2 [(validate.rules).string.max_len = 128];
+  int32 page_number = 3 [(validate.rules).int32 = { gte: 1 }];
+  int32 results_per_page = 4 [(validate.rules).int32 = { gte: 1, lte: 100 }];
+}
+
+message ListAppRunnerLogAppsResponse {
+  repeated NamedRef data = 1 [(google.api.field_behavior) = REQUIRED];
+  pagination.Pagination pagination = 2 [(google.api.field_behavior) = REQUIRED];
+}
+
+enum AppRunnerLogStatus {
+  APP_RUNNER_LOG_STATUS_UNSPECIFIED = 0;
+  APP_RUNNER_LOG_STATUS_RUNNING = 1;
+  APP_RUNNER_LOG_STATUS_SUCCEEDED = 2;
+  APP_RUNNER_LOG_STATUS_FAILED = 3;
+  APP_RUNNER_LOG_STATUS_PARTIAL_SUCCEEDED = 4;
+  APP_RUNNER_LOG_STATUS_STOPPED = 5;
+  APP_RUNNER_LOG_STATUS_PAUSED = 6;
+}
+
+enum AppRunnerLogSource {
+  APP_RUNNER_LOG_SOURCE_UNSPECIFIED = 0;
+  APP_RUNNER_LOG_SOURCE_WEB_APP = 1;
+  APP_RUNNER_LOG_SOURCE_SERVICE_API = 2;
+  APP_RUNNER_LOG_SOURCE_TRIGGER = 3;
+  APP_RUNNER_LOG_SOURCE_EXPLORE = 4;
+  APP_RUNNER_LOG_SOURCE_DEBUGGER = 5;
+  APP_RUNNER_LOG_SOURCE_VALIDATION = 6;
+  APP_RUNNER_LOG_SOURCE_OPENAPI = 7;
+}
+
+enum EnvironmentScope {
+  ENVIRONMENT_SCOPE_UNSPECIFIED = 0;
+  ENVIRONMENT_SCOPE_ALL = 1;
+  ENVIRONMENT_SCOPE_MANAGED = 2;
+  ENVIRONMENT_SCOPE_BUILT_IN = 3;
+}
+
+enum PageDirection {
+  PAGE_DIRECTION_UNSPECIFIED = 0;
+  PAGE_DIRECTION_NEWEST_FIRST = 1;
+  PAGE_DIRECTION_OLDEST_FIRST = 2;
+}
+
+message AppRunnerLogFilter {
+  google.protobuf.Timestamp since = 1 [
+    (validate.rules).timestamp.required = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  google.protobuf.Timestamp until = 2 [
+    (validate.rules).timestamp.required = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  EnvironmentScope environment_scope = 3
+      [(validate.rules).enum.defined_only = true];
+  repeated string environment_ids = 4
+      [(validate.rules).repeated.items.string.uuid = true];
+  repeated string workspace_ids = 5
+      [(validate.rules).repeated.items.string.uuid = true];
+  repeated string app_ids = 6
+      [(validate.rules).repeated.items.string.uuid = true];
+  repeated AppRunnerLogStatus statuses = 7 [(validate.rules).repeated = {
+    unique: true
+    items: {
+      enum: {
+        defined_only: true,
+        not_in: [ 0 ]
+      }
+    }
+  }];
+  repeated AppRunnerLogSource sources = 8 [(validate.rules).repeated = {
+    unique: true
+    items: {
+      enum: {
+        defined_only: true,
+        not_in: [ 0 ]
+      }
+    }
+  }];
+  optional string created_by = 9 [(validate.rules).string.max_len = 128];
+  optional string app_name = 10 [(validate.rules).string.max_len = 128];
+}
+
+message ListAppRunnerLogsRequest {
+  AppRunnerLogFilter filter = 1 [
+    (validate.rules).message.required = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  int32 page_size = 2 [(validate.rules).int32 = { gte: 1, lte: 100 }];
+  string page_token = 3 [(validate.rules).string.max_len = 128];
+  PageDirection direction = 4 [(validate.rules).enum.defined_only = true];
+}
+
+message ListAppRunnerLogsResponse {
+  repeated AppRunnerLog data = 1 [(google.api.field_behavior) = REQUIRED];
+  string next_page_token = 2;
+  string previous_page_token = 3;
+}
+
+message GetAppRunnerLogSummaryRequest {
+  AppRunnerLogFilter filter = 1 [
+    (validate.rules).message.required = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message GetAppRunnerLogSummaryResponse {
+  int64 total_count = 1 [(google.api.field_behavior) = REQUIRED];
+  int64 failed_count = 2 [(google.api.field_behavior) = REQUIRED];
+  google.protobuf.Timestamp lookback_start = 3
+      [(google.api.field_behavior) = REQUIRED];
+}
+
+message AppRunnerLog {
+  string id = 1 [(google.api.field_behavior) = REQUIRED];
+  google.protobuf.Timestamp timestamp = 2
+      [(google.api.field_behavior) = REQUIRED];
+  AppRunnerLogStatus status = 3 [(google.api.field_behavior) = REQUIRED];
+  double duration_seconds = 4 [(google.api.field_behavior) = REQUIRED];
+  int64 total_tokens = 5 [(google.api.field_behavior) = REQUIRED];
+  NamedRef workspace = 6 [(google.api.field_behavior) = REQUIRED];
+  NamedRef environment = 7 [(google.api.field_behavior) = REQUIRED];
+  NamedRef app = 8 [(google.api.field_behavior) = REQUIRED];
+  NamedRef operator = 9;
+  AppRunnerLogSource source = 10 [(google.api.field_behavior) = REQUIRED];
+  WorkflowVersion version = 11;
+  string trace_id = 12;
+  string error = 13;
+}

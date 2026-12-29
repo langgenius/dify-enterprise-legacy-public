@@ -1,0 +1,1334 @@
+# Generated with protoc-gen-openapi
+# https://github.com/google/gnostic/tree/master/cmd/protoc-gen-openapi
+
+openapi: 3.0.3
+info:
+    title: ""
+    version: 0.0.1
+paths:
+    /admin-api/v1/credentials:
+        get:
+            tags:
+                - ModelCredentialService
+            description: |-
+                List enterprise credential metadata, including unassigned model and tool
+                 credentials. No secrets or workspace-specific activation states are returned.
+                 Use next_cursor to page by enterprise credential ID with the same filters.
+            operationId: ModelCredentialService_ListEnterpriseCredentials
+            parameters:
+                - name: type
+                  in: query
+                  description: Filter by model or tool.
+                  schema:
+                    type: string
+                - name: plugin_id
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  description: Case-insensitive substring match on the credential name.
+                  schema:
+                    type: string
+                - name: cursor
+                  in: query
+                  description: Enterprise credential UUID returned as next_cursor on the previous page.
+                  schema:
+                    type: string
+                - name: limit
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.ListEnterpriseCredentialsReply'
+    /admin-api/v1/groups:
+        get:
+            tags:
+                - GroupService
+            description: List all Groups
+            operationId: GroupService_ListGroups
+            parameters:
+                - name: name
+                  in: query
+                  schema:
+                    type: string
+                - name: page
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: limit
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.ListGroupsRes'
+        post:
+            tags:
+                - GroupService
+            description: Create a new Group
+            operationId: GroupService_CreateGroup
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.adminapi.CreateGroupReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.Group'
+    /admin-api/v1/groups/{groupId}:
+        get:
+            tags:
+                - GroupService
+            description: Get a single Group by ID
+            operationId: GroupService_GetGroup
+            parameters:
+                - name: groupId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.Group'
+        put:
+            tags:
+                - GroupService
+            description: Update (replace) a Group's name
+            operationId: GroupService_UpdateGroup
+            parameters:
+                - name: groupId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.adminapi.UpdateGroupReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.Group'
+        delete:
+            tags:
+                - GroupService
+            description: Delete a Group
+            operationId: GroupService_DeleteGroup
+            parameters:
+                - name: groupId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /admin-api/v1/groups/{groupId}/members:
+        get:
+            tags:
+                - GroupMemberService
+            description: List all members in a Group
+            operationId: GroupMemberService_ListGroupMembers
+            parameters:
+                - name: groupId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: page
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: limit
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.ListGroupMembersRes'
+        post:
+            tags:
+                - GroupMemberService
+            description: Add a member to a Group
+            operationId: GroupMemberService_AddGroupMember
+            parameters:
+                - name: groupId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.adminapi.AddGroupMemberReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.GroupMember'
+    /admin-api/v1/groups/{groupId}/members/{memberId}:
+        delete:
+            tags:
+                - GroupMemberService
+            description: Remove a member from a Group
+            operationId: GroupMemberService_DeleteGroupMember
+            parameters:
+                - name: groupId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: memberId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /admin-api/v1/members:
+        get:
+            tags:
+                - MemberService
+            operationId: MemberService_ListMembers
+            parameters:
+                - name: name
+                  in: query
+                  schema:
+                    type: string
+                - name: email
+                  in: query
+                  schema:
+                    type: string
+                - name: status
+                  in: query
+                  schema:
+                    type: string
+                - name: page
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: limit
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.ListMembersReply'
+        post:
+            tags:
+                - MemberService
+            operationId: MemberService_CreateMember
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.adminapi.CreateMemberReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.Member'
+    /admin-api/v1/members/{member_id}:
+        get:
+            tags:
+                - MemberService
+            operationId: MemberService_GetMember
+            parameters:
+                - name: member_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.Member'
+        put:
+            tags:
+                - MemberService
+            operationId: MemberService_UpdateMember
+            parameters:
+                - name: member_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.adminapi.UpdateMemberReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.Member'
+        delete:
+            tags:
+                - MemberService
+            operationId: MemberService_DeleteMember
+            parameters:
+                - name: member_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /admin-api/v1/model-credential-jobs:
+        post:
+            tags:
+                - ModelCredentialService
+            description: |-
+                Submit an asynchronous model credential job with an Idempotency-Key header.
+                 The public Admin API returns HTTP 202 and a job ID on acceptance.
+            operationId: ModelCredentialService_SubmitModelCredentialJob
+            parameters:
+                - name: Idempotency-Key
+                  in: header
+                  description: Reuse this key to replay the same submission.
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.adminapi.SubmitModelCredentialJobReq'
+                required: true
+            responses:
+                "202":
+                    description: Credential job accepted
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.SubmitModelCredentialJobReply'
+    /admin-api/v1/model-credential-jobs/{job_id}:
+        get:
+            tags:
+                - ModelCredentialService
+            operationId: ModelCredentialService_GetModelCredentialJob
+            parameters:
+                - name: job_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: item_status
+                  in: query
+                  schema:
+                    type: string
+                - name: cursor
+                  in: query
+                  schema:
+                    type: string
+                - name: limit
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.GetModelCredentialJobReply'
+    /admin-api/v1/model-credentials:
+        get:
+            tags:
+                - ModelCredentialService
+            operationId: ModelCredentialService_ListModelCredentials
+            parameters:
+                - name: workspace_id
+                  in: query
+                  description: Workspace whose model credential allocations are listed.
+                  required: true
+                  schema:
+                    type: string
+                - name: plugin_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cursor
+                  in: query
+                  schema:
+                    type: string
+                - name: limit
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.ListModelCredentialsReply'
+    /admin-api/v1/model-plugins:
+        get:
+            tags:
+                - ModelCredentialService
+            operationId: ModelCredentialService_ListModelPlugins
+            parameters:
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: plugin_id
+                  in: query
+                  schema:
+                    type: string
+                - name: plugin_version
+                  in: query
+                  schema:
+                    type: string
+                - name: page
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: limit
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.ListModelPluginsReply'
+    /admin-api/v1/tool-credential-jobs:
+        post:
+            tags:
+                - ModelCredentialService
+            description: |-
+                Assign existing API key tool credentials without submitting secrets.
+                 An Idempotency-Key header is required. The public Admin API returns HTTP 202
+                 and a job ID on acceptance.
+            operationId: ModelCredentialService_SubmitToolCredentialJob
+            parameters:
+                - name: Idempotency-Key
+                  in: header
+                  description: Reuse this key to replay the same submission.
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.adminapi.SubmitToolCredentialJobReq'
+                required: true
+            responses:
+                "202":
+                    description: Credential job accepted
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.SubmitModelCredentialJobReply'
+    /admin-api/v1/tool-credential-jobs/{job_id}:
+        get:
+            tags:
+                - ModelCredentialService
+            operationId: ModelCredentialService_GetToolCredentialJob
+            parameters:
+                - name: job_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: item_status
+                  in: query
+                  schema:
+                    type: string
+                - name: cursor
+                  in: query
+                  schema:
+                    type: string
+                - name: limit
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.GetModelCredentialJobReply'
+    /admin-api/v1/workspaces:
+        get:
+            tags:
+                - WorkspaceService
+            operationId: WorkspaceService_ListWorkspaces
+            parameters:
+                - name: name
+                  in: query
+                  schema:
+                    type: string
+                - name: status
+                  in: query
+                  schema:
+                    type: string
+                - name: page
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: limit
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.ListWorkspacesReply'
+        post:
+            tags:
+                - WorkspaceService
+            operationId: WorkspaceService_CreateWorkspace
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.adminapi.CreateWorkspaceReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.Workspace'
+    /admin-api/v1/workspaces/{workspace_id}:
+        get:
+            tags:
+                - WorkspaceService
+            operationId: WorkspaceService_GetWorkspace
+            parameters:
+                - name: workspace_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.Workspace'
+        put:
+            tags:
+                - WorkspaceService
+            operationId: WorkspaceService_UpdateWorkspace
+            parameters:
+                - name: workspace_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.adminapi.UpdateWorkspaceReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.Workspace'
+        delete:
+            tags:
+                - WorkspaceService
+            operationId: WorkspaceService_DeleteWorkspace
+            parameters:
+                - name: workspace_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /admin-api/v1/workspaces/{workspace_id}/members:
+        get:
+            tags:
+                - WorkspaceMemberService
+            operationId: WorkspaceMemberService_ListWorkspaceMembers
+            parameters:
+                - name: workspace_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: workspace_role
+                  in: query
+                  schema:
+                    type: string
+                - name: page
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: limit
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.ListWorkspaceMembersReply'
+        post:
+            tags:
+                - WorkspaceMemberService
+            operationId: WorkspaceMemberService_AddWorkspaceMember
+            parameters:
+                - name: workspace_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.adminapi.AddWorkspaceMemberReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.WorkspaceMember'
+    /admin-api/v1/workspaces/{workspace_id}/members/{member_id}:
+        get:
+            tags:
+                - WorkspaceMemberService
+            operationId: WorkspaceMemberService_GetWorkspaceMember
+            parameters:
+                - name: workspace_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: member_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.WorkspaceMember'
+        put:
+            tags:
+                - WorkspaceMemberService
+            operationId: WorkspaceMemberService_UpdateWorkspaceMember
+            parameters:
+                - name: workspace_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: member_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.adminapi.UpdateWorkspaceMemberReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.WorkspaceMember'
+        delete:
+            tags:
+                - WorkspaceMemberService
+            operationId: WorkspaceMemberService_DeleteWorkspaceMember
+            parameters:
+                - name: workspace_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: member_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /admin-api/v1/workspaces/{workspace_id}/ownership/transfer:
+        post:
+            tags:
+                - WorkspaceMemberService
+            operationId: WorkspaceMemberService_TransferWorkspaceOwnership
+            parameters:
+                - name: workspace_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.adminapi.TransferWorkspaceOwnershipReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.TransferWorkspaceOwnershipReply'
+components:
+    schemas:
+        dify.enterprise.api.adminapi.AddGroupMemberReq:
+            type: object
+            properties:
+                groupId:
+                    type: string
+                memberId:
+                    type: string
+        dify.enterprise.api.adminapi.AddWorkspaceMemberReq:
+            type: object
+            properties:
+                workspace_id:
+                    type: string
+                member_id:
+                    type: string
+                workspace_role:
+                    type: string
+                    description: |-
+                        Built-in role: owner, admin, editor, or normal. Omit when setting rbac_role_name.
+                         Repeating the same base role preserves existing RBAC bindings. Use PUT to replace them.
+                rbac_role_name:
+                    type: string
+                    description: Exact name of a custom role in the target workspace. Set this or workspace_role.
+        dify.enterprise.api.adminapi.CreateGroupReq:
+            type: object
+            properties:
+                name:
+                    type: string
+        dify.enterprise.api.adminapi.CreateMemberReq:
+            type: object
+            properties:
+                name:
+                    type: string
+                email:
+                    type: string
+                password:
+                    type: string
+                interface_language:
+                    type: string
+                timezone:
+                    type: string
+        dify.enterprise.api.adminapi.CreateWorkspaceReq:
+            type: object
+            properties:
+                name:
+                    type: string
+                ownerEmail:
+                    type: string
+        dify.enterprise.api.adminapi.EnterpriseCredentialSummary:
+            type: object
+            properties:
+                credential_id:
+                    type: string
+                    description: Enterprise credential ID accepted by assign_existing.
+                credential_name:
+                    type: string
+                type:
+                    type: string
+                    description: model or tool.
+                plugin_id:
+                    type: string
+                plugin_version:
+                    type: string
+                credential_scope:
+                    type: string
+                    description: For model credentials, provider or model. Empty for tools.
+                model_type:
+                    type: string
+                model_name:
+                    type: string
+                revision:
+                    type: string
+                is_shared:
+                    type: boolean
+                is_all_tenant:
+                    type: boolean
+                workspace_count:
+                    type: integer
+                    description: Number of distinct workspaces with a stored allocation.
+                    format: int32
+        dify.enterprise.api.adminapi.GetModelCredentialJobReply:
+            type: object
+            properties:
+                job_id:
+                    type: string
+                operation:
+                    type: string
+                    description: create_and_assign, rotate, or assign_existing. Tool jobs use assign_existing.
+                status:
+                    type: string
+                    description: |-
+                        queued, running, succeeded, failed, or partially_succeeded.
+                         partially_succeeded means that all items finished with mixed results.
+                total:
+                    type: integer
+                    format: int32
+                succeeded:
+                    type: integer
+                    format: int32
+                failed:
+                    type: integer
+                    format: int32
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.adminapi.ModelCredentialJobItem'
+                next_cursor:
+                    type: string
+        dify.enterprise.api.adminapi.Group:
+            type: object
+            properties:
+                id:
+                    type: string
+                name:
+                    type: string
+                created_at:
+                    type: string
+                    format: date-time
+                updated_at:
+                    type: string
+                    format: date-time
+        dify.enterprise.api.adminapi.GroupMember:
+            type: object
+            properties:
+                group_id:
+                    type: string
+                member_id:
+                    type: string
+        dify.enterprise.api.adminapi.ListEnterpriseCredentialsReply:
+            type: object
+            properties:
+                credentials:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.adminapi.EnterpriseCredentialSummary'
+                next_cursor:
+                    type: string
+        dify.enterprise.api.adminapi.ListGroupMembersRes:
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.adminapi.GroupMember'
+                has_more:
+                    type: boolean
+                limit:
+                    type: integer
+                    format: int32
+                total:
+                    type: integer
+                    format: int32
+                page:
+                    type: integer
+                    format: int32
+        dify.enterprise.api.adminapi.ListGroupsRes:
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.adminapi.Group'
+                has_more:
+                    type: boolean
+                limit:
+                    type: integer
+                    format: int32
+                total:
+                    type: integer
+                    format: int32
+                page:
+                    type: integer
+                    format: int32
+        dify.enterprise.api.adminapi.ListMembersReply:
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.adminapi.Member'
+                has_more:
+                    type: boolean
+                limit:
+                    type: integer
+                    format: int32
+                total:
+                    type: integer
+                    format: int32
+                page:
+                    type: integer
+                    format: int32
+        dify.enterprise.api.adminapi.ListModelCredentialsReply:
+            type: object
+            properties:
+                credentials:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.adminapi.ModelCredentialAllocation'
+                next_cursor:
+                    type: string
+        dify.enterprise.api.adminapi.ListModelPluginsReply:
+            type: object
+            properties:
+                plugins:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.adminapi.ModelPluginCredentialSchema'
+                page:
+                    type: integer
+                    format: int32
+                total:
+                    type: integer
+                    format: int32
+                has_more:
+                    type: boolean
+        dify.enterprise.api.adminapi.ListWorkspaceMembersReply:
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.adminapi.WorkspaceMember'
+                has_more:
+                    type: boolean
+                limit:
+                    type: integer
+                    format: int32
+                total:
+                    type: integer
+                    format: int32
+                page:
+                    type: integer
+                    format: int32
+        dify.enterprise.api.adminapi.ListWorkspacesReply:
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.adminapi.Workspace'
+                has_more:
+                    type: boolean
+                limit:
+                    type: integer
+                    format: int32
+                total:
+                    type: integer
+                    format: int32
+                page:
+                    type: integer
+                    format: int32
+        dify.enterprise.api.adminapi.Member:
+            type: object
+            properties:
+                id:
+                    type: string
+                name:
+                    type: string
+                email:
+                    type: string
+                status:
+                    type: string
+                interface_language:
+                    type: string
+                timezone:
+                    type: string
+                last_login_at:
+                    type: string
+                    format: date-time
+                last_login_ip:
+                    type: string
+                last_active_at:
+                    type: string
+                    format: date-time
+                initialized_at:
+                    type: string
+                    format: date-time
+                created_at:
+                    type: string
+                    format: date-time
+                updated_at:
+                    type: string
+                    format: date-time
+        dify.enterprise.api.adminapi.ModelCredentialAllocation:
+            type: object
+            properties:
+                credential_id:
+                    type: string
+                workspace_id:
+                    type: string
+                plugin_id:
+                    type: string
+                plugin_version:
+                    type: string
+                credential_name:
+                    type: string
+                credential_scope:
+                    type: string
+                    description: provider or model.
+                model_type:
+                    type: string
+                model_name:
+                    type: string
+                revision:
+                    type: string
+                synchronized:
+                    type: boolean
+                active:
+                    type: boolean
+                is_shared:
+                    type: boolean
+                    description: |-
+                        True for credentials assigned to all workspaces or more than one workspace.
+                         Shared credentials cannot be rotated through this API.
+                is_all_tenant:
+                    type: boolean
+                workspace_count:
+                    type: integer
+                    description: Number of distinct workspaces with a stored allocation.
+                    format: int32
+        dify.enterprise.api.adminapi.ModelCredentialJobInput:
+            type: object
+            properties:
+                item_ref:
+                    type: string
+                workspace_id:
+                    type: string
+                credential_name:
+                    type: string
+                credential_scope:
+                    type: string
+                    description: 'Model credential scope: provider or model. Omit for assign_existing.'
+                model_type:
+                    type: string
+                model_name:
+                    type: string
+                credentials:
+                    type: object
+                    description: Required for create_and_assign and rotate. Omit for assign_existing.
+                activate:
+                    type: boolean
+                credential_id:
+                    type: string
+                expected_revision:
+                    type: string
+        dify.enterprise.api.adminapi.ModelCredentialJobItem:
+            type: object
+            properties:
+                item_ref:
+                    type: string
+                workspace_id:
+                    type: string
+                status:
+                    type: string
+                    description: queued, running, succeeded, or failed.
+                stage:
+                    type: string
+                    description: |-
+                        The last recorded stage: validate, create, assign, rotate, sync, or activate.
+                         Omitted if no stage has been recorded.
+                credential_id:
+                    type: string
+                revision:
+                    type: string
+                error_code:
+                    type: string
+                    description: |-
+                        The most recent error, if any. Examples include WORKSPACE_NOT_FOUND,
+                         ACTIVATION_FAILED, and LEASE_EXHAUSTED.
+                retryable:
+                    type: boolean
+                    description: Whether the error can be retried. Use status to tell if processing has finished.
+        dify.enterprise.api.adminapi.ModelPluginCredentialSchema:
+            type: object
+            properties:
+                plugin_id:
+                    type: string
+                plugin_version:
+                    type: string
+                provider:
+                    type: string
+                provider_credential_schema:
+                    type: object
+                model_credential_schema:
+                    type: object
+        dify.enterprise.api.adminapi.Owner:
+            type: object
+            properties:
+                id:
+                    type: string
+                email:
+                    type: string
+                name:
+                    type: string
+        dify.enterprise.api.adminapi.SubmitModelCredentialJobReply:
+            type: object
+            properties:
+                job_id:
+                    type: string
+                status:
+                    type: string
+                    description: queued on acceptance. Poll the job to get its current status.
+        dify.enterprise.api.adminapi.SubmitModelCredentialJobReq:
+            type: object
+            properties:
+                operation:
+                    type: string
+                    description: |-
+                        Use create_and_assign, rotate or assign_existing. For assign_existing, send
+                         only item_ref, workspace_id, credential_id and optional activate per item.
+                plugin_id:
+                    type: string
+                plugin_version:
+                    type: string
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.adminapi.ModelCredentialJobInput'
+            description: |-
+                Submit a batch of up to 500 items with a request body of at most 1 MiB.
+                 The shared queue accepts up to 1,000 queued or running items. An idempotent
+                 replay can return its existing job even when the queue is full.
+        dify.enterprise.api.adminapi.SubmitToolCredentialJobReq:
+            type: object
+            properties:
+                operation:
+                    type: string
+                    description: |-
+                        Only assign_existing is supported. Set activate to select the workspace
+                         default for this tool without changing explicit workflow selections.
+                plugin_id:
+                    type: string
+                plugin_version:
+                    type: string
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.adminapi.ToolCredentialJobInput'
+            description: |-
+                Assign existing API key tool credentials in batches of up to 500 items and 1 MiB.
+                 Each item accepts only item_ref, workspace_id, credential_id and activate.
+        dify.enterprise.api.adminapi.ToolCredentialJobInput:
+            required:
+                - item_ref
+                - workspace_id
+                - credential_id
+            type: object
+            properties:
+                item_ref:
+                    type: string
+                workspace_id:
+                    type: string
+                activate:
+                    type: boolean
+                    description: Select this credential as the workspace default for the tool.
+                credential_id:
+                    type: string
+        dify.enterprise.api.adminapi.TransferWorkspaceOwnershipReply:
+            type: object
+            properties:
+                previous_owner:
+                    $ref: '#/components/schemas/dify.enterprise.api.adminapi.WorkspaceMember'
+                new_owner:
+                    $ref: '#/components/schemas/dify.enterprise.api.adminapi.WorkspaceMember'
+        dify.enterprise.api.adminapi.TransferWorkspaceOwnershipReq:
+            type: object
+            properties:
+                workspace_id:
+                    type: string
+                from_member_id:
+                    type: string
+                to_member_id:
+                    type: string
+                from_new_role:
+                    type: string
+        dify.enterprise.api.adminapi.UpdateGroupReq:
+            type: object
+            properties:
+                groupId:
+                    type: string
+                name:
+                    type: string
+        dify.enterprise.api.adminapi.UpdateMemberReq:
+            type: object
+            properties:
+                member_id:
+                    type: string
+                name:
+                    type: string
+                email:
+                    type: string
+                status:
+                    type: string
+                password:
+                    type: string
+                interface_language:
+                    type: string
+                timezone:
+                    type: string
+        dify.enterprise.api.adminapi.UpdateWorkspaceMemberReq:
+            type: object
+            properties:
+                workspace_id:
+                    type: string
+                member_id:
+                    type: string
+                workspace_role:
+                    type: string
+                    description: |-
+                        Built-in role: owner, admin, editor, or normal. Omit when setting rbac_role_name.
+                         Set exactly one of workspace_role and rbac_role_name to replace the member's role.
+                         Use the ownership transfer API to move an existing ownership.
+                rbac_role_name:
+                    type: string
+                    description: Exact name of a custom role in this workspace. Replaces all existing role bindings.
+        dify.enterprise.api.adminapi.UpdateWorkspaceReq:
+            type: object
+            properties:
+                workspace_id:
+                    type: string
+                name:
+                    type: string
+                status:
+                    type: string
+        dify.enterprise.api.adminapi.Workspace:
+            type: object
+            properties:
+                id:
+                    type: string
+                name:
+                    type: string
+                status:
+                    type: string
+                created_at:
+                    type: string
+                    format: date-time
+                updated_at:
+                    type: string
+                    format: date-time
+                owner:
+                    $ref: '#/components/schemas/dify.enterprise.api.adminapi.Owner'
+        dify.enterprise.api.adminapi.WorkspaceMember:
+            type: object
+            properties:
+                workspace_id:
+                    type: string
+                member_id:
+                    type: string
+                workspace_role:
+                    type: string
+                rbac_role_id:
+                    type: string
+                rbac_role_name:
+                    type: string
+tags:
+    - name: GroupMemberService
+    - name: GroupService
+    - name: MemberService
+    - name: ModelCredentialService
+    - name: WorkspaceMemberService
+    - name: WorkspaceService

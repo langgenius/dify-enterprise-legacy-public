@@ -1,0 +1,224 @@
+syntax = "proto3";
+package dify.enterprise.api.enterprise;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/enterprise/v1;v1";
+
+import "google/api/annotations.proto";
+import "pagination/pagination.proto";
+import "v1/common.proto";
+import "v1/contact.proto";
+import "validate/validate.proto";
+
+service EnterpriseMember {
+  rpc ListMembers(ListMembersReq) returns (ListMembersReply) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/members",
+    };
+  }
+
+  rpc ListMemberOptions(ListMemberOptionsReq)
+      returns (ListMemberOptionsReply) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/member-options",
+    };
+  }
+
+  rpc ListMemberWorkspaces(ListMemberWorkspacesReq)
+      returns (ListMemberWorkspacesReply) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/members/{id}/workspaces",
+    };
+  }
+
+  rpc GetMember(GetMemberReq) returns (GetMemberReply) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/members/{id}",
+    };
+  }
+
+  rpc CreateMember(CreateMemberReq) returns (CreateMemberReply) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/members",
+      body: "*",
+    };
+  }
+
+  rpc UpdateMember(UpdateMemberReq) returns (UpdateMemberReply) {
+    option (google.api.http) = {
+      put: "/v1/dashboard/api/members/{id}",
+      body: "*",
+    };
+  }
+
+  rpc DeleteMember(DeleteMemberReq) returns (DeleteMemberReply) {
+    option (google.api.http) = {
+      delete: "/v1/dashboard/api/members/{id}",
+    };
+  }
+
+  rpc ResetMemberPassword(ResetMemberPasswordReq)
+      returns (ResetMemberPasswordReply) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/members/{id}/reset-password",
+      body: "*",
+    };
+  }
+  rpc GetMemberRBACRoles(GetMemberRBACRolesReq)
+      returns (GetMemberRBACRolesReply) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/members/{id}/rbac-roles",
+    };
+  }
+  rpc UpdateMemberRBACRoles(UpdateMemberRBACRolesReq)
+      returns (UpdateMemberRBACRolesReply) {
+    option (google.api.http) = {
+      put: "/v1/dashboard/api/members/{id}/rbac-roles",
+      body: "*",
+    };
+  }
+}
+
+// List members messages
+message ListMembersReq {
+  string email = 1;
+  string status = 2;
+  string workspace_id = 3
+      [(validate.rules).string = { uuid: true, ignore_empty: true }];
+  int32 page_number = 4 [(validate.rules).int32 = { gte: 1 }];
+  int32 results_per_page = 5 [(validate.rules).int32 = { gte: 1, lte: 100 }];
+  bool reverse = 6;
+  string group_name = 7;
+}
+
+message ListMembersReply {
+  repeated AccountDetail data = 1;
+  pagination.Pagination pagination = 2;
+  // Maps every Account.id in data to its Contact, including unbound Contacts.
+  map<string, MemberIMContact> im_contacts_by_account_id = 3;
+}
+
+message MemberIMContact {
+  // Use this Contact ID to read details, set a binding, or delete a binding.
+  string contact_id = 1;
+  // Organization defaults for the current IM Channel. Empty when unbound.
+  // Currently contains at most one binding.
+  repeated ContactIMBinding im_bindings = 2;
+}
+
+// Get member messages
+message GetMemberReq {
+  string id = 1;
+}
+
+message GetMemberReply {
+  AccountDetail account = 1;
+}
+
+// Create member messages
+message CreateMemberReq {
+  string name = 1;
+  string email = 2;
+  string status = 3;
+}
+
+message CreateMemberReply {
+  string id = 1;
+  string password = 2;
+}
+
+// Update member messages
+message UpdateMemberReq {
+  string id = 1;
+  string name = 2;
+  string email = 3;
+  string status = 4;
+}
+
+message UpdateMemberReply {
+  Account account = 1;
+}
+
+// Delete member messages
+message DeleteMemberReq {
+  string id = 1;
+}
+
+message DeleteMemberReply {
+  Account account = 1;
+}
+
+// Reset member password messages
+message ResetMemberPasswordReq {
+  string id = 1;
+}
+
+message ResetMemberPasswordReply {
+  string id = 1;
+  string password = 2;
+}
+message GetMemberRBACRolesReq {
+  string id = 1;
+}
+
+message GetMemberRBACRolesReply {
+  string account_id = 1;
+  repeated RBACRole roles = 2;
+}
+
+message RBACRole {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  repeated string permissions = 4;
+}
+
+message UpdateMemberRBACRolesReq {
+  string id = 1;
+  repeated string role_ids = 2;
+}
+
+message UpdateMemberRBACRolesReply {
+  string account_id = 1;
+  repeated RBACRole roles = 2;
+}
+
+message ListMemberOptionsReq {
+  string email = 1;
+  string status = 2
+      [(validate.rules).string = { in: ["", "active", "banned", "pending"] }];
+  string workspace_id = 3
+      [(validate.rules).string = { uuid: true, ignore_empty: true }];
+  int32 page_number = 4 [(validate.rules).int32 = { gte: 1, lte: 100000 }];
+  int32 results_per_page = 5 [(validate.rules).int32 = { gte: 1, lte: 100 }];
+}
+
+message ListMemberOptionsReply {
+  repeated Account data = 1;
+  pagination.Pagination pagination = 2;
+}
+
+message ListMemberWorkspacesReq {
+  string id = 1 [(validate.rules).string = { uuid: true }];
+  string language = 2
+      [(validate.rules).string = { in: ["", "en", "ja", "zh"] }];
+}
+
+message MemberWorkspaceRole {
+  string id = 1;
+  string name = 2;
+}
+
+message MemberWorkspace {
+  string workspace_id = 1;
+  string workspace_name = 2;
+  // Legacy workspace role when rbac_enabled is false; empty ("") when rbac_enabled is true.
+  string role = 3;
+  // RBAC roles when rbac_enabled is true; may be empty if no binding exists.
+  repeated MemberWorkspaceRole rbac_roles = 4;
+}
+
+message ListMemberWorkspacesReply {
+  string account_id = 1;
+  bool rbac_enabled = 2;
+  repeated MemberWorkspace workspaces = 3;
+}

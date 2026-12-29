@@ -1,0 +1,80 @@
+# Runs the capacity benchmark inside the cluster, next to the Dify API.
+#   kubectl -n lts-3-13 create secret generic dify-benchmark-tokens \
+#     --from-literal=sse_stream=app-... --from-literal=empty_workflow=app-...
+#   kubectl -n lts-3-13 apply -f k8s-job.yaml && kubectl -n lts-3-13 logs -f job/dify-benchmark
+# Names follow the dify-helm chart with release name "dify" (namespace lts-3-13
+# is the 3.13 LTS UAT environment). Pin the API replicas for the duration of the run.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: dify-benchmark
+---
+# Read-only pod access lets the benchmark tell crashes (restartCount) from
+# rollouts and scaling (new pod UIDs).
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: dify-benchmark
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: dify-benchmark
+subjects:
+  - kind: ServiceAccount
+    name: dify-benchmark
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: dify-benchmark
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dify-benchmark
+data:
+  config.json: |
+    {
+      "target": {"apiUrl": "http://dify-api-svc:5001/v1"},
+      "inputs": {"workflowQuestion": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20"},
+      "platform": {"namespace": "lts-3-13", "selector": "app=dify-api"}
+    }
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: dify-benchmark
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      serviceAccountName: dify-benchmark
+      restartPolicy: Never
+      containers:
+        - name: benchmark
+          # CI (.github/workflows/benchmark-build.yml) publishes only release-tag or
+          # commit-sha tags; there is no :latest. Replace <tag> before applying.
+          image: langgenius/dify-benchmark:<tag>
+          env:
+            - name: BENCHMARK_TOKEN_SSE_STREAM
+              valueFrom: {secretKeyRef: {name: dify-benchmark-tokens, key: sse_stream}}
+            - name: BENCHMARK_TOKEN_EMPTY_WORKFLOW
+              valueFrom: {secretKeyRef: {name: dify-benchmark-tokens, key: empty_workflow}}
+          volumeMounts:
+            - name: config
+              mountPath: /app/benchmark/config.json
+              subPath: config.json
+          resources:
+            # Measured UAT capacity is tens of streams or requests/s, far below
+            # this limit. The generator reports itself as the bottleneck when
+            # it uses 90% of the CPU limit.
+            requests: {cpu: 250m, memory: 512Mi}
+            limits: {cpu: "1", memory: 2Gi}
+      volumes:
+        - name: config
+          configMap:
+            name: dify-benchmark

@@ -1,0 +1,90 @@
+name: db-integration-test
+
+on:
+  pull_request:
+    branches:
+      - main
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  postgres:
+    name: postgres-${{ matrix.version }}
+    runs-on: depot-ubuntu-24.04-4
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ${{ fromJSON(github.event_name == 'pull_request' && '["18"]' || '["15", "16", "17", "18"]') }}
+    services:
+      postgres:
+        image: postgres:${{ matrix.version }}
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: setup go env
+        uses: actions/setup-go@v6
+        with:
+          go-version: "1.26"
+          cache: true
+          cache-dependency-path: "**/go.sum"
+
+      - name: run postgres integration tests
+        env:
+          TEST_DB_DRIVER: postgres
+          TEST_DB_DSN: postgres://postgres:postgres@127.0.0.1:5432/postgres?sslmode=disable
+        run: |
+          make test-db
+
+  mysql:
+    name: mysql-${{ matrix.version }}
+    runs-on: depot-ubuntu-24.04-4
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ${{ fromJSON(github.event_name == 'pull_request' && '["8.4"]' || '["8.0", "8.4"]') }}
+    services:
+      mysql:
+        image: mysql:${{ matrix.version }}
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -uroot -proot --silent"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: setup go env
+        uses: actions/setup-go@v6
+        with:
+          go-version: "1.26"
+          cache: true
+          cache-dependency-path: "**/go.sum"
+
+      - name: run mysql integration tests
+        env:
+          TEST_DB_DRIVER: mysql
+          TEST_DB_DSN: root:root@tcp(127.0.0.1:3306)/?charset=utf8mb4&parseTime=true&loc=UTC
+        run: |
+          make test-db

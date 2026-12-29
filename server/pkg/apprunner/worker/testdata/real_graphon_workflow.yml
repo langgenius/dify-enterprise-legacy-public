@@ -1,0 +1,23 @@
+kind: app
+app:
+  mode: workflow
+workflow:
+  graph:
+    nodes:
+      - id: start
+        data:
+          type: start
+          variables:
+            - variable: query
+              label: query
+              type: text-input
+              required: false
+      - id: end
+        data:
+          type: end
+          outputs:
+            - variable: z
+              value_selector: [sys, user_id]
+    edges:
+      - source: start
+        target: end

@@ -1,0 +1,831 @@
+# Generated with protoc-gen-openapi
+# https://github.com/google/gnostic/tree/master/cmd/protoc-gen-openapi
+
+openapi: 3.0.3
+info:
+    title: ""
+    version: 0.0.1
+paths:
+    /admin-api/v1/groups:
+        get:
+            tags:
+                - GroupService
+            description: List all Groups
+            operationId: GroupService_ListGroups
+            parameters:
+                - name: name
+                  in: query
+                  schema:
+                    type: string
+                - name: page
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: limit
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.ListGroupsRes'
+        post:
+            tags:
+                - GroupService
+            description: Create a new Group
+            operationId: GroupService_CreateGroup
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.adminapi.CreateGroupReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.Group'
+    /admin-api/v1/groups/{groupId}:
+        get:
+            tags:
+                - GroupService
+            description: Get a single Group by ID
+            operationId: GroupService_GetGroup
+            parameters:
+                - name: groupId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.Group'
+        put:
+            tags:
+                - GroupService
+            description: Update (replace) a Group's name
+            operationId: GroupService_UpdateGroup
+            parameters:
+                - name: groupId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.adminapi.UpdateGroupReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.Group'
+        delete:
+            tags:
+                - GroupService
+            description: Delete a Group
+            operationId: GroupService_DeleteGroup
+            parameters:
+                - name: groupId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /admin-api/v1/groups/{groupId}/members:
+        get:
+            tags:
+                - GroupMemberService
+            description: List all members in a Group
+            operationId: GroupMemberService_ListGroupMembers
+            parameters:
+                - name: groupId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: page
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: limit
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.ListGroupMembersRes'
+        post:
+            tags:
+                - GroupMemberService
+            description: Add a member to a Group
+            operationId: GroupMemberService_AddGroupMember
+            parameters:
+                - name: groupId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.adminapi.AddGroupMemberReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.GroupMember'
+    /admin-api/v1/groups/{groupId}/members/{memberId}:
+        delete:
+            tags:
+                - GroupMemberService
+            description: Remove a member from a Group
+            operationId: GroupMemberService_DeleteGroupMember
+            parameters:
+                - name: groupId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: memberId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /admin-api/v1/members:
+        get:
+            tags:
+                - MemberService
+            operationId: MemberService_ListMembers
+            parameters:
+                - name: name
+                  in: query
+                  schema:
+                    type: string
+                - name: email
+                  in: query
+                  schema:
+                    type: string
+                - name: status
+                  in: query
+                  schema:
+                    type: string
+                - name: page
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: limit
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.ListMembersReply'
+        post:
+            tags:
+                - MemberService
+            operationId: MemberService_CreateMember
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.adminapi.CreateMemberReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.Member'
+    /admin-api/v1/members/{member_id}:
+        get:
+            tags:
+                - MemberService
+            operationId: MemberService_GetMember
+            parameters:
+                - name: member_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.Member'
+        put:
+            tags:
+                - MemberService
+            operationId: MemberService_UpdateMember
+            parameters:
+                - name: member_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.adminapi.UpdateMemberReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.Member'
+        delete:
+            tags:
+                - MemberService
+            operationId: MemberService_DeleteMember
+            parameters:
+                - name: member_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /admin-api/v1/workspaces:
+        get:
+            tags:
+                - WorkspaceService
+            operationId: WorkspaceService_ListWorkspaces
+            parameters:
+                - name: name
+                  in: query
+                  schema:
+                    type: string
+                - name: status
+                  in: query
+                  schema:
+                    type: string
+                - name: page
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: limit
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.ListWorkspacesReply'
+        post:
+            tags:
+                - WorkspaceService
+            operationId: WorkspaceService_CreateWorkspace
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.adminapi.CreateWorkspaceReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.Workspace'
+    /admin-api/v1/workspaces/{workspace_id}:
+        get:
+            tags:
+                - WorkspaceService
+            operationId: WorkspaceService_GetWorkspace
+            parameters:
+                - name: workspace_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.Workspace'
+        put:
+            tags:
+                - WorkspaceService
+            operationId: WorkspaceService_UpdateWorkspace
+            parameters:
+                - name: workspace_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.adminapi.UpdateWorkspaceReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.Workspace'
+        delete:
+            tags:
+                - WorkspaceService
+            operationId: WorkspaceService_DeleteWorkspace
+            parameters:
+                - name: workspace_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /admin-api/v1/workspaces/{workspace_id}/members:
+        get:
+            tags:
+                - WorkspaceMemberService
+            operationId: WorkspaceMemberService_ListWorkspaceMembers
+            parameters:
+                - name: workspace_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: workspace_role
+                  in: query
+                  schema:
+                    type: string
+                - name: page
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: limit
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.ListWorkspaceMembersReply'
+        post:
+            tags:
+                - WorkspaceMemberService
+            operationId: WorkspaceMemberService_AddWorkspaceMember
+            parameters:
+                - name: workspace_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.adminapi.AddWorkspaceMemberReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.WorkspaceMember'
+    /admin-api/v1/workspaces/{workspace_id}/members/{member_id}:
+        get:
+            tags:
+                - WorkspaceMemberService
+            operationId: WorkspaceMemberService_GetWorkspaceMember
+            parameters:
+                - name: workspace_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: member_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.WorkspaceMember'
+        put:
+            tags:
+                - WorkspaceMemberService
+            operationId: WorkspaceMemberService_UpdateWorkspaceMember
+            parameters:
+                - name: workspace_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: member_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.adminapi.UpdateWorkspaceMemberReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.WorkspaceMember'
+        delete:
+            tags:
+                - WorkspaceMemberService
+            operationId: WorkspaceMemberService_DeleteWorkspaceMember
+            parameters:
+                - name: workspace_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: member_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /admin-api/v1/workspaces/{workspace_id}/ownership/transfer:
+        post:
+            tags:
+                - WorkspaceMemberService
+            operationId: WorkspaceMemberService_TransferWorkspaceOwnership
+            parameters:
+                - name: workspace_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.adminapi.TransferWorkspaceOwnershipReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.adminapi.TransferWorkspaceOwnershipReply'
+components:
+    schemas:
+        dify.enterprise.api.adminapi.AddGroupMemberReq:
+            type: object
+            properties:
+                groupId:
+                    type: string
+                memberId:
+                    type: string
+        dify.enterprise.api.adminapi.AddWorkspaceMemberReq:
+            type: object
+            properties:
+                workspace_id:
+                    type: string
+                member_id:
+                    type: string
+                workspace_role:
+                    type: string
+        dify.enterprise.api.adminapi.CreateGroupReq:
+            type: object
+            properties:
+                name:
+                    type: string
+        dify.enterprise.api.adminapi.CreateMemberReq:
+            type: object
+            properties:
+                name:
+                    type: string
+                email:
+                    type: string
+                password:
+                    type: string
+                interface_language:
+                    type: string
+                timezone:
+                    type: string
+        dify.enterprise.api.adminapi.CreateWorkspaceReq:
+            type: object
+            properties:
+                name:
+                    type: string
+                ownerEmail:
+                    type: string
+        dify.enterprise.api.adminapi.Group:
+            type: object
+            properties:
+                id:
+                    type: string
+                name:
+                    type: string
+                created_at:
+                    type: string
+                    format: date-time
+                updated_at:
+                    type: string
+                    format: date-time
+        dify.enterprise.api.adminapi.GroupMember:
+            type: object
+            properties:
+                group_id:
+                    type: string
+                member_id:
+                    type: string
+        dify.enterprise.api.adminapi.ListGroupMembersRes:
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.adminapi.GroupMember'
+                has_more:
+                    type: boolean
+                limit:
+                    type: integer
+                    format: int32
+                total:
+                    type: integer
+                    format: int32
+                page:
+                    type: integer
+                    format: int32
+        dify.enterprise.api.adminapi.ListGroupsRes:
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.adminapi.Group'
+                has_more:
+                    type: boolean
+                limit:
+                    type: integer
+                    format: int32
+                total:
+                    type: integer
+                    format: int32
+                page:
+                    type: integer
+                    format: int32
+        dify.enterprise.api.adminapi.ListMembersReply:
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.adminapi.Member'
+                has_more:
+                    type: boolean
+                limit:
+                    type: integer
+                    format: int32
+                total:
+                    type: integer
+                    format: int32
+                page:
+                    type: integer
+                    format: int32
+        dify.enterprise.api.adminapi.ListWorkspaceMembersReply:
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.adminapi.WorkspaceMember'
+                has_more:
+                    type: boolean
+                limit:
+                    type: integer
+                    format: int32
+                total:
+                    type: integer
+                    format: int32
+                page:
+                    type: integer
+                    format: int32
+        dify.enterprise.api.adminapi.ListWorkspacesReply:
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.adminapi.Workspace'
+                has_more:
+                    type: boolean
+                limit:
+                    type: integer
+                    format: int32
+                total:
+                    type: integer
+                    format: int32
+                page:
+                    type: integer
+                    format: int32
+        dify.enterprise.api.adminapi.Member:
+            type: object
+            properties:
+                id:
+                    type: string
+                name:
+                    type: string
+                email:
+                    type: string
+                status:
+                    type: string
+                interface_language:
+                    type: string
+                timezone:
+                    type: string
+                last_login_at:
+                    type: string
+                    format: date-time
+                last_login_ip:
+                    type: string
+                last_active_at:
+                    type: string
+                    format: date-time
+                initialized_at:
+                    type: string
+                    format: date-time
+                created_at:
+                    type: string
+                    format: date-time
+                updated_at:
+                    type: string
+                    format: date-time
+        dify.enterprise.api.adminapi.Owner:
+            type: object
+            properties:
+                id:
+                    type: string
+                email:
+                    type: string
+                name:
+                    type: string
+        dify.enterprise.api.adminapi.TransferWorkspaceOwnershipReply:
+            type: object
+            properties:
+                previous_owner:
+                    $ref: '#/components/schemas/dify.enterprise.api.adminapi.WorkspaceMember'
+                new_owner:
+                    $ref: '#/components/schemas/dify.enterprise.api.adminapi.WorkspaceMember'
+        dify.enterprise.api.adminapi.TransferWorkspaceOwnershipReq:
+            type: object
+            properties:
+                workspace_id:
+                    type: string
+                from_member_id:
+                    type: string
+                to_member_id:
+                    type: string
+                from_new_role:
+                    type: string
+        dify.enterprise.api.adminapi.UpdateGroupReq:
+            type: object
+            properties:
+                groupId:
+                    type: string
+                name:
+                    type: string
+        dify.enterprise.api.adminapi.UpdateMemberReq:
+            type: object
+            properties:
+                member_id:
+                    type: string
+                name:
+                    type: string
+                email:
+                    type: string
+                status:
+                    type: string
+                password:
+                    type: string
+                interface_language:
+                    type: string
+                timezone:
+                    type: string
+        dify.enterprise.api.adminapi.UpdateWorkspaceMemberReq:
+            type: object
+            properties:
+                workspace_id:
+                    type: string
+                member_id:
+                    type: string
+                workspace_role:
+                    type: string
+        dify.enterprise.api.adminapi.UpdateWorkspaceReq:
+            type: object
+            properties:
+                workspace_id:
+                    type: string
+                name:
+                    type: string
+                status:
+                    type: string
+        dify.enterprise.api.adminapi.Workspace:
+            type: object
+            properties:
+                id:
+                    type: string
+                name:
+                    type: string
+                status:
+                    type: string
+                created_at:
+                    type: string
+                    format: date-time
+                updated_at:
+                    type: string
+                    format: date-time
+                owner:
+                    $ref: '#/components/schemas/dify.enterprise.api.adminapi.Owner'
+        dify.enterprise.api.adminapi.WorkspaceMember:
+            type: object
+            properties:
+                workspace_id:
+                    type: string
+                member_id:
+                    type: string
+                workspace_role:
+                    type: string
+tags:
+    - name: GroupMemberService
+    - name: GroupService
+    - name: MemberService
+    - name: WorkspaceMemberService
+    - name: WorkspaceService

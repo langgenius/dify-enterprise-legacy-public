@@ -1,0 +1,87 @@
+{{ if eq .Repo "lambda" }}
+FROM {{ .Addr }} AS builder
+
+WORKDIR /app
+COPY . /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+{{ if .UseUv }}
+{{ if .PipMirror }}
+ENV UV_DEFAULT_INDEX={{ .PipMirror }}
+RUN python -m pip install --no-cache-dir uv -i {{ .PipMirror }} --trusted-host {{ .PipHost }}
+{{ else }}
+RUN python -m pip install --no-cache-dir uv
+{{ end }}
+ENV UV_LINK_MODE=copy
+ENV UV_COMPILE_BYTECODE=1
+RUN uv sync --no-dev --no-cache
+{{ else }}
+RUN python -m venv /app/.venv
+{{ if .PipMirror }}
+RUN /app/.venv/bin/pip install --no-cache-dir -r requirements.txt -i {{ .PipMirror }} --trusted-host {{ .PipHost }}
+{{ else }}
+RUN /app/.venv/bin/pip install --no-cache-dir -r requirements.txt
+{{ end }}
+{{ end }}
+
+ENV PATH="/app/.venv/bin:$PATH"
+
+RUN chmod -R 755 /app/*.sh
+
+{{ if .PreCompile }}
+RUN python -c "import dify_plugin" && python -m compileall -d /app
+{{ end }}
+
+FROM {{ .Addr }} AS runtime
+
+COPY --from=public.ecr.aws/awsguru/aws-lambda-adapter:0.8.4 /lambda-adapter /opt/extensions/lambda-adapter
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY --from=builder /app /app
+
+ENV PATH="/app/.venv/bin:$PATH"
+
+ENTRYPOINT ["/app/entrypoint.sh"]
+{{ else }}
+FROM {{ .Addr }}
+WORKDIR /app
+ADD . /app
+
+{{ if ne .Repo "langgenius" }}
+RUN apt update && apt install -y --no-install-recommends \
+    ffmpeg \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/* 
+{{ end }}
+
+{{ if .UseUv }}
+{{ if .PipMirror }}
+ENV UV_DEFAULT_INDEX={{ .PipMirror }}
+{{ end }}
+ENV UV_LINK_MODE=copy
+ENV UV_COMPILE_BYTECODE=1
+RUN uv sync --no-dev
+ENV PATH="/app/.venv/bin:$PATH"
+{{ else }}
+{{ if .PipMirror }}
+RUN pip install -r requirements.txt -i {{ .PipMirror }} --trusted-host {{ .PipHost }}
+{{ else }}
+RUN pip install -r requirements.txt
+{{ end }}
+{{ end }}
+
+RUN chmod -R 755 /app/*.sh
+
+{{ if .PreCompile }}
+RUN python -c "import dify_plugin" && python -m compileall -d /app
+{{ end }}
+
+ENTRYPOINT ["/app/entrypoint.sh"]
+{{ end }}

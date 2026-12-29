@@ -1,0 +1,251 @@
+syntax = "proto3";
+package dify.enterprise.api.enterprise;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/enterprise/v1;v1";
+
+import "google/api/annotations.proto";
+import "validate/validate.proto";
+import "pagination/pagination.proto";
+import "v1/common.proto";
+
+service EnterpriseWorkspace {
+  rpc ListWorkSpaces(ListWorkSpacesReq) returns (ListWorkspacesReply) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/workspaces",
+    };
+  }
+
+  rpc GetWorkspace(GetWorkspaceReq) returns (GetWorkspaceReply) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/workspaces/{id}",
+    };
+  }
+
+  rpc CreateWorkspace(CreateWorkspaceReq) returns (CreateWorkspaceReply) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/workspaces",
+      body: "*",
+    };
+  }
+
+  rpc UpdateWorkspace(UpdateWorkspaceReq) returns (UpdateWorkspaceReply) {
+    option (google.api.http) = {
+      put: "/v1/dashboard/api/workspaces/{id}",
+      body: "*",
+    };
+  }
+
+  rpc DeleteWorkspace(DeleteWorkspaceReq) returns (DeleteWorkspaceReply) {
+    option (google.api.http) = {
+      delete: "/v1/dashboard/api/workspaces/{id}",
+    };
+  }
+
+  rpc JoinWorkspace(JoinWorkspaceReq) returns (JoinWorkspaceReply) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/workspaces/{id}/member",
+      body: "*",
+    };
+  }
+
+  rpc TransferWorkspaceOwnership(TransferWorkspaceOwnershipReq)
+      returns (TransferWorkspaceOwnershipReply) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/workspaces/{id}/ownership/transfer",
+      body: "*",
+    };
+  }
+
+  rpc UpdateWorkspacePermission(UpdateWorkspacePermissionReq)
+      returns (UpdateWorkspacePermissionReply) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/workspaces/{id}/permission",
+      body: "*",
+    };
+  }
+
+  rpc GetWorkspacePermission(GetWorkspacePermissionReq)
+      returns (GetWorkspacePermissionReply) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/workspaces/{id}/permission",
+    };
+  }
+
+  rpc InnerGetWorkspacePermission(GetWorkspacePermissionReq)
+      returns (GetWorkspacePermissionReply) {
+    option (google.api.http) = {
+      get: "/inner/api/workspaces/{id}/permission",
+    };
+  }
+
+  // Inner API: try to add an account to default workspace (if configured).
+  rpc InnerTryAddAccountToDefaultWorkspace(
+      InnerTryAddAccountToDefaultWorkspaceReq)
+      returns (InnerTryAddAccountToDefaultWorkspaceReply) {
+    option (google.api.http) = {
+      post: "/inner/api/default-workspace/members",
+      body: "*",
+    };
+  }
+
+  rpc GetDefaultWorkspace(GetDefaultWorkspaceReq)
+      returns (GetDefaultWorkspaceReply) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/default-workspace",
+    };
+  }
+
+  rpc SetDefaultWorkspace(SetDefaultWorkspaceReq)
+      returns (SetDefaultWorkspaceReply) {
+    option (google.api.http) = {
+      put: "/v1/dashboard/api/workspaces/{id}/default",
+      body: "*",
+    };
+  }
+
+  rpc ClearDefaultWorkspace(ClearDefaultWorkspaceReq)
+      returns (ClearDefaultWorkspaceReply) {
+    option (google.api.http) = {
+      delete: "/v1/dashboard/api/default-workspace",
+    };
+  }
+}
+
+// Workspace permission
+message WorkspacePermission {
+  string workspace_id = 1;
+  bool allow_member_invite = 2;
+  bool allow_owner_transfer = 3;
+}
+
+// Update workspace permission messages
+message UpdateWorkspacePermissionReq {
+  string id = 1;
+  WorkspacePermission permission = 2;
+}
+
+message UpdateWorkspacePermissionReply {
+  string message = 1;
+  WorkspacePermission permission = 2;
+}
+
+// Get workspace permission messages
+message GetWorkspacePermissionReq {
+  string id = 1;
+}
+
+message GetWorkspacePermissionReply {
+  WorkspacePermission permission = 1;
+}
+
+// List workspaces messages
+message ListWorkSpacesReq {
+  string name = 1;
+  string status = 2;
+  string workspace_id = 3
+      [(validate.rules).string = { uuid: true, ignore_empty: true }];
+  int32 page_number = 4 [(validate.rules).int32 = { gte: 1 }];
+  int32 results_per_page = 5 [(validate.rules).int32 = { gte: 1, lte: 100 }];
+  bool reverse = 6;
+}
+
+message ListWorkspacesReply {
+  repeated Workspace data = 1;
+  pagination.Pagination pagination = 2;
+}
+
+// Get workspace messages
+message GetWorkspaceReq {
+  string id = 1;
+}
+
+message GetWorkspaceReply {
+  Workspace workspace = 1;
+}
+
+// Create workspace messages
+message CreateWorkspaceReq {
+  string name = 1;
+  string email = 2;
+  string status = 3;
+}
+
+message CreateWorkspaceReply {
+  Workspace workspace = 1;
+}
+
+// Update workspace messages
+message UpdateWorkspaceReq {
+  string id = 1;
+  string name = 2;
+  reserved 3;
+  reserved "email";
+  string status = 4;
+}
+
+message UpdateWorkspaceReply {
+  Workspace workspace = 1;
+}
+
+// Delete workspace messages
+message DeleteWorkspaceReq {
+  string id = 1;
+}
+
+message DeleteWorkspaceReply {}
+
+// Join workspace messages
+message JoinWorkspaceReq {
+  string id = 1;
+  string email = 2;
+  string role = 3;
+  string rbac_role = 4;
+}
+
+message JoinWorkspaceReply {
+  string message = 1;
+}
+
+// Transfer workspace ownership messages
+message TransferWorkspaceOwnershipReq {
+  string id = 1;
+  string new_owner_member_id = 2;
+  string from_member_id = 3;
+}
+
+message TransferWorkspaceOwnershipReply {
+  string message = 1;
+}
+
+// Default workspace messages
+message GetDefaultWorkspaceReq {}
+
+message GetDefaultWorkspaceReply {
+  string workspace_id = 1;
+  Workspace workspace = 2;
+}
+
+message SetDefaultWorkspaceReq {
+  string id = 1;
+}
+
+message SetDefaultWorkspaceReply {
+  string workspace_id = 1;
+}
+
+message ClearDefaultWorkspaceReq {}
+
+message ClearDefaultWorkspaceReply {}
+
+// Inner API messages
+message InnerTryAddAccountToDefaultWorkspaceReq {
+  string account_id = 1 [(validate.rules).string.uuid = true];
+}
+
+message InnerTryAddAccountToDefaultWorkspaceReply {
+  // Empty if no default workspace configured.
+  string workspace_id = 1;
+  // Whether the request ensured the membership exists.
+  bool joined = 2;
+  string message = 3;
+}

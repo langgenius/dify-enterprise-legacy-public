@@ -1,0 +1,43 @@
+syntax = "proto3";
+package dify.enterprise.api.appdeploy.v1;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/appdeploy/v1;v1";
+
+import "google/api/annotations.proto";
+import "v1/appdeploy_common.proto";
+import "v1/api_token_route.proto";
+
+service WebAppRouteService {
+  rpc ResolveWebAppRoute(ResolveWebAppRouteRequest)
+      returns (ResolveWebAppRouteResponse) {
+    option (google.api.http) = {
+      post: "/inner/api/app-deploy/web-app-route"
+      body: "*"
+    };
+  }
+}
+
+message ResolveWebAppRouteRequest {
+  string app_code = 1;
+  string passport = 2;
+}
+
+message ResolveWebAppRouteResponse {
+  string decision = 1;
+  string environment_id = 2;
+  string namespace = 3;
+  string service_name = 4;
+  int32 service_port = 5;
+  string app_id = 6;
+  string tenant_id = 7;
+  string deployment_id = 8;
+  string serving_revision_id = 9;
+  RouteTargetKind target_kind = 10;
+  string direct_upstream = 11;
+  int64 assignment_generation = 12;
+  string user_id = 13;
+  string user_from = 14;
+  string user_auth_type = 15;
+  string file_grant = 16;
+  int64 file_grant_expires_at = 17;
+}

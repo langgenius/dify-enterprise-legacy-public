@@ -1,0 +1,24 @@
+@import './light.css';
+@import './dark.css';
+
+@theme inline {
+  --color-components-progress-brand-progress: var(--components-progress-brand-progress);
+  --color-components-progress-brand-border: var(--components-progress-brand-border);
+  --color-components-progress-brand-bg: var(--components-progress-brand-bg);
+
+  --color-components-progress-white-progress: var(--components-progress-white-progress);
+  --color-components-progress-white-border: var(--components-progress-white-border);
+  --color-components-progress-white-bg: var(--components-progress-white-bg);
+
+  --color-components-progress-gray-progress: var(--components-progress-gray-progress);
+  --color-components-progress-gray-border: var(--components-progress-gray-border);
+  --color-components-progress-gray-bg: var(--components-progress-gray-bg);
+
+  --color-components-progress-warning-progress: var(--components-progress-warning-progress);
+  --color-components-progress-warning-border: var(--components-progress-warning-border);
+  --color-components-progress-warning-bg: var(--components-progress-warning-bg);
+
+  --color-components-progress-error-progress: var(--components-progress-error-progress);
+  --color-components-progress-error-border: var(--components-progress-error-border);
+  --color-components-progress-error-bg: var(--components-progress-error-bg);
+}

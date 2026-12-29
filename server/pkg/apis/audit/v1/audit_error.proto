@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package dify.enterprise.api.audit;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/audit/v1;v1";
+
+import "errors/errors.proto";
+
+enum ErrorReason {
+  option (errors.default_code) = 500;
+  UNKNOWN = 0 [(errors.code) = 500];
+  INTERNAL = 1 [(errors.code) = 500];
+
+  // system error 10xxxx
+  DATABASE = 100001 [(errors.code) = 500];
+
+  // common parameter errors 1001xx
+  INVALID_REQUEST_PARAMETER = 100101 [(errors.code) = 400];
+  MISSING_REQUIRED_PARAMETER = 100102 [(errors.code) = 400];
+  INVALID_INTERFACE_LANGUAGE = 100103 [(errors.code) = 400];
+  INVALID_TIMEZONE = 100104 [(errors.code) = 400];
+
+  // authorization and authentication errors 1002xx
+  INVALID_TOKEN = 100203 [(errors.code) = 401];
+  GENERATE_TOKEN_FAILED = 100204 [(errors.code) = 500];
+  INVALID_PASSWORD = 100207 [(errors.code) = 400];
+
+  // encode/decode errors 1003xx
+  ENCODE_FAILED = 100301 [(errors.code) = 500];
+  DECODE_FAILED = 100302 [(errors.code) = 500];
+  INVALID_UUID = 100303 [(errors.code) = 500];
+  INVALID_JSON = 100304 [(errors.code) = 500];
+
+  INVALID_ARGUMENT = 100401 [(errors.code) = 400];
+
+  // common db query errors 1005xx
+  NOT_FOUND = 100501 [(errors.code) = 404];
+  ALREADY_EXISTS = 100502 [(errors.code) = 409];
+  CONFLICT = 100503 [(errors.code) = 409];
+
+  // audit log errors 1006xx
+  UNSUPPORTED_SEARCH_RANGE = 100601 [(errors.code) = 400];
+}

@@ -1,0 +1,179 @@
+syntax = "proto3";
+package dify.enterprise.common.conf;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/common";
+
+import "google/protobuf/duration.proto";
+
+message K8sEnvironment {
+  bool enabled = 1;
+}
+
+message Environment {
+  K8sEnvironment k8s = 1;
+}
+
+message DbInstance {
+  string engine = 1;
+  string host = 2;
+  int32 port = 3;
+  reserved 4, 5;
+  string timezone = 6;
+  DialectOptions dialect_options = 7;
+}
+
+message DialectOptions {
+  PostgresOptions postgres = 1;
+  MysqlOptions mysql = 2;
+}
+
+message PostgresOptions {
+  string ssl_mode = 1;
+  string uri_scheme = 2;
+  string extras = 3;
+}
+
+message MysqlOptions {
+  string params = 1;
+  bool tls = 2;
+}
+
+message DatabaseRef {
+  string name = 1;
+  string user = 2;
+  string password = 3;
+}
+
+message RedisStandalone {
+  string addr = 1;
+  int32 port = 2;
+}
+
+message RedisSentinel {
+  // Tag 5 was `socket_timeout`. The field had no clean home — go-redis
+  // FailoverOptions has no sentinel-only timeout, sentinel-RPC and
+  // master/replica I/O share ReadTimeout/WriteTimeout, and dial is governed
+  // by common.dial_timeout. Reserved so the tag isn't recycled into a
+  // different meaning.
+  reserved 5;
+  reserved "socket_timeout";
+
+  // Comma-separated so env vars (REDIS_SENTINEL_ADDRS) can populate it
+  // directly.
+  string addrs = 1;
+  string service_name = 2;
+  string sentinel_username = 3;
+  string sentinel_password = 4;
+}
+
+message RedisCommon {
+  string username = 1;
+  string password = 2;
+  int32 db = 3;
+  bool use_ssl = 4;
+  google.protobuf.Duration read_timeout = 5;
+  google.protobuf.Duration write_timeout = 6;
+  int32 max_retries = 7;
+  google.protobuf.Duration dial_timeout = 8;
+  // When true, authenticate to Azure Cache for Redis using Entra ID
+  // (managed identity) instead of a static password. The go-redis-entraid
+  // SDK's DefaultAzureCredential chain is used, which supports system-
+  // assigned MI, user-assigned MI (via AZURE_CLIENT_ID), and local-dev
+  // credentials (Azure CLI) automatically.
+  bool use_azure_managed_identity = 9;
+}
+
+// Redis deployment config for the main cache / lock / scheduler. Supported
+// modes: "standalone", "sentinel".
+message Redis {
+  // Tags 1-9 reserved to block the old flat-schema field names from
+  // silently coming back; current fields start at 20. Tag 23 is reserved
+  // for a retired `cluster` field so that a re-introduction would be a
+  // deliberate schema decision, not an accidental revert.
+  reserved 1, 2, 3, 4, 5, 6, 7, 8, 9, 23;
+  reserved "network", "addr", "read_timeout", "write_timeout", "username",
+      "password", "db", "use_ssl", "port", "cluster";
+
+  // String, not enum: protojson's DiscardUnknown silently drops unknown
+  // enum values, so a typo like `mode: sntinel` would decay to the default
+  // and quietly boot the wrong topology. Required; empty is a hard error.
+  // Allowed: "standalone", "sentinel".
+  string mode = 20;
+  RedisStandalone standalone = 21;
+  RedisSentinel sentinel = 22;
+  RedisCommon common = 24;
+}
+
+// ObjectStorage selects one object-storage provider and its credentials.
+// type values mirror dify-cloud-kit: aws_s3 | azure_blob | gcs | aliyun_oss |
+// tencent_cos | huawei_obs | volcengine_tos | local
+message ObjectStorage {
+  string type = 1;
+  string bucket = 2;
+  message S3 {
+    string endpoint = 1;
+    string region = 2;
+    string access_key = 3;
+    string secret_key = 4;
+    bool use_path_style = 5;
+    bool use_aws = 6;
+    bool use_iam_role = 7;
+  }
+  message AzureBlob {
+    string connection_string = 1;
+    bool use_managed_identity = 2;
+    string service_url = 3;
+  }
+  message GCS {
+    string credentials_b64 = 1;
+  }
+  message AliyunOSS {
+    string region = 1;
+    string endpoint = 2;
+    string access_key = 3;
+    string secret_key = 4;
+    string auth_version = 5;
+    string path = 6;
+  }
+  message TencentCOS {
+    string region = 1;
+    string secret_id = 2;
+    string secret_key = 3;
+  }
+  message HuaweiOBS {
+    string access_key = 1;
+    string secret_key = 2;
+    string server = 3;
+    bool path_style = 4;
+  }
+  message VolcengineTOS {
+    string region = 1;
+    string endpoint = 2;
+    string access_key = 3;
+    string secret_key = 4;
+  }
+  message Local {
+    string path = 1;
+  }
+  S3 s3 = 3;
+  AzureBlob azure_blob = 4;
+  GCS gcs = 5;
+  AliyunOSS aliyun_oss = 6;
+  TencentCOS tencent_cos = 7;
+  HuaweiOBS huawei_obs = 8;
+  VolcengineTOS volcengine_tos = 9;
+  Local local = 10;
+}
+
+message AzureKeyVaultProviderConfig {
+  string url = 1;
+  int32 keySize = 2;
+  int32 rotationIntervalDays = 3;
+}
+
+message KeyProviderConfig {
+  // default to local if not present
+  string provider = 1;
+  // used when provider = azure-keyvault
+  optional AzureKeyVaultProviderConfig azureKeyVault = 2;
+}

@@ -1,0 +1,4021 @@
+# Generated with protoc-gen-openapi
+# https://github.com/google/gnostic/tree/master/cmd/protoc-gen-openapi
+
+openapi: 3.0.3
+info:
+    title: ""
+    version: 0.0.1
+paths:
+    /api/environment/{appCode}/conversations:
+        get:
+            tags:
+                - WebAppPublicService
+            operationId: WebAppPublicService_ListWebAppConversations
+            parameters:
+                - name: appCode
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: lastId
+                  in: query
+                  schema:
+                    type: string
+                - name: limit
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: pinned
+                  in: query
+                  schema:
+                    type: boolean
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+    /api/environment/{appCode}/conversations/{conversationId}:
+        delete:
+            tags:
+                - WebAppPublicService
+            operationId: WebAppPublicService_DeleteWebAppConversation
+            parameters:
+                - name: appCode
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: conversationId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+    /api/environment/{appCode}/conversations/{conversationId}/name:
+        post:
+            tags:
+                - WebAppPublicService
+            operationId: WebAppPublicService_RenameWebAppConversation
+            parameters:
+                - name: appCode
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: conversationId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.RenameWebAppConversationRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+    /api/environment/{appCode}/conversations/{conversationId}/pin:
+        patch:
+            tags:
+                - WebAppPublicService
+            operationId: WebAppPublicService_PinWebAppConversation
+            parameters:
+                - name: appCode
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: conversationId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+    /api/environment/{appCode}/conversations/{conversationId}/unpin:
+        patch:
+            tags:
+                - WebAppPublicService
+            operationId: WebAppPublicService_UnpinWebAppConversation
+            parameters:
+                - name: appCode
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: conversationId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+    /api/environment/{appCode}/login/status:
+        get:
+            tags:
+                - WebAppPublicService
+            operationId: WebAppPublicService_GetWebAppLoginStatus
+            parameters:
+                - name: appCode
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.GetWebAppLoginStatusResponse'
+    /api/environment/{appCode}/messages:
+        get:
+            tags:
+                - WebAppPublicService
+            operationId: WebAppPublicService_ListWebAppMessages
+            parameters:
+                - name: appCode
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: conversationId
+                  in: query
+                  schema:
+                    type: string
+                - name: firstId
+                  in: query
+                  schema:
+                    type: string
+                - name: limit
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+    /api/environment/{appCode}/messages/{messageId}/files/{fileId}:
+        get:
+            tags:
+                - WebAppPublicService
+            operationId: WebAppPublicService_GetWebAppMessageFile
+            parameters:
+                - name: appCode
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: messageId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: fileId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /api/environment/{appCode}/meta:
+        get:
+            tags:
+                - WebAppPublicService
+            operationId: WebAppPublicService_GetWebAppMeta
+            parameters:
+                - name: appCode
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+    /api/environment/{appCode}/parameters:
+        get:
+            tags:
+                - WebAppPublicService
+            operationId: WebAppPublicService_GetWebAppParameters
+            parameters:
+                - name: appCode
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+    /api/environment/{appCode}/passport:
+        get:
+            tags:
+                - WebAppPublicService
+            operationId: WebAppPublicService_CreateWebAppPassport
+            parameters:
+                - name: appCode
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: userId
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+    /api/environment/{appCode}/site:
+        get:
+            tags:
+                - WebAppPublicService
+            operationId: WebAppPublicService_GetWebAppSite
+            parameters:
+                - name: appCode
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+    /api/environment/{appCode}/webapp/access-mode:
+        get:
+            tags:
+                - WebAppPublicService
+            operationId: WebAppPublicService_GetWebAppAccessMode
+            parameters:
+                - name: appCode
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.GetWebAppAccessModeResponse'
+    /api/environment/{appCode}/webapp/permission:
+        get:
+            tags:
+                - WebAppPublicService
+            operationId: WebAppPublicService_GetWebAppPermission
+            parameters:
+                - name: appCode
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: appId
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.GetWebAppPermissionResponse'
+    /console/api/enterprise/app-deploy/apps/{app_id}/environments:
+        get:
+            tags:
+                - ConsoleDeploymentService
+            operationId: ConsoleDeploymentService_ListAppEnvironments
+            parameters:
+                - name: app_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.ListAppEnvironmentsResponse'
+    /console/api/enterprise/app-deploy/apps/{app_id}/environments/{environment_id}/api:
+        get:
+            tags:
+                - ConsoleAccessService
+            operationId: ConsoleAccessService_GetEnvironmentAPI
+            parameters:
+                - name: app_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: environment_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.EnvironmentAPI'
+        patch:
+            tags:
+                - ConsoleAccessService
+            operationId: ConsoleAccessService_UpdateEnvironmentAPI
+            parameters:
+                - name: app_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: environment_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.EnvironmentAPIUpdate'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.EnvironmentAPI'
+    /console/api/enterprise/app-deploy/apps/{app_id}/environments/{environment_id}/api-keys:
+        get:
+            tags:
+                - ConsoleAccessService
+            operationId: ConsoleAccessService_ListEnvironmentApiKeys
+            parameters:
+                - name: app_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: environment_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.ListEnvironmentApiKeysResponse'
+        post:
+            tags:
+                - ConsoleAccessService
+            operationId: ConsoleAccessService_CreateEnvironmentApiKey
+            parameters:
+                - name: app_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: environment_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.EnvironmentApiKey'
+    /console/api/enterprise/app-deploy/apps/{app_id}/environments/{environment_id}/api-keys/{api_key_id}:
+        delete:
+            tags:
+                - ConsoleAccessService
+            operationId: ConsoleAccessService_DeleteEnvironmentApiKey
+            parameters:
+                - name: app_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: environment_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: api_key_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.DeleteEnvironmentApiKeyResponse'
+    /console/api/enterprise/app-deploy/apps/{app_id}/environments/{environment_id}/server:
+        get:
+            tags:
+                - ConsoleAccessService
+            operationId: ConsoleAccessService_GetEnvironmentMCPServer
+            parameters:
+                - name: app_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: environment_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.EnvironmentMCPServer'
+    /console/api/enterprise/app-deploy/apps/{app_id}/environments/{environment_id}/site:
+        get:
+            tags:
+                - ConsoleAccessService
+            operationId: ConsoleAccessService_GetEnvironmentSite
+            parameters:
+                - name: app_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: environment_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.EnvironmentSite'
+        patch:
+            tags:
+                - ConsoleAccessService
+            operationId: ConsoleAccessService_UpdateEnvironmentSite
+            parameters:
+                - name: app_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: environment_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.EnvironmentSiteUpdate'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.EnvironmentSite'
+    /console/api/enterprise/app-deploy/apps/{app_id}/environments/{environment_id}/site/access-token-reset:
+        post:
+            tags:
+                - ConsoleAccessService
+            operationId: ConsoleAccessService_ResetEnvironmentSiteAccessToken
+            parameters:
+                - name: app_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: environment_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.EnvironmentSite'
+    /console/api/enterprise/app-deploy/apps/{app_id}/environments/{environment_id}/triggers:
+        get:
+            tags:
+                - ConsoleAccessService
+            operationId: ConsoleAccessService_ListEnvironmentTriggers
+            parameters:
+                - name: app_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: environment_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.ListEnvironmentTriggersResponse'
+    /console/api/enterprise/app-deploy/apps/{app_id}/environments/{environment_id}/webapp/access-mode:
+        post:
+            tags:
+                - ConsoleAccessService
+            operationId: ConsoleAccessService_UpdateEnvironmentWebAppAccessMode
+            parameters:
+                - name: app_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: environment_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.EnvironmentWebAppAccessModeUpdate'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.EnvironmentSite'
+    /console/api/enterprise/app-deploy/apps/{app_id}/environments/{environment_id}/webapp/subjects:
+        get:
+            tags:
+                - ConsoleAccessService
+            operationId: ConsoleAccessService_GetEnvironmentWebAppSubjects
+            parameters:
+                - name: app_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: environment_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.GetEnvironmentWebAppSubjectsResponse'
+    /console/api/enterprise/app-deploy/apps/{app_id}/workflows/environment-deployments:
+        get:
+            tags:
+                - ConsoleDeploymentService
+            operationId: ConsoleDeploymentService_ListEnvironmentDeployments
+            parameters:
+                - name: app_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.ListEnvironmentDeploymentsResponse'
+    /console/api/enterprise/app-deploy/apps/{app_id}/workflows/environment-deployments/{environment_id}:
+        get:
+            tags:
+                - ConsoleDeploymentService
+            operationId: ConsoleDeploymentService_GetEnvironmentDeployment
+            parameters:
+                - name: app_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: environment_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.GetEnvironmentDeploymentResponse'
+    /console/api/enterprise/app-deploy/apps/{app_id}/workflows/{workflow_id}/environments/{environment_id}/deployment-options:
+        get:
+            tags:
+                - ConsoleDeploymentService
+            operationId: ConsoleDeploymentService_GetWorkflowDeploymentOptions
+            parameters:
+                - name: app_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: workflow_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: environment_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.GetWorkflowDeploymentOptionsResponse'
+    /console/api/enterprise/app-deploy/apps/{app_id}/workflows/{workflow_id}/environments/{environment_id}/deployment:deploy:
+        post:
+            tags:
+                - ConsoleDeploymentService
+            operationId: ConsoleDeploymentService_DeployWorkflow
+            parameters:
+                - name: app_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: workflow_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: environment_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.WorkflowDeploymentInput'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.DeployWorkflowResponse'
+    /console/api/enterprise/app-deploy/apps/{app_id}/workflows/{workflow_id}/environments/{environment_id}/deployment:undeploy:
+        post:
+            tags:
+                - ConsoleDeploymentService
+            operationId: ConsoleDeploymentService_UndeployWorkflow
+            parameters:
+                - name: app_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: workflow_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: environment_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.UndeployWorkflowResponse'
+    /console/api/enterprise/app-deploy/apps/{app_id}/workflows/{workflow_id}:precheck:
+        get:
+            tags:
+                - ConsoleDeploymentService
+            operationId: ConsoleDeploymentService_PrecheckWorkflowDeployment
+            parameters:
+                - name: app_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: workflow_id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.PrecheckWorkflowDeploymentResponse'
+    /inner/api/app-deploy/api-token-route:
+        post:
+            tags:
+                - ApiTokenRouteService
+            operationId: ApiTokenRouteService_ResolveApiTokenRoute
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.ResolveApiTokenRouteRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.ResolveApiTokenRouteResponse'
+    /inner/api/app-deploy/apps/{appId}/workflows/source-version-deployments:batchGet:
+        post:
+            tags:
+                - InnerSourceVersionDeploymentService
+            operationId: InnerSourceVersionDeploymentService_BatchGetSourceVersionDeployments
+            parameters:
+                - name: appId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.BatchGetSourceVersionDeploymentsRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.BatchGetSourceVersionDeploymentsResponse'
+    /inner/api/app-deploy/lifecycle/app-deletable:
+        post:
+            tags:
+                - InnerLifecycleService
+            operationId: InnerLifecycleService_CheckAppDeletable
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.CheckAppDeletableRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.CheckAppDeletableResponse'
+    /inner/api/app-deploy/lifecycle/app-deletion:
+        post:
+            tags:
+                - InnerLifecycleService
+            operationId: InnerLifecycleService_PrepareAppDeletion
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.PrepareAppDeletionRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /inner/api/app-deploy/lifecycle/source-version-deletable:
+        post:
+            tags:
+                - InnerLifecycleService
+            operationId: InnerLifecycleService_CheckSourceVersionDeletable
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.CheckSourceVersionDeletableRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.CheckSourceVersionDeletableResponse'
+    /inner/api/app-deploy/service-api-file-grant:
+        post:
+            tags:
+                - ApiTokenRouteService
+            operationId: ApiTokenRouteService_MintServiceApiFileGrant
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.MintServiceApiFileGrantRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.MintServiceApiFileGrantResponse'
+    /inner/api/app-deploy/web-app-route:
+        post:
+            tags:
+                - WebAppRouteService
+            operationId: WebAppRouteService_ResolveWebAppRoute
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.ResolveWebAppRouteRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.ResolveWebAppRouteResponse'
+    /v1/conversations:
+        get:
+            tags:
+                - ServiceAPIService
+            operationId: ServiceAPIService_ListServiceAPIConversations
+            parameters:
+                - name: user
+                  in: query
+                  schema:
+                    type: string
+                - name: lastId
+                  in: query
+                  schema:
+                    type: string
+                - name: limit
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: sortBy
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+    /v1/conversations/{conversationId}:
+        delete:
+            tags:
+                - ServiceAPIService
+            operationId: ServiceAPIService_DeleteServiceAPIConversation
+            parameters:
+                - name: conversationId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.DeleteServiceAPIConversationRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.DeleteServiceAPIConversationResponse'
+    /v1/conversations/{conversationId}/name:
+        post:
+            tags:
+                - ServiceAPIService
+            operationId: ServiceAPIService_RenameServiceAPIConversation
+            parameters:
+                - name: conversationId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.RenameServiceAPIConversationRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+    /v1/conversations/{conversationId}/variables:
+        get:
+            tags:
+                - ServiceAPIService
+            operationId: ServiceAPIService_ListServiceAPIConversationVariables
+            parameters:
+                - name: conversationId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: user
+                  in: query
+                  schema:
+                    type: string
+                - name: lastId
+                  in: query
+                  schema:
+                    type: string
+                - name: limit
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: variableName
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+    /v1/conversations/{conversationId}/variables/{variableId}:
+        put:
+            tags:
+                - ServiceAPIService
+            operationId: ServiceAPIService_UpdateServiceAPIConversationVariable
+            parameters:
+                - name: conversationId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: variableId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.UpdateServiceAPIConversationVariableRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+    /v1/dashboard/api/app-deploy/app-runner-logs:
+        get:
+            tags:
+                - DashboardAppRunnerLogService
+            operationId: DashboardAppRunnerLogService_ListAppRunnerLogs
+            parameters:
+                - name: filter.since
+                  in: query
+                  schema:
+                    type: string
+                    format: date-time
+                - name: filter.until
+                  in: query
+                  schema:
+                    type: string
+                    format: date-time
+                - name: filter.environmentScope
+                  in: query
+                  schema:
+                    enum:
+                        - ENVIRONMENT_SCOPE_UNSPECIFIED
+                        - ENVIRONMENT_SCOPE_ALL
+                        - ENVIRONMENT_SCOPE_MANAGED
+                        - ENVIRONMENT_SCOPE_BUILT_IN
+                    type: string
+                    format: enum
+                - name: filter.environmentIds
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        type: string
+                - name: filter.workspaceIds
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        type: string
+                - name: filter.appIds
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        type: string
+                - name: filter.statuses
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        enum:
+                            - APP_RUNNER_LOG_STATUS_UNSPECIFIED
+                            - APP_RUNNER_LOG_STATUS_RUNNING
+                            - APP_RUNNER_LOG_STATUS_SUCCEEDED
+                            - APP_RUNNER_LOG_STATUS_FAILED
+                            - APP_RUNNER_LOG_STATUS_PARTIAL_SUCCEEDED
+                            - APP_RUNNER_LOG_STATUS_STOPPED
+                            - APP_RUNNER_LOG_STATUS_PAUSED
+                        type: string
+                        format: enum
+                - name: filter.sources
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        enum:
+                            - APP_RUNNER_LOG_SOURCE_UNSPECIFIED
+                            - APP_RUNNER_LOG_SOURCE_WEB_APP
+                            - APP_RUNNER_LOG_SOURCE_SERVICE_API
+                            - APP_RUNNER_LOG_SOURCE_TRIGGER
+                            - APP_RUNNER_LOG_SOURCE_EXPLORE
+                            - APP_RUNNER_LOG_SOURCE_DEBUGGER
+                            - APP_RUNNER_LOG_SOURCE_VALIDATION
+                            - APP_RUNNER_LOG_SOURCE_OPENAPI
+                        type: string
+                        format: enum
+                - name: filter.createdBy
+                  in: query
+                  schema:
+                    type: string
+                - name: filter.appName
+                  in: query
+                  schema:
+                    type: string
+                - name: pageSize
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: pageToken
+                  in: query
+                  schema:
+                    type: string
+                - name: direction
+                  in: query
+                  schema:
+                    enum:
+                        - PAGE_DIRECTION_UNSPECIFIED
+                        - PAGE_DIRECTION_NEWEST_FIRST
+                        - PAGE_DIRECTION_OLDEST_FIRST
+                    type: string
+                    format: enum
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.ListAppRunnerLogsResponse'
+    /v1/dashboard/api/app-deploy/app-runner-logs/apps:
+        get:
+            tags:
+                - DashboardAppRunnerLogService
+            operationId: DashboardAppRunnerLogService_ListAppRunnerLogApps
+            parameters:
+                - name: workspaceId
+                  in: query
+                  schema:
+                    type: string
+                - name: search
+                  in: query
+                  schema:
+                    type: string
+                - name: pageNumber
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: resultsPerPage
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.ListAppRunnerLogAppsResponse'
+    /v1/dashboard/api/app-deploy/app-runner-logs/summary:
+        get:
+            tags:
+                - DashboardAppRunnerLogService
+            operationId: DashboardAppRunnerLogService_GetAppRunnerLogSummary
+            parameters:
+                - name: filter.since
+                  in: query
+                  schema:
+                    type: string
+                    format: date-time
+                - name: filter.until
+                  in: query
+                  schema:
+                    type: string
+                    format: date-time
+                - name: filter.environmentScope
+                  in: query
+                  schema:
+                    enum:
+                        - ENVIRONMENT_SCOPE_UNSPECIFIED
+                        - ENVIRONMENT_SCOPE_ALL
+                        - ENVIRONMENT_SCOPE_MANAGED
+                        - ENVIRONMENT_SCOPE_BUILT_IN
+                    type: string
+                    format: enum
+                - name: filter.environmentIds
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        type: string
+                - name: filter.workspaceIds
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        type: string
+                - name: filter.appIds
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        type: string
+                - name: filter.statuses
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        enum:
+                            - APP_RUNNER_LOG_STATUS_UNSPECIFIED
+                            - APP_RUNNER_LOG_STATUS_RUNNING
+                            - APP_RUNNER_LOG_STATUS_SUCCEEDED
+                            - APP_RUNNER_LOG_STATUS_FAILED
+                            - APP_RUNNER_LOG_STATUS_PARTIAL_SUCCEEDED
+                            - APP_RUNNER_LOG_STATUS_STOPPED
+                            - APP_RUNNER_LOG_STATUS_PAUSED
+                        type: string
+                        format: enum
+                - name: filter.sources
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        enum:
+                            - APP_RUNNER_LOG_SOURCE_UNSPECIFIED
+                            - APP_RUNNER_LOG_SOURCE_WEB_APP
+                            - APP_RUNNER_LOG_SOURCE_SERVICE_API
+                            - APP_RUNNER_LOG_SOURCE_TRIGGER
+                            - APP_RUNNER_LOG_SOURCE_EXPLORE
+                            - APP_RUNNER_LOG_SOURCE_DEBUGGER
+                            - APP_RUNNER_LOG_SOURCE_VALIDATION
+                            - APP_RUNNER_LOG_SOURCE_OPENAPI
+                        type: string
+                        format: enum
+                - name: filter.createdBy
+                  in: query
+                  schema:
+                    type: string
+                - name: filter.appName
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.GetAppRunnerLogSummaryResponse'
+    /v1/dashboard/api/app-deploy/apps:
+        get:
+            tags:
+                - DashboardAppService
+            operationId: DashboardAppService_ListApps
+            parameters:
+                - name: search
+                  in: query
+                  schema:
+                    type: string
+                - name: workspaceIds
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        type: string
+                - name: appTypes
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        enum:
+                            - APP_TYPE_UNSPECIFIED
+                            - APP_TYPE_CHAT
+                            - APP_TYPE_AGENT_CHAT
+                            - APP_TYPE_COMPLETION
+                            - APP_TYPE_ADVANCED_CHAT
+                            - APP_TYPE_WORKFLOW
+                            - APP_TYPE_AGENT
+                        type: string
+                        format: enum
+                - name: pageNumber
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: resultsPerPage
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: sortBy
+                  in: query
+                  schema:
+                    enum:
+                        - DASHBOARD_APP_SORT_BY_UNSPECIFIED
+                        - DASHBOARD_APP_SORT_BY_NAME
+                        - DASHBOARD_APP_SORT_BY_CREATED_AT
+                        - DASHBOARD_APP_SORT_BY_INVOCATIONS
+                    type: string
+                    format: enum
+                - name: sortOrder
+                  in: query
+                  schema:
+                    enum:
+                        - DASHBOARD_APP_SORT_ORDER_UNSPECIFIED
+                        - DASHBOARD_APP_SORT_ORDER_ASCENDING
+                        - DASHBOARD_APP_SORT_ORDER_DESCENDING
+                    type: string
+                    format: enum
+                - name: statuses
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        enum:
+                            - DASHBOARD_APP_STATUS_FILTER_UNSPECIFIED
+                            - DASHBOARD_APP_STATUS_FILTER_RUNNING
+                            - DASHBOARD_APP_STATUS_FILTER_DEPLOYING
+                            - DASHBOARD_APP_STATUS_FILTER_UNDEPLOYING
+                            - DASHBOARD_APP_STATUS_FILTER_FAILED
+                            - DASHBOARD_APP_STATUS_FILTER_ABNORMAL
+                            - DASHBOARD_APP_STATUS_FILTER_NOT_DEPLOYED
+                        type: string
+                        format: enum
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.ListAppsResponse'
+    /v1/dashboard/api/app-deploy/apps/{appId}:
+        get:
+            tags:
+                - DashboardAppService
+            operationId: DashboardAppService_GetApp
+            parameters:
+                - name: appId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.GetAppResponse'
+    /v1/dashboard/api/app-deploy/apps/{appId}/activity:
+        get:
+            tags:
+                - DashboardAppService
+            operationId: DashboardAppService_GetAppActivity
+            parameters:
+                - name: appId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.GetAppActivityResponse'
+    /v1/dashboard/api/app-deploy/deployment-operations:
+        get:
+            tags:
+                - DashboardDeploymentOperationService
+            operationId: DashboardDeploymentOperationService_ListDeploymentOperations
+            parameters:
+                - name: since
+                  in: query
+                  schema:
+                    type: string
+                    format: date-time
+                - name: until
+                  in: query
+                  schema:
+                    type: string
+                    format: date-time
+                - name: workspaceIds
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        type: string
+                - name: appIds
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        type: string
+                - name: environmentIds
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        type: string
+                - name: operatorIds
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        type: string
+                - name: operationTypes
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        enum:
+                            - DEPLOYMENT_OPERATION_TYPE_UNSPECIFIED
+                            - DEPLOYMENT_OPERATION_TYPE_DEPLOY
+                            - DEPLOYMENT_OPERATION_TYPE_UNDEPLOY
+                        type: string
+                        format: enum
+                - name: outcomes
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        enum:
+                            - DEPLOYMENT_OPERATION_OUTCOME_UNSPECIFIED
+                            - DEPLOYMENT_OPERATION_OUTCOME_IN_PROGRESS
+                            - DEPLOYMENT_OPERATION_OUTCOME_SUCCEEDED
+                            - DEPLOYMENT_OPERATION_OUTCOME_FAILED
+                        type: string
+                        format: enum
+                - name: failureCodes
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        enum:
+                            - DEPLOYMENT_OPERATION_FAILURE_CODE_UNSPECIFIED
+                            - DEPLOYMENT_OPERATION_FAILURE_CODE_DEPLOYMENT_IN_PROGRESS
+                            - DEPLOYMENT_OPERATION_FAILURE_CODE_NOTHING_TO_UNDEPLOY
+                            - DEPLOYMENT_OPERATION_FAILURE_CODE_DEPLOYMENT_STATE_CHANGED
+                            - DEPLOYMENT_OPERATION_FAILURE_CODE_APPLICATION_UNAVAILABLE
+                            - DEPLOYMENT_OPERATION_FAILURE_CODE_TARGET_ENVIRONMENT_UNAVAILABLE
+                            - DEPLOYMENT_OPERATION_FAILURE_CODE_TARGET_ENVIRONMENT_REMOVED
+                            - DEPLOYMENT_OPERATION_FAILURE_CODE_TARGET_ENVIRONMENT_INVALID
+                            - DEPLOYMENT_OPERATION_FAILURE_CODE_TARGET_ENVIRONMENT_ACCESS_DENIED
+                            - DEPLOYMENT_OPERATION_FAILURE_CODE_VERSION_UNAVAILABLE
+                            - DEPLOYMENT_OPERATION_FAILURE_CODE_VERSION_NOT_DEPLOYABLE
+                            - DEPLOYMENT_OPERATION_FAILURE_CODE_REQUIRED_CONFIGURATION_MISSING
+                            - DEPLOYMENT_OPERATION_FAILURE_CODE_DEPLOYMENT_CONFIGURATION_INVALID
+                            - DEPLOYMENT_OPERATION_FAILURE_CODE_CREDENTIAL_UNAVAILABLE
+                            - DEPLOYMENT_OPERATION_FAILURE_CODE_RUNTIME_UNAVAILABLE
+                            - DEPLOYMENT_OPERATION_FAILURE_CODE_DEPLOYMENT_TIMEOUT
+                            - DEPLOYMENT_OPERATION_FAILURE_CODE_DEPLOYMENT_INTERRUPTED
+                            - DEPLOYMENT_OPERATION_FAILURE_CODE_INTERNAL_ERROR
+                            - DEPLOYMENT_OPERATION_FAILURE_CODE_ENVIRONMENT_CPU_POOL_EXHAUSTED
+                            - DEPLOYMENT_OPERATION_FAILURE_CODE_APP_RUNNER_ENV_CPU_LIMIT_EXCEEDED
+                        type: string
+                        format: enum
+                - name: pageNumber
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: resultsPerPage
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.ListDeploymentOperationsResponse'
+    /v1/dashboard/api/app-deploy/deployment-operations/apps:
+        get:
+            tags:
+                - DashboardDeploymentOperationService
+            operationId: DashboardDeploymentOperationService_ListOperationApps
+            parameters:
+                - name: environmentId
+                  in: query
+                  schema:
+                    type: string
+                - name: workspaceId
+                  in: query
+                  schema:
+                    type: string
+                - name: search
+                  in: query
+                  schema:
+                    type: string
+                - name: pageNumber
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: resultsPerPage
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.ListOperationAppsResponse'
+    /v1/dashboard/api/app-deploy/environment-activity:
+        get:
+            tags:
+                - DashboardEnvironmentService
+            operationId: DashboardEnvironmentService_GetEnvironmentActivity
+            parameters:
+                - name: environmentIds
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.GetEnvironmentActivityResponse'
+    /v1/dashboard/api/app-deploy/environment-capabilities:
+        get:
+            tags:
+                - DashboardEnvironmentService
+            operationId: DashboardEnvironmentService_GetEnvironmentCapabilities
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.GetEnvironmentCapabilitiesResponse'
+    /v1/dashboard/api/app-deploy/environments:
+        get:
+            tags:
+                - DashboardEnvironmentService
+            operationId: DashboardEnvironmentService_ListEnvironments
+            parameters:
+                - name: environmentId
+                  in: query
+                  schema:
+                    type: string
+                - name: displayName
+                  in: query
+                  schema:
+                    type: string
+                - name: pageNumber
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: resultsPerPage
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: mode
+                  in: query
+                  schema:
+                    enum:
+                        - ENVIRONMENT_MODE_UNSPECIFIED
+                        - ENVIRONMENT_MODE_SHARED
+                        - ENVIRONMENT_MODE_ISOLATED
+                    type: string
+                    format: enum
+                - name: status
+                  in: query
+                  schema:
+                    enum:
+                        - ENVIRONMENT_STATUS_UNSPECIFIED
+                        - ENVIRONMENT_STATUS_PENDING
+                        - ENVIRONMENT_STATUS_READY
+                        - ENVIRONMENT_STATUS_FAILED
+                        - ENVIRONMENT_STATUS_DELETING
+                    type: string
+                    format: enum
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.ListEnvironmentsResponse'
+        post:
+            tags:
+                - DashboardEnvironmentService
+            operationId: DashboardEnvironmentService_CreateEnvironment
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.CreateEnvironmentRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.CreateEnvironmentResponse'
+    /v1/dashboard/api/app-deploy/environments/{environmentId}:
+        get:
+            tags:
+                - DashboardEnvironmentService
+            operationId: DashboardEnvironmentService_GetEnvironment
+            parameters:
+                - name: environmentId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.GetEnvironmentResponse'
+        delete:
+            tags:
+                - DashboardEnvironmentService
+            operationId: DashboardEnvironmentService_DeleteEnvironment
+            parameters:
+                - name: environmentId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.DeleteEnvironmentResponse'
+        patch:
+            tags:
+                - DashboardEnvironmentService
+            operationId: DashboardEnvironmentService_UpdateEnvironment
+            parameters:
+                - name: environmentId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.UpdateEnvironmentRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.UpdateEnvironmentResponse'
+    /v1/dashboard/api/app-deploy/environments/{environmentId}/deployments:
+        get:
+            tags:
+                - DashboardEnvironmentService
+            operationId: DashboardEnvironmentService_ListEnvironmentDeployedApps
+            parameters:
+                - name: environmentId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: search
+                  in: query
+                  schema:
+                    type: string
+                - name: workspaceIds
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        type: string
+                - name: runtimeStates
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        enum:
+                            - RUNTIME_STATE_UNSPECIFIED
+                            - RUNTIME_STATE_UNDEPLOYED
+                            - RUNTIME_STATE_RUNNING
+                            - RUNTIME_STATE_STARTING
+                            - RUNTIME_STATE_STOPPING
+                            - RUNTIME_STATE_ERROR
+                            - RUNTIME_STATE_UNKNOWN
+                        type: string
+                        format: enum
+                - name: pageNumber
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: resultsPerPage
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: appIds
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        type: string
+                - name: sortBy
+                  in: query
+                  schema:
+                    enum:
+                        - ENVIRONMENT_DEPLOYED_APP_SORT_BY_UNSPECIFIED
+                        - ENVIRONMENT_DEPLOYED_APP_SORT_BY_RECENT_INVOCATION_COUNT
+                        - ENVIRONMENT_DEPLOYED_APP_SORT_BY_CPU
+                    type: string
+                    format: enum
+                - name: sortOrder
+                  in: query
+                  schema:
+                    enum:
+                        - ENVIRONMENT_DEPLOYED_APP_SORT_ORDER_UNSPECIFIED
+                        - ENVIRONMENT_DEPLOYED_APP_SORT_ORDER_ASCENDING
+                        - ENVIRONMENT_DEPLOYED_APP_SORT_ORDER_DESCENDING
+                    type: string
+                    format: enum
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.ListEnvironmentDeployedAppsResponse'
+    /v1/dashboard/api/app-deploy/environments/{environmentId}/deployments/{deploymentId}:
+        delete:
+            tags:
+                - DashboardEnvironmentService
+            description: Forces an app out of an environment.
+            operationId: DashboardEnvironmentService_UndeployEnvironmentApp
+            parameters:
+                - name: environmentId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: deploymentId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.UndeployEnvironmentAppResponse'
+    /v1/dashboard/api/app-deploy/environments/{environmentId}/deployments/{deploymentId}/resources:
+        patch:
+            tags:
+                - DashboardEnvironmentService
+            description: |-
+                Sizes one deployment's own runner, which only an isolated environment
+                 gives it.
+            operationId: DashboardEnvironmentService_UpdateEnvironmentDeployedAppResources
+            parameters:
+                - name: environmentId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: deploymentId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.UpdateEnvironmentDeployedAppResourcesRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.UpdateEnvironmentDeployedAppResourcesResponse'
+    /v1/dashboard/api/app-deploy/environments/{environmentId}/docker-compose-bundles:
+        post:
+            tags:
+                - DashboardEnvironmentService
+            operationId: DashboardEnvironmentService_CreateDockerComposeBundle
+            parameters:
+                - name: environmentId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.CreateDockerComposeBundleRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.CreateDockerComposeBundleResponse'
+    /v1/dashboard/api/app-deploy/environments/{environmentId}:retry:
+        post:
+            tags:
+                - DashboardEnvironmentService
+            operationId: DashboardEnvironmentService_RetryEnvironmentBootstrap
+            parameters:
+                - name: environmentId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.RetryEnvironmentBootstrapRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.RetryEnvironmentBootstrapResponse'
+    /v1/dashboard/api/app-deploy/environments/{environmentId}:testConnection:
+        post:
+            tags:
+                - DashboardEnvironmentService
+            operationId: DashboardEnvironmentService_TestConnection
+            parameters:
+                - name: environmentId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.TestConnectionRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.TestConnectionResponse'
+    /v1/messages:
+        get:
+            tags:
+                - ServiceAPIService
+            operationId: ServiceAPIService_ListServiceAPIMessages
+            parameters:
+                - name: user
+                  in: query
+                  schema:
+                    type: string
+                - name: conversationId
+                  in: query
+                  schema:
+                    type: string
+                - name: firstId
+                  in: query
+                  schema:
+                    type: string
+                - name: limit
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+components:
+    schemas:
+        dify.enterprise.api.appdeploy.v1.AppEnvironment:
+            required:
+                - id
+                - display_name
+                - description
+                - status
+                - in_use
+            type: object
+            properties:
+                id:
+                    type: string
+                display_name:
+                    type: string
+                description:
+                    type: string
+                status:
+                    enum:
+                        - ENVIRONMENT_STATUS_UNSPECIFIED
+                        - ENVIRONMENT_STATUS_PENDING
+                        - ENVIRONMENT_STATUS_READY
+                        - ENVIRONMENT_STATUS_FAILED
+                        - ENVIRONMENT_STATUS_DELETING
+                    type: string
+                    format: enum
+                in_use:
+                    type: boolean
+        dify.enterprise.api.appdeploy.v1.AppIcon:
+            type: object
+            properties:
+                type:
+                    type: string
+                value:
+                    type: string
+                background:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.AppRunnerLog:
+            required:
+                - id
+                - timestamp
+                - status
+                - durationSeconds
+                - totalTokens
+                - workspace
+                - environment
+                - app
+                - source
+            type: object
+            properties:
+                id:
+                    type: string
+                timestamp:
+                    type: string
+                    format: date-time
+                status:
+                    enum:
+                        - APP_RUNNER_LOG_STATUS_UNSPECIFIED
+                        - APP_RUNNER_LOG_STATUS_RUNNING
+                        - APP_RUNNER_LOG_STATUS_SUCCEEDED
+                        - APP_RUNNER_LOG_STATUS_FAILED
+                        - APP_RUNNER_LOG_STATUS_PARTIAL_SUCCEEDED
+                        - APP_RUNNER_LOG_STATUS_STOPPED
+                        - APP_RUNNER_LOG_STATUS_PAUSED
+                    type: string
+                    format: enum
+                durationSeconds:
+                    type: number
+                    format: double
+                totalTokens:
+                    type: string
+                workspace:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.NamedRef'
+                environment:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.NamedRef'
+                app:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.NamedRef'
+                operator:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.NamedRef'
+                source:
+                    enum:
+                        - APP_RUNNER_LOG_SOURCE_UNSPECIFIED
+                        - APP_RUNNER_LOG_SOURCE_WEB_APP
+                        - APP_RUNNER_LOG_SOURCE_SERVICE_API
+                        - APP_RUNNER_LOG_SOURCE_TRIGGER
+                        - APP_RUNNER_LOG_SOURCE_EXPLORE
+                        - APP_RUNNER_LOG_SOURCE_DEBUGGER
+                        - APP_RUNNER_LOG_SOURCE_VALIDATION
+                        - APP_RUNNER_LOG_SOURCE_OPENAPI
+                    type: string
+                    format: enum
+                version:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.WorkflowVersion'
+                traceId:
+                    type: string
+                error:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.BatchGetSourceVersionDeploymentsRequest:
+            type: object
+            properties:
+                appId:
+                    type: string
+                sourceVersionIds:
+                    type: array
+                    items:
+                        type: string
+        dify.enterprise.api.appdeploy.v1.BatchGetSourceVersionDeploymentsResponse:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.SourceVersionDeployment'
+        dify.enterprise.api.appdeploy.v1.CheckAppDeletableRequest:
+            type: object
+            properties:
+                appId:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.CheckAppDeletableResponse:
+            type: object
+            properties:
+                deletable:
+                    type: boolean
+                reason:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.CheckSourceVersionDeletableRequest:
+            type: object
+            properties:
+                appId:
+                    type: string
+                sourceVersionId:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.CheckSourceVersionDeletableResponse:
+            type: object
+            properties:
+                deletable:
+                    type: boolean
+                reason:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.CreateDockerComposeBundleRequest:
+            required:
+                - dockerNetwork
+            type: object
+            properties:
+                environmentId:
+                    type: string
+                dockerNetwork:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.CreateDockerComposeBundleResponse:
+            required:
+                - bundle
+            type: object
+            properties:
+                bundle:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.DockerComposeBundle'
+        dify.enterprise.api.appdeploy.v1.CreateEnvironmentRequest:
+            required:
+                - displayName
+                - mode
+                - cpuPoolMillicores
+            type: object
+            properties:
+                displayName:
+                    type: string
+                description:
+                    type: string
+                mode:
+                    enum:
+                        - ENVIRONMENT_MODE_UNSPECIFIED
+                        - ENVIRONMENT_MODE_SHARED
+                        - ENVIRONMENT_MODE_ISOLATED
+                    type: string
+                    format: enum
+                cpuPoolMillicores:
+                    type: integer
+                    format: int32
+                namespace:
+                    type: string
+                maxMemoryMib:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.CreateEnvironmentResponse:
+            required:
+                - environment
+            type: object
+            properties:
+                environment:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.Environment'
+        dify.enterprise.api.appdeploy.v1.CredentialCandidate:
+            required:
+                - credential_id
+                - provider_id
+                - category
+                - display_name
+                - from_enterprise
+            type: object
+            properties:
+                credential_id:
+                    type: string
+                provider_id:
+                    type: string
+                category:
+                    enum:
+                        - PLUGIN_CATEGORY_UNSPECIFIED
+                        - PLUGIN_CATEGORY_MODEL
+                        - PLUGIN_CATEGORY_TOOL
+                    type: string
+                    format: enum
+                display_name:
+                    type: string
+                from_enterprise:
+                    type: boolean
+        dify.enterprise.api.appdeploy.v1.CredentialSelectionInput:
+            required:
+                - provider_id
+                - category
+                - credential_id
+            type: object
+            properties:
+                provider_id:
+                    type: string
+                category:
+                    enum:
+                        - PLUGIN_CATEGORY_UNSPECIFIED
+                        - PLUGIN_CATEGORY_MODEL
+                        - PLUGIN_CATEGORY_TOOL
+                    type: string
+                    format: enum
+                credential_id:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.CredentialSlot:
+            required:
+                - provider_id
+                - category
+                - candidates
+            type: object
+            properties:
+                provider_id:
+                    type: string
+                category:
+                    enum:
+                        - PLUGIN_CATEGORY_UNSPECIFIED
+                        - PLUGIN_CATEGORY_MODEL
+                        - PLUGIN_CATEGORY_TOOL
+                    type: string
+                    format: enum
+                candidates:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.CredentialCandidate'
+                last_deployed_credential_id:
+                    type: string
+                icon:
+                    type: string
+                icon_dark:
+                    type: string
+                workflow_as_tool_dependency:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.WorkflowAsToolDependency'
+        dify.enterprise.api.appdeploy.v1.DashboardApp:
+            required:
+                - appId
+                - name
+                - type
+                - icon
+                - workspace
+                - createdAt
+                - environments
+            type: object
+            properties:
+                appId:
+                    type: string
+                name:
+                    type: string
+                type:
+                    enum:
+                        - APP_TYPE_UNSPECIFIED
+                        - APP_TYPE_CHAT
+                        - APP_TYPE_AGENT_CHAT
+                        - APP_TYPE_COMPLETION
+                        - APP_TYPE_ADVANCED_CHAT
+                        - APP_TYPE_WORKFLOW
+                        - APP_TYPE_AGENT
+                    type: string
+                    format: enum
+                icon:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.AppIcon'
+                workspace:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.NamedRef'
+                creator:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.SimpleAccount'
+                createdAt:
+                    type: string
+                    format: date-time
+                environments:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.DashboardAppEnvironment'
+                invocations:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.DashboardAppInvocations'
+        dify.enterprise.api.appdeploy.v1.DashboardAppAccess:
+            required:
+                - webApp
+                - serviceApi
+                - mcp
+                - trigger
+            type: object
+            properties:
+                webApp:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.DashboardAppChannel'
+                serviceApi:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.DashboardAppChannel'
+                mcp:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.DashboardAppMCPChannel'
+                trigger:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.DashboardAppTriggerChannel'
+        dify.enterprise.api.appdeploy.v1.DashboardAppChannel:
+            required:
+                - enabled
+                - endpoint
+            type: object
+            properties:
+                enabled:
+                    type: boolean
+                endpoint:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.DashboardAppDeployment:
+            required:
+                - builtIn
+                - status
+                - access
+            type: object
+            properties:
+                environment:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.NamedRef'
+                builtIn:
+                    type: boolean
+                status:
+                    enum:
+                        - APP_DEPLOYMENT_STATUS_UNSPECIFIED
+                        - APP_DEPLOYMENT_STATUS_RUNNING
+                        - APP_DEPLOYMENT_STATUS_DEPLOYING
+                        - APP_DEPLOYMENT_STATUS_UNDEPLOYING
+                        - APP_DEPLOYMENT_STATUS_FAILED
+                        - APP_DEPLOYMENT_STATUS_ABNORMAL
+                    type: string
+                    format: enum
+                version:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.WorkflowVersion'
+                versionsBehind:
+                    type: integer
+                    format: uint32
+                deployedAt:
+                    type: string
+                    format: date-time
+                access:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.DashboardAppAccess'
+        dify.enterprise.api.appdeploy.v1.DashboardAppEnvironment:
+            required:
+                - builtIn
+                - status
+            type: object
+            properties:
+                environment:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.NamedRef'
+                builtIn:
+                    type: boolean
+                status:
+                    enum:
+                        - APP_DEPLOYMENT_STATUS_UNSPECIFIED
+                        - APP_DEPLOYMENT_STATUS_RUNNING
+                        - APP_DEPLOYMENT_STATUS_DEPLOYING
+                        - APP_DEPLOYMENT_STATUS_UNDEPLOYING
+                        - APP_DEPLOYMENT_STATUS_FAILED
+                        - APP_DEPLOYMENT_STATUS_ABNORMAL
+                    type: string
+                    format: enum
+        dify.enterprise.api.appdeploy.v1.DashboardAppEnvironmentActivity:
+            required:
+                - builtIn
+                - invocationCount
+                - errorCount
+            type: object
+            properties:
+                environmentId:
+                    type: string
+                builtIn:
+                    type: boolean
+                invocationCount:
+                    type: string
+                errorCount:
+                    type: string
+                lastInvokedAt:
+                    type: string
+                    format: date-time
+        dify.enterprise.api.appdeploy.v1.DashboardAppEnvironmentInvocations:
+            required:
+                - builtIn
+                - count
+            type: object
+            properties:
+                environment:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.NamedRef'
+                builtIn:
+                    type: boolean
+                count:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.DashboardAppInvocations:
+            required:
+                - total
+                - environments
+            type: object
+            properties:
+                total:
+                    type: string
+                environments:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.DashboardAppEnvironmentInvocations'
+        dify.enterprise.api.appdeploy.v1.DashboardAppMCPChannel:
+            required:
+                - enabled
+                - maskedEndpoint
+            type: object
+            properties:
+                enabled:
+                    type: boolean
+                maskedEndpoint:
+                    type: string
+            description: |-
+                The server code in an MCP URL is its credential, so the console only ever
+                 sees the URL with that code masked.
+        dify.enterprise.api.appdeploy.v1.DashboardAppTrigger:
+            required:
+                - type
+                - title
+                - status
+            type: object
+            properties:
+                type:
+                    enum:
+                        - DASHBOARD_APP_TRIGGER_TYPE_UNSPECIFIED
+                        - DASHBOARD_APP_TRIGGER_TYPE_WEBHOOK
+                        - DASHBOARD_APP_TRIGGER_TYPE_SCHEDULE
+                        - DASHBOARD_APP_TRIGGER_TYPE_PLUGIN
+                    type: string
+                    format: enum
+                title:
+                    type: string
+                providerName:
+                    type: string
+                status:
+                    enum:
+                        - DASHBOARD_APP_TRIGGER_STATUS_UNSPECIFIED
+                        - DASHBOARD_APP_TRIGGER_STATUS_ENABLED
+                        - DASHBOARD_APP_TRIGGER_STATUS_DISABLED
+                        - DASHBOARD_APP_TRIGGER_STATUS_UNAUTHORIZED
+                        - DASHBOARD_APP_TRIGGER_STATUS_RATE_LIMITED
+                    type: string
+                    format: enum
+        dify.enterprise.api.appdeploy.v1.DashboardAppTriggerChannel:
+            required:
+                - enabled
+                - triggers
+            type: object
+            properties:
+                enabled:
+                    type: boolean
+                triggers:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.DashboardAppTrigger'
+            description: |-
+                Enabled when any trigger can start the app. Webhook URLs are credentials
+                 and are deliberately not carried.
+        dify.enterprise.api.appdeploy.v1.DeleteEnvironmentApiKeyResponse:
+            type: object
+            properties: {}
+        dify.enterprise.api.appdeploy.v1.DeleteEnvironmentResponse:
+            type: object
+            properties: {}
+        dify.enterprise.api.appdeploy.v1.DeleteServiceAPIConversationRequest:
+            required:
+                - conversationId
+                - user
+            type: object
+            properties:
+                conversationId:
+                    type: string
+                user:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.DeleteServiceAPIConversationResponse:
+            type: object
+            properties: {}
+        dify.enterprise.api.appdeploy.v1.DeployWorkflowResponse:
+            required:
+                - operation
+            type: object
+            properties:
+                operation:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.DeploymentOperationReceipt'
+        dify.enterprise.api.appdeploy.v1.DeploymentEnvironment:
+            required:
+                - id
+                - display_name
+                - status
+                - description
+            type: object
+            properties:
+                id:
+                    type: string
+                display_name:
+                    type: string
+                status:
+                    enum:
+                        - ENVIRONMENT_STATUS_UNSPECIFIED
+                        - ENVIRONMENT_STATUS_PENDING
+                        - ENVIRONMENT_STATUS_READY
+                        - ENVIRONMENT_STATUS_FAILED
+                        - ENVIRONMENT_STATUS_DELETING
+                    type: string
+                    format: enum
+                description:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.DeploymentOperation:
+            required:
+                - id
+                - type
+                - outcome
+                - workspace
+                - operator
+                - app
+                - environment
+                - version
+                - requestedAt
+            type: object
+            properties:
+                id:
+                    type: string
+                type:
+                    enum:
+                        - DEPLOYMENT_OPERATION_TYPE_UNSPECIFIED
+                        - DEPLOYMENT_OPERATION_TYPE_DEPLOY
+                        - DEPLOYMENT_OPERATION_TYPE_UNDEPLOY
+                    type: string
+                    format: enum
+                outcome:
+                    enum:
+                        - DEPLOYMENT_OPERATION_OUTCOME_UNSPECIFIED
+                        - DEPLOYMENT_OPERATION_OUTCOME_IN_PROGRESS
+                        - DEPLOYMENT_OPERATION_OUTCOME_SUCCEEDED
+                        - DEPLOYMENT_OPERATION_OUTCOME_FAILED
+                    type: string
+                    format: enum
+                workspace:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.NamedRef'
+                operator:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.Operator'
+                app:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.NamedRef'
+                environment:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.NamedRef'
+                version:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.WorkflowVersion'
+                failureCode:
+                    enum:
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_UNSPECIFIED
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_DEPLOYMENT_IN_PROGRESS
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_NOTHING_TO_UNDEPLOY
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_DEPLOYMENT_STATE_CHANGED
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_APPLICATION_UNAVAILABLE
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_TARGET_ENVIRONMENT_UNAVAILABLE
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_TARGET_ENVIRONMENT_REMOVED
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_TARGET_ENVIRONMENT_INVALID
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_TARGET_ENVIRONMENT_ACCESS_DENIED
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_VERSION_UNAVAILABLE
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_VERSION_NOT_DEPLOYABLE
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_REQUIRED_CONFIGURATION_MISSING
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_DEPLOYMENT_CONFIGURATION_INVALID
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_CREDENTIAL_UNAVAILABLE
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_RUNTIME_UNAVAILABLE
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_DEPLOYMENT_TIMEOUT
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_DEPLOYMENT_INTERRUPTED
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_INTERNAL_ERROR
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_ENVIRONMENT_CPU_POOL_EXHAUSTED
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_APP_RUNNER_ENV_CPU_LIMIT_EXCEEDED
+                    type: string
+                    format: enum
+                failureMessage:
+                    type: string
+                requestedAt:
+                    type: string
+                    format: date-time
+                finalizedAt:
+                    type: string
+                    format: date-time
+                durationMilliseconds:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.DeploymentOperationReceipt:
+            required:
+                - id
+                - type
+                - status
+            type: object
+            properties:
+                id:
+                    type: string
+                type:
+                    enum:
+                        - DEPLOYMENT_OPERATION_TYPE_UNSPECIFIED
+                        - DEPLOYMENT_OPERATION_TYPE_DEPLOY
+                        - DEPLOYMENT_OPERATION_TYPE_UNDEPLOY
+                    type: string
+                    format: enum
+                status:
+                    enum:
+                        - DEPLOYMENT_OPERATION_STATUS_UNSPECIFIED
+                        - DEPLOYMENT_OPERATION_STATUS_IN_PROGRESS
+                        - DEPLOYMENT_OPERATION_STATUS_SUCCEEDED
+                        - DEPLOYMENT_OPERATION_STATUS_FAILED
+                    type: string
+                    format: enum
+        dify.enterprise.api.appdeploy.v1.DockerComposeBundle:
+            required:
+                - filename
+                - archive
+                - composeYaml
+                - configYaml
+            type: object
+            properties:
+                filename:
+                    type: string
+                archive:
+                    type: string
+                    format: bytes
+                composeYaml:
+                    type: string
+                configYaml:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.Environment:
+            required:
+                - id
+                - displayName
+                - description
+                - mode
+                - backend
+                - status
+                - statusMessage
+                - cpuPoolMillicores
+                - createdAt
+                - updatedAt
+            type: object
+            properties:
+                id:
+                    type: string
+                displayName:
+                    type: string
+                description:
+                    type: string
+                mode:
+                    enum:
+                        - ENVIRONMENT_MODE_UNSPECIFIED
+                        - ENVIRONMENT_MODE_SHARED
+                        - ENVIRONMENT_MODE_ISOLATED
+                    type: string
+                    format: enum
+                backend:
+                    enum:
+                        - ENVIRONMENT_BACKEND_UNSPECIFIED
+                        - ENVIRONMENT_BACKEND_KUBERNETES
+                        - ENVIRONMENT_BACKEND_EXTERNAL
+                    type: string
+                    format: enum
+                status:
+                    enum:
+                        - ENVIRONMENT_STATUS_UNSPECIFIED
+                        - ENVIRONMENT_STATUS_PENDING
+                        - ENVIRONMENT_STATUS_READY
+                        - ENVIRONMENT_STATUS_FAILED
+                        - ENVIRONMENT_STATUS_DELETING
+                    type: string
+                    format: enum
+                statusMessage:
+                    type: string
+                lastError:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.Error'
+                namespace:
+                    type: string
+                cpuPoolMillicores:
+                    type: integer
+                    format: int32
+                createdAt:
+                    type: string
+                    format: date-time
+                updatedAt:
+                    type: string
+                    format: date-time
+                memory:
+                    allOf:
+                        - $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.RunnerMemory'
+                    description: |-
+                        memory is present only when this environment owns a runner to size, which
+                         is to say only in shared mode.
+                usage:
+                    allOf:
+                        - $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.EnvironmentPoolUsage'
+                    description: |-
+                        usage is what the pool currently holds, counting only the apps that occupy
+                         it. Present only where a pool is divided, which is to say in isolated mode.
+        dify.enterprise.api.appdeploy.v1.EnvironmentAPI:
+            required:
+                - enabled
+                - base_url
+                - api_key_count
+            type: object
+            properties:
+                enabled:
+                    type: boolean
+                base_url:
+                    type: string
+                api_key_count:
+                    type: integer
+                    format: uint32
+        dify.enterprise.api.appdeploy.v1.EnvironmentAPIUpdate:
+            required:
+                - enabled
+            type: object
+            properties:
+                enabled:
+                    type: boolean
+        dify.enterprise.api.appdeploy.v1.EnvironmentAccess:
+            required:
+                - enable_site
+                - enable_api
+            type: object
+            properties:
+                enable_site:
+                    type: boolean
+                enable_api:
+                    type: boolean
+        dify.enterprise.api.appdeploy.v1.EnvironmentActivity:
+            required:
+                - environmentId
+                - invocationCount
+                - failedInvocationCount
+                - failedDeploymentCount
+                - deployedAppCount
+            type: object
+            properties:
+                environmentId:
+                    type: string
+                invocationCount:
+                    type: string
+                failedInvocationCount:
+                    type: string
+                failedDeploymentCount:
+                    type: string
+                deployedAppCount:
+                    type: string
+                    description: |-
+                        deployed_app_count is here rather than on Environment.usage because usage
+                         describes a divided pool and a shared environment divides none, yet both
+                         modes have apps to count.
+            description: |-
+                EnvironmentActivity reports a numerator and a denominator rather than a rate,
+                 so a caller can tell a healthy environment from one nothing has called.
+        dify.enterprise.api.appdeploy.v1.EnvironmentApiKey:
+            required:
+                - id
+                - type
+                - token
+                - created_at
+            type: object
+            properties:
+                id:
+                    type: string
+                type:
+                    type: string
+                token:
+                    type: string
+                last_used_at:
+                    type: number
+                    format: double
+                created_at:
+                    type: number
+                    format: double
+        dify.enterprise.api.appdeploy.v1.EnvironmentDeployedApp:
+            required:
+                - deploymentId
+                - workspace
+                - app
+                - runtimeState
+            type: object
+            properties:
+                deploymentId:
+                    type: string
+                workspace:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.NamedRef'
+                app:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.NamedRef'
+                runtimeState:
+                    enum:
+                        - RUNTIME_STATE_UNSPECIFIED
+                        - RUNTIME_STATE_UNDEPLOYED
+                        - RUNTIME_STATE_RUNNING
+                        - RUNTIME_STATE_STARTING
+                        - RUNTIME_STATE_STOPPING
+                        - RUNTIME_STATE_ERROR
+                        - RUNTIME_STATE_UNKNOWN
+                    type: string
+                    format: enum
+                currentVersion:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.WorkflowVersion'
+                deployedAt:
+                    type: string
+                    format: date-time
+                deployedBy:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.Operator'
+                latestAttempt:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.EnvironmentDeployedAppAttempt'
+                sizing:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.RunnerSizing'
+                occupiesPool:
+                    type: boolean
+                    description: |-
+                        occupies_pool says whether this app is holding its share right now. Runtime
+                         state cannot answer it: a failed row may still be serving an older
+                         revision.
+                recentInvocationCount:
+                    type: string
+                versionsBehind:
+                    type: integer
+                    format: int32
+        dify.enterprise.api.appdeploy.v1.EnvironmentDeployedAppAttempt:
+            required:
+                - operationId
+                - type
+                - outcome
+                - requestedAt
+            type: object
+            properties:
+                operationId:
+                    type: string
+                type:
+                    enum:
+                        - DEPLOYMENT_OPERATION_TYPE_UNSPECIFIED
+                        - DEPLOYMENT_OPERATION_TYPE_DEPLOY
+                        - DEPLOYMENT_OPERATION_TYPE_UNDEPLOY
+                    type: string
+                    format: enum
+                outcome:
+                    enum:
+                        - DEPLOYMENT_OPERATION_OUTCOME_UNSPECIFIED
+                        - DEPLOYMENT_OPERATION_OUTCOME_IN_PROGRESS
+                        - DEPLOYMENT_OPERATION_OUTCOME_SUCCEEDED
+                        - DEPLOYMENT_OPERATION_OUTCOME_FAILED
+                    type: string
+                    format: enum
+                failureCode:
+                    enum:
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_UNSPECIFIED
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_DEPLOYMENT_IN_PROGRESS
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_NOTHING_TO_UNDEPLOY
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_DEPLOYMENT_STATE_CHANGED
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_APPLICATION_UNAVAILABLE
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_TARGET_ENVIRONMENT_UNAVAILABLE
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_TARGET_ENVIRONMENT_REMOVED
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_TARGET_ENVIRONMENT_INVALID
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_TARGET_ENVIRONMENT_ACCESS_DENIED
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_VERSION_UNAVAILABLE
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_VERSION_NOT_DEPLOYABLE
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_REQUIRED_CONFIGURATION_MISSING
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_DEPLOYMENT_CONFIGURATION_INVALID
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_CREDENTIAL_UNAVAILABLE
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_RUNTIME_UNAVAILABLE
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_DEPLOYMENT_TIMEOUT
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_DEPLOYMENT_INTERRUPTED
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_INTERNAL_ERROR
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_ENVIRONMENT_CPU_POOL_EXHAUSTED
+                        - DEPLOYMENT_OPERATION_FAILURE_CODE_APP_RUNNER_ENV_CPU_LIMIT_EXCEEDED
+                    type: string
+                    format: enum
+                failureMessage:
+                    type: string
+                requestedAt:
+                    type: string
+                    format: date-time
+                finalizedAt:
+                    type: string
+                    format: date-time
+        dify.enterprise.api.appdeploy.v1.EnvironmentDeployment:
+            required:
+                - environment
+                - access
+                - deployment_id
+            type: object
+            properties:
+                environment:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.DeploymentEnvironment'
+                deployment:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.EnvironmentDeploymentState'
+                access:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.EnvironmentAccess'
+                deployment_id:
+                    type: string
+                    description: Stable app/environment deployment identity, independent of published revisions.
+        dify.enterprise.api.appdeploy.v1.EnvironmentDeploymentOperation:
+            required:
+                - id
+                - type
+                - status
+                - operator
+                - activity_at
+            type: object
+            properties:
+                id:
+                    type: string
+                type:
+                    enum:
+                        - DEPLOYMENT_OPERATION_TYPE_UNSPECIFIED
+                        - DEPLOYMENT_OPERATION_TYPE_DEPLOY
+                        - DEPLOYMENT_OPERATION_TYPE_UNDEPLOY
+                    type: string
+                    format: enum
+                status:
+                    enum:
+                        - DEPLOYMENT_OPERATION_STATUS_UNSPECIFIED
+                        - DEPLOYMENT_OPERATION_STATUS_IN_PROGRESS
+                        - DEPLOYMENT_OPERATION_STATUS_SUCCEEDED
+                        - DEPLOYMENT_OPERATION_STATUS_FAILED
+                    type: string
+                    format: enum
+                target_version:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.WorkflowVersion'
+                operator:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.Operator'
+                activity_at:
+                    type: number
+                    format: double
+        dify.enterprise.api.appdeploy.v1.EnvironmentDeploymentState:
+            required:
+                - runtimeState
+            type: object
+            properties:
+                runtimeState:
+                    enum:
+                        - RUNTIME_STATE_UNSPECIFIED
+                        - RUNTIME_STATE_UNDEPLOYED
+                        - RUNTIME_STATE_RUNNING
+                        - RUNTIME_STATE_STARTING
+                        - RUNTIME_STATE_STOPPING
+                        - RUNTIME_STATE_ERROR
+                        - RUNTIME_STATE_UNKNOWN
+                    type: string
+                    format: enum
+                current_version:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.WorkflowVersion'
+                versions_behind:
+                    type: integer
+                    format: uint32
+                deployed_at:
+                    type: number
+                    format: double
+                deployed_by:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.Operator'
+                latest_operation:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.EnvironmentDeploymentOperation'
+        dify.enterprise.api.appdeploy.v1.EnvironmentMCPServer:
+            type: object
+            properties: {}
+        dify.enterprise.api.appdeploy.v1.EnvironmentPoolComposition:
+            type: object
+            properties:
+                topApps:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.EnvironmentPoolShare'
+                otherCpuMillicores:
+                    type: integer
+                    format: int32
+                otherAppCount:
+                    type: integer
+                    format: int32
+            description: |-
+                EnvironmentPoolComposition names the largest few apps drawing on a pool and
+                 sums the rest, because a bar with forty segments says less than one with five
+                 and a remainder.
+        dify.enterprise.api.appdeploy.v1.EnvironmentPoolShare:
+            required:
+                - app
+                - isolatedCpuMillicores
+            type: object
+            properties:
+                app:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.NamedRef'
+                isolatedCpuMillicores:
+                    type: integer
+                    format: int32
+        dify.enterprise.api.appdeploy.v1.EnvironmentPoolUsage:
+            required:
+                - occupiedCpuMillicores
+                - appCount
+            type: object
+            properties:
+                occupiedCpuMillicores:
+                    type: integer
+                    format: int32
+                appCount:
+                    type: integer
+                    format: int32
+        dify.enterprise.api.appdeploy.v1.EnvironmentSite:
+            required:
+                - enabled
+                - code
+                - app_base_url
+                - access_mode
+            type: object
+            properties:
+                enabled:
+                    type: boolean
+                code:
+                    type: string
+                app_base_url:
+                    type: string
+                access_mode:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.EnvironmentSiteUpdate:
+            required:
+                - enabled
+            type: object
+            properties:
+                enabled:
+                    type: boolean
+        dify.enterprise.api.appdeploy.v1.EnvironmentTrigger:
+            type: object
+            properties: {}
+        dify.enterprise.api.appdeploy.v1.EnvironmentVariableGroup:
+            required:
+                - environment_variable_slots
+            type: object
+            properties:
+                from_app:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.WorkflowReference'
+                from_workflow_as_tool:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.WorkflowAsToolSource'
+                environment_variable_slots:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.EnvironmentVariableSlot'
+        dify.enterprise.api.appdeploy.v1.EnvironmentVariableInput:
+            required:
+                - key
+                - value_source
+            type: object
+            properties:
+                key:
+                    type: string
+                value_source:
+                    enum:
+                        - ENV_VAR_VALUE_SOURCE_UNSPECIFIED
+                        - ENV_VAR_VALUE_SOURCE_CONFIGURED
+                        - ENV_VAR_VALUE_SOURCE_LAST_DEPLOYED
+                        - ENV_VAR_VALUE_SOURCE_CUSTOM
+                    type: string
+                    format: enum
+                value:
+                    $ref: '#/components/schemas/google.protobuf.Value'
+        dify.enterprise.api.appdeploy.v1.EnvironmentVariableSlot:
+            required:
+                - key
+                - value_type
+                - description
+                - has_configured_value
+                - has_last_deployed_value
+            type: object
+            properties:
+                key:
+                    type: string
+                value_type:
+                    enum:
+                        - ENV_VAR_VALUE_TYPE_UNSPECIFIED
+                        - ENV_VAR_VALUE_TYPE_STRING
+                        - ENV_VAR_VALUE_TYPE_NUMBER
+                        - ENV_VAR_VALUE_TYPE_SECRET
+                        - ENV_VAR_VALUE_TYPE_LLM
+                    type: string
+                    format: enum
+                description:
+                    type: string
+                has_configured_value:
+                    type: boolean
+                has_last_deployed_value:
+                    type: boolean
+                configured_value:
+                    $ref: '#/components/schemas/google.protobuf.Value'
+                last_deployed_value:
+                    $ref: '#/components/schemas/google.protobuf.Value'
+        dify.enterprise.api.appdeploy.v1.EnvironmentWebAppAccessModeUpdate:
+            required:
+                - access_mode
+            type: object
+            properties:
+                access_mode:
+                    type: string
+                subjects:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.EnvironmentWebAppSubject'
+        dify.enterprise.api.appdeploy.v1.EnvironmentWebAppSubject:
+            type: object
+            properties:
+                subject_id:
+                    type: string
+                subject_type:
+                    type: string
+                account_data:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.EnvironmentWebAppSubject_AccountData'
+                group_data:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.EnvironmentWebAppSubject_GroupData'
+        dify.enterprise.api.appdeploy.v1.EnvironmentWebAppSubject_AccountData:
+            type: object
+            properties:
+                id:
+                    type: string
+                name:
+                    type: string
+                email:
+                    type: string
+                avatar:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.EnvironmentWebAppSubject_GroupData:
+            type: object
+            properties:
+                id:
+                    type: string
+                name:
+                    type: string
+                group_size:
+                    type: integer
+                    format: int32
+        dify.enterprise.api.appdeploy.v1.Error:
+            type: object
+            properties:
+                reason:
+                    enum:
+                        - APPDEPLOY_ERROR_REASON_UNSPECIFIED
+                        - APPDEPLOY_INTERNAL
+                        - APPDEPLOY_INVALID_ARGUMENT
+                        - APPDEPLOY_INVALID_TENANT_ID
+                        - APPDEPLOY_INVALID_APP_ID
+                        - APPDEPLOY_INVALID_SOURCE_VERSION_ID
+                        - APPDEPLOY_INVALID_ENVIRONMENT_ID
+                        - APPDEPLOY_INVALID_REVISION_ID
+                        - APPDEPLOY_INVALID_DEPLOYMENT_ID
+                        - APPDEPLOY_INVALID_CREDENTIAL_ID
+                        - APPDEPLOY_INVALID_SUBJECT_ID
+                        - APPDEPLOY_INVALID_API_KEY_ID
+                        - APPDEPLOY_INVALID_ACCOUNT
+                        - APPDEPLOY_ENVIRONMENT_MODE_REQUIRED
+                        - APPDEPLOY_ENVIRONMENT_BACKEND_REQUIRED
+                        - APPDEPLOY_APP_LOG_TIME_RANGE_REQUIRED
+                        - APPDEPLOY_APP_LOG_INVALID_TIME_RANGE
+                        - APPDEPLOY_APP_LOG_INVALID_CURSOR
+                        - APPDEPLOY_APP_LOG_CURSOR_FILTER_MISMATCH
+                        - APPDEPLOY_UNSUPPORTED_NODE_TYPE
+                        - APPDEPLOY_UNSUPPORTED_TOOL_PROVIDER_TYPE
+                        - APPDEPLOY_TOOL_PROVIDER_TYPE_INVALID
+                        - APPDEPLOY_TOOL_PROVIDER_NOT_INSTALLED
+                        - APPDEPLOY_MODEL_PROVIDER_NOT_INSTALLED
+                        - APPDEPLOY_MODEL_TYPE_UNSUPPORTED
+                        - APPDEPLOY_APP_RUNNER_JOIN_TOKEN_REQUIRED
+                        - APPDEPLOY_INVALID_WORKFLOW_ID
+                        - APPDEPLOY_INVALID_DEPLOYMENT_VERSION_ID
+                        - APPDEPLOY_DEVELOPER_API_URL_NOT_CONFIGURED
+                        - APPDEPLOY_INVALID_CREDENTIAL_SELECTION
+                        - APPDEPLOY_UNAUTHORIZED
+                        - APPDEPLOY_FORBIDDEN
+                        - APPDEPLOY_APP_RUNNER_AUTH_REQUIRED
+                        - APPDEPLOY_APP_RUNNER_INVALID_JOIN_TOKEN
+                        - APPDEPLOY_APP_RUNNER_INVALID_CONTROL_TOKEN
+                        - APPDEPLOY_WEB_APP_ACCESS_DENIED
+                        - APPDEPLOY_ENVIRONMENT_NOT_FOUND
+                        - APPDEPLOY_DEPLOYMENT_NOT_FOUND
+                        - APPDEPLOY_REVISION_NOT_FOUND
+                        - APPDEPLOY_ROLLBACK_TARGET_NOT_FOUND
+                        - APPDEPLOY_APP_NOT_FOUND
+                        - APPDEPLOY_ENVIRONMENT_WEB_APP_SETTING_NOT_FOUND
+                        - APPDEPLOY_ACCESS_SUBJECT_NOT_FOUND
+                        - APPDEPLOY_API_KEY_NOT_FOUND
+                        - APPDEPLOY_SOURCE_VERSION_NOT_FOUND
+                        - APPDEPLOY_WORKSPACE_NOT_FOUND
+                        - APPDEPLOY_APP_RUNNER_NOT_FOUND
+                        - APPDEPLOY_WORKFLOW_NOT_FOUND
+                        - APPDEPLOY_RUN_FILE_NOT_FOUND
+                        - APPDEPLOY_APPLICATION_UNAVAILABLE
+                        - APPDEPLOY_TARGET_ENVIRONMENT_REMOVED
+                        - APPDEPLOY_VERSION_UNAVAILABLE
+                        - APPDEPLOY_CONVERSATION_NOT_FOUND
+                        - APPDEPLOY_CHAT_MESSAGE_NOT_FOUND
+                        - APPDEPLOY_CONFLICT
+                        - APPDEPLOY_DEPLOYMENT_IN_PROGRESS
+                        - APPDEPLOY_ALREADY_UNDEPLOYED
+                        - APPDEPLOY_REVISION_ALREADY_TERMINAL
+                        - APPDEPLOY_NO_IN_FLIGHT_DEPLOYMENT
+                        - APPDEPLOY_ENVIRONMENT_CONFLICT
+                        - APPDEPLOY_ENVIRONMENT_BUSY
+                        - APPDEPLOY_ENV_VAR_KEY_CONFLICT
+                        - APPDEPLOY_APP_HAS_ACTIVE_DEPLOYMENTS
+                        - APPDEPLOY_SOURCE_VERSION_IN_USE
+                        - APPDEPLOY_NOTHING_TO_UNDEPLOY
+                        - APPDEPLOY_DEPLOYMENT_STATE_CHANGED
+                        - APPDEPLOY_ENVIRONMENT_HAS_ACTIVE_DEPLOYMENTS
+                        - APPDEPLOY_ENVIRONMENT_NOT_READY
+                        - APPDEPLOY_ENVIRONMENT_CAPACITY_EXCEEDED
+                        - APPDEPLOY_APP_RUNNER_ENV_CPU_LIMIT_EXCEEDED
+                        - APPDEPLOY_SOURCE_VERSION_NOT_DEPLOYABLE
+                        - APPDEPLOY_CREDENTIAL_GONE
+                        - APPDEPLOY_SLOT_UNSATISFIED
+                        - APPDEPLOY_WORKSPACE_INACTIVE
+                        - APPDEPLOY_ENVIRONMENT_BACKEND_UNAVAILABLE
+                        - APPDEPLOY_APP_RUNNER_REGISTRATION_NOT_ALLOWED
+                        - APPDEPLOY_WORKFLOW_NOT_DEPLOYABLE
+                        - APPDEPLOY_API_KEY_LIMIT_EXCEEDED
+                        - APPDEPLOY_ENVIRONMENT_NOT_FAILED
+                        - APPDEPLOY_TARGET_ENVIRONMENT_UNAVAILABLE
+                        - APPDEPLOY_TARGET_ENVIRONMENT_INVALID
+                        - APPDEPLOY_TARGET_ENVIRONMENT_ACCESS_DENIED
+                        - APPDEPLOY_VERSION_NOT_DEPLOYABLE
+                        - APPDEPLOY_REQUIRED_CONFIGURATION_MISSING
+                        - APPDEPLOY_DEPLOYMENT_CONFIGURATION_INVALID
+                        - APPDEPLOY_CREDENTIAL_UNAVAILABLE
+                        - APPDEPLOY_RUNTIME_UNAVAILABLE
+                        - APPDEPLOY_DEPLOYMENT_TIMEOUT
+                        - APPDEPLOY_DEPLOYMENT_INTERRUPTED
+                        - APPDEPLOY_ENVIRONMENT_CPU_POOL_EXHAUSTED
+                        - APPDEPLOY_RESOURCE_NOT_APPLICABLE_FOR_MODE
+                        - APPDEPLOY_ENVIRONMENT_CPU_POOL_BELOW_ALLOCATED
+                        - APPDEPLOY_CHAT_CONTEXT_TOO_LARGE
+                        - APPDEPLOY_REVISION_RETIRED
+                        - APPDEPLOY_CREDENTIAL_DENIED_BY_POLICY
+                        - APPDEPLOY_FILE_GRANT_UNAVAILABLE
+                        - APPDEPLOY_APP_RUNNER_CONTROL_NOT_CONFIGURED
+                        - APPDEPLOY_RUNTIME_ASSIGNMENT_FAILED
+                        - APPDEPLOY_REVISION_TIMEOUT
+                        - APPDEPLOY_INTERNAL_ERROR
+                        - APPDEPLOY_RECEIPT_RETRY
+                        - APPDEPLOY_ENVIRONMENT_BOOTSTRAP_AUTH_REJECTED
+                        - APPDEPLOY_ENVIRONMENT_BOOTSTRAP_NAMESPACE_MISSING
+                        - APPDEPLOY_ENVIRONMENT_BOOTSTRAP_INSUFFICIENT_RBAC
+                        - APPDEPLOY_ENVIRONMENT_BOOTSTRAP_DECRYPT_FAILED
+                        - APPDEPLOY_ENVIRONMENT_BOOTSTRAP_INVALID_K8S_CONFIG
+                        - APPDEPLOY_ENVIRONMENT_BOOTSTRAP_RESOURCE_COLLISION
+                        - APPDEPLOY_ENVIRONMENT_BOOTSTRAP_APPLY_FAILED
+                        - APPDEPLOY_ENVIRONMENT_BOOTSTRAP_SIGNING_KEY_MISSING
+                        - APPDEPLOY_ENVIRONMENT_BOOTSTRAP_CONTROL_ENDPOINT_INVALID
+                        - APPDEPLOY_ENVIRONMENT_BOOTSTRAP_K8S_UNREACHABLE
+                        - APPDEPLOY_ENVIRONMENT_BOOTSTRAP_APP_RUNNER_NOT_READY
+                        - APPDEPLOY_ENVIRONMENT_BOOTSTRAP_SSAR_UNAVAILABLE
+                    type: string
+                    format: enum
+                message:
+                    type: string
+                phase:
+                    type: string
+                occurredAt:
+                    type: string
+                    format: date-time
+                detailCode:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.GetAppActivityResponse:
+            required:
+                - since
+                - environments
+            type: object
+            properties:
+                since:
+                    type: string
+                    format: date-time
+                environments:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.DashboardAppEnvironmentActivity'
+        dify.enterprise.api.appdeploy.v1.GetAppResponse:
+            required:
+                - app
+                - deployments
+            type: object
+            properties:
+                app:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.DashboardApp'
+                deployments:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.DashboardAppDeployment'
+        dify.enterprise.api.appdeploy.v1.GetAppRunnerLogSummaryResponse:
+            required:
+                - totalCount
+                - failedCount
+                - lookbackStart
+            type: object
+            properties:
+                totalCount:
+                    type: string
+                failedCount:
+                    type: string
+                lookbackStart:
+                    type: string
+                    format: date-time
+        dify.enterprise.api.appdeploy.v1.GetEnvironmentActivityResponse:
+            required:
+                - data
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.EnvironmentActivity'
+        dify.enterprise.api.appdeploy.v1.GetEnvironmentCapabilitiesResponse:
+            required:
+                - backend
+                - supportedModes
+                - namespaceRequired
+            type: object
+            properties:
+                backend:
+                    enum:
+                        - ENVIRONMENT_BACKEND_UNSPECIFIED
+                        - ENVIRONMENT_BACKEND_KUBERNETES
+                        - ENVIRONMENT_BACKEND_EXTERNAL
+                    type: string
+                    format: enum
+                supportedModes:
+                    type: array
+                    items:
+                        enum:
+                            - ENVIRONMENT_MODE_UNSPECIFIED
+                            - ENVIRONMENT_MODE_SHARED
+                            - ENVIRONMENT_MODE_ISOLATED
+                        type: string
+                        format: enum
+                namespaceRequired:
+                    type: boolean
+        dify.enterprise.api.appdeploy.v1.GetEnvironmentDeploymentResponse:
+            required:
+                - environment_deployment
+            type: object
+            properties:
+                environment_deployment:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.EnvironmentDeployment'
+        dify.enterprise.api.appdeploy.v1.GetEnvironmentResponse:
+            required:
+                - environment
+            type: object
+            properties:
+                environment:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.Environment'
+                pool:
+                    allOf:
+                        - $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.EnvironmentPoolComposition'
+                    description: pool is present only where the environment divides one.
+        dify.enterprise.api.appdeploy.v1.GetEnvironmentWebAppSubjectsResponse:
+            required:
+                - subjects
+            type: object
+            properties:
+                subjects:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.EnvironmentWebAppSubject'
+        dify.enterprise.api.appdeploy.v1.GetWebAppAccessModeResponse:
+            type: object
+            properties:
+                accessMode:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.GetWebAppLoginStatusResponse:
+            type: object
+            properties:
+                logged_in:
+                    type: boolean
+                app_logged_in:
+                    type: boolean
+        dify.enterprise.api.appdeploy.v1.GetWebAppPermissionResponse:
+            type: object
+            properties:
+                result:
+                    type: boolean
+        dify.enterprise.api.appdeploy.v1.GetWorkflowDeploymentOptionsResponse:
+            required:
+                - environment_variable_groups
+                - credential_slots
+            type: object
+            properties:
+                environment_variable_groups:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.EnvironmentVariableGroup'
+                credential_slots:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.CredentialSlot'
+        dify.enterprise.api.appdeploy.v1.ListAppEnvironmentsResponse:
+            required:
+                - data
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.AppEnvironment'
+        dify.enterprise.api.appdeploy.v1.ListAppRunnerLogAppsResponse:
+            required:
+                - data
+                - pagination
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.NamedRef'
+                pagination:
+                    $ref: '#/components/schemas/pagination.Pagination'
+        dify.enterprise.api.appdeploy.v1.ListAppRunnerLogsResponse:
+            required:
+                - data
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.AppRunnerLog'
+                nextPageToken:
+                    type: string
+                previousPageToken:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.ListAppsResponse:
+            required:
+                - data
+                - pagination
+                - invocationsUnavailable
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.DashboardApp'
+                pagination:
+                    $ref: '#/components/schemas/pagination.Pagination'
+                invocationsUnavailable:
+                    type: boolean
+        dify.enterprise.api.appdeploy.v1.ListDeploymentOperationsResponse:
+            required:
+                - data
+                - pagination
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.DeploymentOperation'
+                pagination:
+                    $ref: '#/components/schemas/pagination.Pagination'
+        dify.enterprise.api.appdeploy.v1.ListEnvironmentApiKeysResponse:
+            required:
+                - data
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.EnvironmentApiKey'
+        dify.enterprise.api.appdeploy.v1.ListEnvironmentDeployedAppsResponse:
+            required:
+                - data
+                - pagination
+                - workspaceOptions
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.EnvironmentDeployedApp'
+                pagination:
+                    $ref: '#/components/schemas/pagination.Pagination'
+                workspaceOptions:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.NamedRef'
+        dify.enterprise.api.appdeploy.v1.ListEnvironmentDeploymentsResponse:
+            required:
+                - environment_deployments
+            type: object
+            properties:
+                environment_deployments:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.EnvironmentDeployment'
+        dify.enterprise.api.appdeploy.v1.ListEnvironmentTriggersResponse:
+            required:
+                - data
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.EnvironmentTrigger'
+        dify.enterprise.api.appdeploy.v1.ListEnvironmentsResponse:
+            required:
+                - data
+                - pagination
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.Environment'
+                pagination:
+                    $ref: '#/components/schemas/pagination.Pagination'
+        dify.enterprise.api.appdeploy.v1.ListOperationAppsResponse:
+            required:
+                - data
+                - pagination
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.OperationApp'
+                pagination:
+                    $ref: '#/components/schemas/pagination.Pagination'
+        dify.enterprise.api.appdeploy.v1.MintServiceApiFileGrantRequest:
+            type: object
+            properties:
+                tenantId:
+                    type: string
+                appId:
+                    type: string
+                environmentId:
+                    type: string
+                user:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.MintServiceApiFileGrantResponse:
+            type: object
+            properties:
+                grant:
+                    type: string
+                expiresAt:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.NamedRef:
+            required:
+                - id
+                - displayName
+            type: object
+            properties:
+                id:
+                    type: string
+                displayName:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.OperationApp:
+            type: object
+            properties:
+                id:
+                    type: string
+                workspaceId:
+                    type: string
+                displayName:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.Operator:
+            required:
+                - type
+                - id
+                - display_name
+            type: object
+            properties:
+                type:
+                    enum:
+                        - OPERATOR_TYPE_UNSPECIFIED
+                        - OPERATOR_TYPE_END_USER
+                        - OPERATOR_TYPE_ACCOUNT
+                        - OPERATOR_TYPE_SERVICE_ACCOUNT
+                        - OPERATOR_TYPE_SYSTEM
+                        - OPERATOR_TYPE_DASHBOARD_ACCOUNT
+                    type: string
+                    format: enum
+                id:
+                    type: string
+                display_name:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.PrecheckWorkflowDeploymentResponse:
+            required:
+                - unsupported_nodes
+            type: object
+            properties:
+                unsupported_nodes:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.UnsupportedNode'
+        dify.enterprise.api.appdeploy.v1.PrepareAppDeletionRequest:
+            type: object
+            properties:
+                tenantId:
+                    type: string
+                appId:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.RenameServiceAPIConversationRequest:
+            required:
+                - conversationId
+                - user
+            type: object
+            properties:
+                conversationId:
+                    type: string
+                user:
+                    type: string
+                name:
+                    type: string
+                autoGenerate:
+                    type: boolean
+        dify.enterprise.api.appdeploy.v1.RenameWebAppConversationRequest:
+            required:
+                - appCode
+                - conversationId
+            type: object
+            properties:
+                appCode:
+                    type: string
+                conversationId:
+                    type: string
+                name:
+                    type: string
+                autoGenerate:
+                    type: boolean
+        dify.enterprise.api.appdeploy.v1.ResolveApiTokenRouteRequest:
+            type: object
+            properties:
+                token:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.ResolveApiTokenRouteResponse:
+            type: object
+            properties:
+                environmentId:
+                    type: string
+                namespace:
+                    type: string
+                serviceName:
+                    type: string
+                servicePort:
+                    type: integer
+                    format: int32
+                appId:
+                    type: string
+                tenantId:
+                    type: string
+                deploymentId:
+                    type: string
+                servingRevisionId:
+                    type: string
+                targetKind:
+                    enum:
+                        - ROUTE_TARGET_KIND_UNSPECIFIED
+                        - ROUTE_TARGET_KIND_K8S_SERVICE
+                        - ROUTE_TARGET_KIND_DIRECT_UPSTREAM
+                    type: string
+                    format: enum
+                directUpstream:
+                    type: string
+                assignmentGeneration:
+                    type: string
+                decision:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.ResolveWebAppRouteRequest:
+            type: object
+            properties:
+                appCode:
+                    type: string
+                passport:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.ResolveWebAppRouteResponse:
+            type: object
+            properties:
+                decision:
+                    type: string
+                environmentId:
+                    type: string
+                namespace:
+                    type: string
+                serviceName:
+                    type: string
+                servicePort:
+                    type: integer
+                    format: int32
+                appId:
+                    type: string
+                tenantId:
+                    type: string
+                deploymentId:
+                    type: string
+                servingRevisionId:
+                    type: string
+                targetKind:
+                    enum:
+                        - ROUTE_TARGET_KIND_UNSPECIFIED
+                        - ROUTE_TARGET_KIND_K8S_SERVICE
+                        - ROUTE_TARGET_KIND_DIRECT_UPSTREAM
+                    type: string
+                    format: enum
+                directUpstream:
+                    type: string
+                assignmentGeneration:
+                    type: string
+                userId:
+                    type: string
+                userFrom:
+                    type: string
+                userAuthType:
+                    type: string
+                fileGrant:
+                    type: string
+                fileGrantExpiresAt:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.RetryEnvironmentBootstrapRequest:
+            type: object
+            properties:
+                environmentId:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.RetryEnvironmentBootstrapResponse:
+            required:
+                - environment
+            type: object
+            properties:
+                environment:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.Environment'
+        dify.enterprise.api.appdeploy.v1.RunnerMemory:
+            type: object
+            properties:
+                maxMib:
+                    type: string
+                effectiveMaxMib:
+                    readOnly: true
+                    type: string
+                minMib:
+                    readOnly: true
+                    type: string
+            description: |-
+                RunnerMemory sizes one app-runner. max_mib is absent when the operator chose
+                 nothing, in which case the runner gets effective_max_mib.
+        dify.enterprise.api.appdeploy.v1.RunnerSizing:
+            required:
+                - isolatedCpuMillicores
+                - memory
+            type: object
+            properties:
+                isolatedCpuMillicores:
+                    type: integer
+                    format: int32
+                memory:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.RunnerMemory'
+            description: |-
+                RunnerSizing describes a runner an app owns outright, so it is present only
+                 in an isolated environment; elsewhere the runner belongs to the environment.
+        dify.enterprise.api.appdeploy.v1.SimpleAccount:
+            required:
+                - id
+            type: object
+            properties:
+                id:
+                    type: string
+                name:
+                    type: string
+                email:
+                    type: string
+            description: |-
+                SimpleAccount mirrors the account shape Dify's console API returns, so a
+                 client can render an account the same way whichever API it came from.
+        dify.enterprise.api.appdeploy.v1.SourceVersionDeployment:
+            type: object
+            properties:
+                sourceVersionId:
+                    type: string
+                environments:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.SourceVersionDeploymentEnvironment'
+        dify.enterprise.api.appdeploy.v1.SourceVersionDeploymentEnvironment:
+            type: object
+            properties:
+                id:
+                    type: string
+                name:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.TestConnectionRequest:
+            type: object
+            properties:
+                environmentId:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.TestConnectionResponse:
+            type: object
+            properties:
+                reachable:
+                    type: boolean
+                message:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.UndeployEnvironmentAppResponse:
+            required:
+                - operationId
+            type: object
+            properties:
+                operationId:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.UndeployWorkflowResponse:
+            required:
+                - operation
+            type: object
+            properties:
+                operation:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.DeploymentOperationReceipt'
+        dify.enterprise.api.appdeploy.v1.UnsupportedNode:
+            required:
+                - id
+                - type
+                - title
+            type: object
+            properties:
+                id:
+                    type: string
+                type:
+                    type: string
+                title:
+                    type: string
+                provider:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.UnsupportedNodeProvider'
+                workflow_as_tool_dependency:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.WorkflowAsToolDependency'
+        dify.enterprise.api.appdeploy.v1.UnsupportedNodeProvider:
+            required:
+                - plugin_id
+                - provider_id
+                - provider_type
+                - provider_name
+            type: object
+            properties:
+                plugin_id:
+                    type: string
+                provider_id:
+                    type: string
+                provider_type:
+                    type: string
+                provider_name:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.UpdateEnvironmentDeployedAppResourcesRequest:
+            required:
+                - environmentId
+                - deploymentId
+                - isolatedCpuMillicores
+            type: object
+            properties:
+                environmentId:
+                    type: string
+                deploymentId:
+                    type: string
+                isolatedCpuMillicores:
+                    type: integer
+                    format: int32
+                maxMemoryMib:
+                    type: string
+                    description: |-
+                        This request is a whole runner spec, so an absent ceiling means none and
+                         zero means nothing. Contrast UpdateEnvironmentRequest.max_memory_mib.
+        dify.enterprise.api.appdeploy.v1.UpdateEnvironmentDeployedAppResourcesResponse:
+            required:
+                - deploymentId
+                - isolatedCpuMillicores
+                - allocatedCpuMillicores
+                - poolCpuMillicores
+                - memory
+            type: object
+            properties:
+                deploymentId:
+                    type: string
+                isolatedCpuMillicores:
+                    type: integer
+                    format: int32
+                allocatedCpuMillicores:
+                    type: integer
+                    description: |-
+                        allocated_cpu_millicores and pool_cpu_millicores let the caller show what
+                         is left without a second round trip.
+                    format: int32
+                poolCpuMillicores:
+                    type: integer
+                    format: int32
+                memory:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.RunnerMemory'
+        dify.enterprise.api.appdeploy.v1.UpdateEnvironmentRequest:
+            type: object
+            properties:
+                environmentId:
+                    type: string
+                displayName:
+                    type: string
+                description:
+                    type: string
+                cpuPoolMillicores:
+                    type: integer
+                    format: int32
+                maxMemoryMib:
+                    type: string
+                    description: |-
+                        This request is a patch, so an absent ceiling means unchanged and zero
+                         means remove it. Contrast
+                         UpdateEnvironmentDeployedAppResourcesRequest.max_memory_mib.
+        dify.enterprise.api.appdeploy.v1.UpdateEnvironmentResponse:
+            required:
+                - environment
+            type: object
+            properties:
+                environment:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.Environment'
+        dify.enterprise.api.appdeploy.v1.UpdateServiceAPIConversationVariableRequest:
+            required:
+                - conversationId
+                - variableId
+                - user
+                - value
+            type: object
+            properties:
+                conversationId:
+                    type: string
+                variableId:
+                    type: string
+                user:
+                    type: string
+                value:
+                    $ref: '#/components/schemas/google.protobuf.Value'
+        dify.enterprise.api.appdeploy.v1.WorkflowAsToolDependency:
+            required:
+                - paths
+            type: object
+            properties:
+                paths:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.WorkflowPath'
+        dify.enterprise.api.appdeploy.v1.WorkflowAsToolSource:
+            required:
+                - workflow
+                - paths
+            type: object
+            properties:
+                workflow:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.WorkflowReference'
+                paths:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.WorkflowPath'
+        dify.enterprise.api.appdeploy.v1.WorkflowDeploymentInput:
+            required:
+                - environment_variable_groups
+            type: object
+            properties:
+                environment_variable_groups:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.WorkflowEnvironmentVariableInputGroup'
+                credentials:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.CredentialSelectionInput'
+        dify.enterprise.api.appdeploy.v1.WorkflowEnvironmentVariableInputGroup:
+            required:
+                - workflow_id
+                - environment_variables
+            type: object
+            properties:
+                workflow_id:
+                    type: string
+                environment_variables:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.EnvironmentVariableInput'
+        dify.enterprise.api.appdeploy.v1.WorkflowPath:
+            required:
+                - workflows
+            type: object
+            properties:
+                workflows:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.WorkflowReference'
+        dify.enterprise.api.appdeploy.v1.WorkflowReference:
+            required:
+                - app_id
+                - workflow_id
+                - name
+                - icon
+                - icon_background
+                - icon_type
+            type: object
+            properties:
+                app_id:
+                    type: string
+                workflow_id:
+                    type: string
+                name:
+                    type: string
+                icon:
+                    type: string
+                icon_background:
+                    type: string
+                icon_type:
+                    type: string
+                icon_url:
+                    type: string
+        dify.enterprise.api.appdeploy.v1.WorkflowVersion:
+            required:
+                - id
+            type: object
+            properties:
+                version:
+                    type: string
+                marked_name:
+                    type: string
+                id:
+                    type: string
+                marked_comment:
+                    type: string
+                version_number:
+                    type: integer
+                    format: int32
+                created_at:
+                    type: number
+                    format: double
+                created_by:
+                    $ref: '#/components/schemas/dify.enterprise.api.appdeploy.v1.SimpleAccount'
+                dsl_hash:
+                    type: string
+                    description: dsl_hash tells two versions apart when they share a name.
+        google.protobuf.Value:
+            description: Represents a dynamically typed value which can be either null, a number, a string, a boolean, a recursive struct value, or a list of values.
+        pagination.Pagination:
+            type: object
+            properties:
+                totalCount:
+                    type: integer
+                    description: Total number of items
+                    format: int32
+                perPage:
+                    type: integer
+                    description: Number of items per page
+                    format: int32
+                currentPage:
+                    type: integer
+                    description: Current page number
+                    format: int32
+                totalPages:
+                    type: integer
+                    description: Total number of pages
+                    format: int32
+            description: Pagination ： Just for pagination by page
+tags:
+    - name: ApiTokenRouteService
+    - name: ConsoleAccessService
+    - name: ConsoleDeploymentService
+    - name: DashboardAppRunnerLogService
+    - name: DashboardAppService
+    - name: DashboardDeploymentOperationService
+    - name: DashboardEnvironmentService
+    - name: InnerLifecycleService
+    - name: InnerSourceVersionDeploymentService
+    - name: ServiceAPIService
+    - name: WebAppPublicService
+    - name: WebAppRouteService

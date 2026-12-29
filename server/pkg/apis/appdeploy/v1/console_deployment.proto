@@ -1,0 +1,418 @@
+syntax = "proto3";
+package dify.enterprise.api.appdeploy.v1;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/appdeploy/v1;v1";
+
+import "google/api/annotations.proto";
+import "google/api/field_behavior.proto";
+import "google/protobuf/struct.proto";
+import "validate/validate.proto";
+import "v1/appdeploy_common.proto";
+import "v1/deployment_operation.proto";
+
+service ConsoleDeploymentService {
+  rpc ListAppEnvironments(ListAppEnvironmentsRequest)
+      returns (ListAppEnvironmentsResponse) {
+    option (google.api.http) = {
+      get: "/console/api/enterprise/app-deploy/apps/{app_id}/environments"
+    };
+  }
+
+  rpc ListEnvironmentDeployments(ListEnvironmentDeploymentsRequest)
+      returns (ListEnvironmentDeploymentsResponse) {
+    option (google.api.http) = {
+      get: "/console/api/enterprise/app-deploy/apps/{app_id}/workflows/environment-deployments"
+    };
+  }
+
+  rpc GetEnvironmentDeployment(GetEnvironmentDeploymentRequest)
+      returns (GetEnvironmentDeploymentResponse) {
+    option (google.api.http) = {
+      get: "/console/api/enterprise/app-deploy/apps/{app_id}/workflows/environment-deployments/{environment_id}"
+    };
+  }
+
+  rpc PrecheckWorkflowDeployment(PrecheckWorkflowDeploymentRequest)
+      returns (PrecheckWorkflowDeploymentResponse) {
+    option (google.api.http) = {
+      get: "/console/api/enterprise/app-deploy/apps/{app_id}/workflows/{workflow_id}:precheck"
+    };
+  }
+
+  rpc GetWorkflowDeploymentOptions(GetWorkflowDeploymentOptionsRequest)
+      returns (GetWorkflowDeploymentOptionsResponse) {
+    option (google.api.http) = {
+      get: "/console/api/enterprise/app-deploy/apps/{app_id}/workflows/{workflow_id}/environments/{environment_id}/deployment-options"
+    };
+  }
+
+  rpc DeployWorkflow(DeployWorkflowRequest) returns (DeployWorkflowResponse) {
+    option (google.api.http) = {
+      post: "/console/api/enterprise/app-deploy/apps/{app_id}/workflows/{workflow_id}/environments/{environment_id}/deployment:deploy"
+      body: "deployment"
+    };
+  }
+
+  rpc UndeployWorkflow(UndeployWorkflowRequest)
+      returns (UndeployWorkflowResponse) {
+    option (google.api.http) = {
+      post: "/console/api/enterprise/app-deploy/apps/{app_id}/workflows/{workflow_id}/environments/{environment_id}/deployment:undeploy"
+    };
+  }
+}
+
+message EnvironmentVariableInput {
+  string key = 1 [
+    (validate.rules).string = { min_len: 1, max_len: 255 },
+    (google.api.field_behavior) = REQUIRED
+  ];
+  EnvVarValueSource value_source = 2
+      [json_name = "value_source", (google.api.field_behavior) = REQUIRED];
+  google.protobuf.Value value = 3;
+}
+
+message WorkflowEnvironmentVariableInputGroup {
+  string workflow_id = 1 [
+    json_name = "workflow_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  repeated EnvironmentVariableInput environment_variables = 2 [
+    json_name = "environment_variables",
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message CredentialSelectionInput {
+  string provider_id = 1 [
+    json_name = "provider_id",
+    (validate.rules).string = { min_len: 1, max_len: 255 },
+    (google.api.field_behavior) = REQUIRED
+  ];
+  PluginCategory category = 2 [(google.api.field_behavior) = REQUIRED];
+  string credential_id = 3 [
+    json_name = "credential_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message EnvironmentVariableSlot {
+  string key = 1 [(google.api.field_behavior) = REQUIRED];
+  EnvVarValueType value_type = 2
+      [json_name = "value_type", (google.api.field_behavior) = REQUIRED];
+  string description = 3 [(google.api.field_behavior) = REQUIRED];
+  bool has_configured_value = 4 [
+    json_name = "has_configured_value",
+    (google.api.field_behavior) = REQUIRED
+  ];
+  bool has_last_deployed_value = 5 [
+    json_name = "has_last_deployed_value",
+    (google.api.field_behavior) = REQUIRED
+  ];
+  google.protobuf.Value configured_value = 6 [json_name = "configured_value"];
+  google.protobuf.Value last_deployed_value = 7
+      [json_name = "last_deployed_value"];
+}
+
+message WorkflowReference {
+  string app_id = 1 [
+    json_name = "app_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string workflow_id = 2 [
+    json_name = "workflow_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string name = 3 [(google.api.field_behavior) = REQUIRED];
+  string icon = 4 [(google.api.field_behavior) = REQUIRED];
+  string icon_background = 5
+      [json_name = "icon_background", (google.api.field_behavior) = REQUIRED];
+  string icon_type = 6
+      [json_name = "icon_type", (google.api.field_behavior) = REQUIRED];
+  optional string icon_url = 7 [json_name = "icon_url"];
+}
+
+message WorkflowPath {
+  repeated WorkflowReference workflows = 1
+      [(google.api.field_behavior) = REQUIRED];
+}
+
+message WorkflowAsToolDependency {
+  repeated WorkflowPath paths = 1 [(google.api.field_behavior) = REQUIRED];
+}
+
+message WorkflowAsToolSource {
+  WorkflowReference workflow = 1 [(google.api.field_behavior) = REQUIRED];
+  repeated WorkflowPath paths = 2 [(google.api.field_behavior) = REQUIRED];
+}
+
+message EnvironmentVariableGroup {
+  oneof owner {
+    WorkflowReference from_app = 1 [json_name = "from_app"];
+    WorkflowAsToolSource from_workflow_as_tool = 2
+        [json_name = "from_workflow_as_tool"];
+  }
+  repeated EnvironmentVariableSlot environment_variable_slots = 3 [
+    json_name = "environment_variable_slots",
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message CredentialCandidate {
+  string credential_id = 1
+      [json_name = "credential_id", (google.api.field_behavior) = REQUIRED];
+  string provider_id = 2
+      [json_name = "provider_id", (google.api.field_behavior) = REQUIRED];
+  PluginCategory category = 3 [(google.api.field_behavior) = REQUIRED];
+  string display_name = 4
+      [json_name = "display_name", (google.api.field_behavior) = REQUIRED];
+  bool from_enterprise = 5
+      [json_name = "from_enterprise", (google.api.field_behavior) = REQUIRED];
+}
+
+message CredentialSlot {
+  string provider_id = 1
+      [json_name = "provider_id", (google.api.field_behavior) = REQUIRED];
+  PluginCategory category = 2 [(google.api.field_behavior) = REQUIRED];
+  repeated CredentialCandidate candidates = 3
+      [(google.api.field_behavior) = REQUIRED];
+  optional string last_deployed_credential_id = 4
+      [json_name = "last_deployed_credential_id"];
+  string icon = 5;
+  string icon_dark = 6 [json_name = "icon_dark"];
+  WorkflowAsToolDependency workflow_as_tool_dependency = 7
+      [json_name = "workflow_as_tool_dependency"];
+}
+
+message AppEnvironment {
+  string id = 1 [(google.api.field_behavior) = REQUIRED];
+  string display_name = 2
+      [json_name = "display_name", (google.api.field_behavior) = REQUIRED];
+  string description = 3 [(google.api.field_behavior) = REQUIRED];
+  EnvironmentStatus status = 4 [(google.api.field_behavior) = REQUIRED];
+  bool in_use = 5
+      [json_name = "in_use", (google.api.field_behavior) = REQUIRED];
+}
+
+message DeploymentEnvironment {
+  string id = 1 [(google.api.field_behavior) = REQUIRED];
+  string display_name = 2
+      [json_name = "display_name", (google.api.field_behavior) = REQUIRED];
+  EnvironmentStatus status = 3 [(google.api.field_behavior) = REQUIRED];
+  string description = 4 [(google.api.field_behavior) = REQUIRED];
+}
+
+message EnvironmentDeploymentOperation {
+  string id = 1 [(google.api.field_behavior) = REQUIRED];
+  DeploymentOperationType type = 2 [(google.api.field_behavior) = REQUIRED];
+  DeploymentOperationStatus status = 3 [(google.api.field_behavior) = REQUIRED];
+  WorkflowVersion target_version = 4 [json_name = "target_version"];
+  Operator operator = 5 [(google.api.field_behavior) = REQUIRED];
+  double activity_at = 6
+      [json_name = "activity_at", (google.api.field_behavior) = REQUIRED];
+}
+
+message EnvironmentDeploymentState {
+  RuntimeState runtime_state = 1 [(google.api.field_behavior) = REQUIRED];
+  WorkflowVersion current_version = 2 [json_name = "current_version"];
+  optional uint32 versions_behind = 3 [json_name = "versions_behind"];
+  double deployed_at = 4 [json_name = "deployed_at"];
+  Operator deployed_by = 5 [json_name = "deployed_by"];
+  EnvironmentDeploymentOperation latest_operation = 6
+      [json_name = "latest_operation"];
+}
+
+message EnvironmentAccess {
+  bool enable_site = 1
+      [json_name = "enable_site", (google.api.field_behavior) = REQUIRED];
+  bool enable_api = 2
+      [json_name = "enable_api", (google.api.field_behavior) = REQUIRED];
+}
+
+message EnvironmentDeployment {
+  DeploymentEnvironment environment = 1
+      [(google.api.field_behavior) = REQUIRED];
+  EnvironmentDeploymentState deployment = 2;
+  EnvironmentAccess access = 3 [(google.api.field_behavior) = REQUIRED];
+  // Stable app/environment deployment identity, independent of published revisions.
+  string deployment_id = 4
+      [json_name = "deployment_id", (google.api.field_behavior) = REQUIRED];
+}
+
+message UnsupportedNodeProvider {
+  string plugin_id = 1
+      [json_name = "plugin_id", (google.api.field_behavior) = REQUIRED];
+  string provider_id = 2
+      [json_name = "provider_id", (google.api.field_behavior) = REQUIRED];
+  string provider_type = 3
+      [json_name = "provider_type", (google.api.field_behavior) = REQUIRED];
+  string provider_name = 4
+      [json_name = "provider_name", (google.api.field_behavior) = REQUIRED];
+}
+
+message UnsupportedNode {
+  string id = 1 [(google.api.field_behavior) = REQUIRED];
+  string type = 2 [(google.api.field_behavior) = REQUIRED];
+  string title = 3 [(google.api.field_behavior) = REQUIRED];
+  UnsupportedNodeProvider provider = 4;
+  WorkflowAsToolDependency workflow_as_tool_dependency = 5
+      [json_name = "workflow_as_tool_dependency"];
+}
+
+message ListAppEnvironmentsRequest {
+  string app_id = 1 [
+    json_name = "app_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message ListAppEnvironmentsResponse {
+  repeated AppEnvironment data = 1 [(google.api.field_behavior) = REQUIRED];
+}
+
+message ListEnvironmentDeploymentsRequest {
+  string app_id = 1 [
+    json_name = "app_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message ListEnvironmentDeploymentsResponse {
+  repeated EnvironmentDeployment environment_deployments = 1 [
+    json_name = "environment_deployments",
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message GetEnvironmentDeploymentRequest {
+  string app_id = 1 [
+    json_name = "app_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string environment_id = 2 [
+    json_name = "environment_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message GetEnvironmentDeploymentResponse {
+  EnvironmentDeployment environment_deployment = 1 [
+    json_name = "environment_deployment",
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message PrecheckWorkflowDeploymentRequest {
+  string app_id = 1 [
+    json_name = "app_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string workflow_id = 2 [
+    json_name = "workflow_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message PrecheckWorkflowDeploymentResponse {
+  repeated UnsupportedNode unsupported_nodes = 1
+      [json_name = "unsupported_nodes", (google.api.field_behavior) = REQUIRED];
+}
+
+message GetWorkflowDeploymentOptionsRequest {
+  string app_id = 1 [
+    json_name = "app_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string workflow_id = 2 [
+    json_name = "workflow_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string environment_id = 3 [
+    json_name = "environment_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message GetWorkflowDeploymentOptionsResponse {
+  repeated EnvironmentVariableGroup environment_variable_groups = 1 [
+    json_name = "environment_variable_groups",
+    (google.api.field_behavior) = REQUIRED
+  ];
+  repeated CredentialSlot credential_slots = 2
+      [json_name = "credential_slots", (google.api.field_behavior) = REQUIRED];
+}
+
+message WorkflowDeploymentInput {
+  repeated WorkflowEnvironmentVariableInputGroup environment_variable_groups = 1
+      [
+        json_name = "environment_variable_groups",
+        (google.api.field_behavior) = REQUIRED
+      ];
+  repeated CredentialSelectionInput credentials = 2;
+}
+
+message DeployWorkflowRequest {
+  string app_id = 1 [
+    json_name = "app_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string environment_id = 2 [
+    json_name = "environment_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string workflow_id = 3 [
+    json_name = "workflow_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  WorkflowDeploymentInput deployment = 4
+      [(google.api.field_behavior) = REQUIRED];
+}
+
+message DeploymentOperationReceipt {
+  string id = 1 [(google.api.field_behavior) = REQUIRED];
+  DeploymentOperationType type = 2 [(google.api.field_behavior) = REQUIRED];
+  DeploymentOperationStatus status = 3 [(google.api.field_behavior) = REQUIRED];
+}
+
+message DeployWorkflowResponse {
+  DeploymentOperationReceipt operation = 1
+      [(google.api.field_behavior) = REQUIRED];
+}
+
+message UndeployWorkflowRequest {
+  string app_id = 1 [
+    json_name = "app_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string environment_id = 2 [
+    json_name = "environment_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string workflow_id = 3 [
+    json_name = "workflow_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message UndeployWorkflowResponse {
+  DeploymentOperationReceipt operation = 1
+      [(google.api.field_behavior) = REQUIRED];
+}

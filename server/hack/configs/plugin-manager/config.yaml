@@ -1,0 +1,109 @@
+server:
+  http:
+    addr: ${SERVICE_HOST:0.0.0.0}
+    port: ${SERVICE_PORT:8084}
+    timeout: ${SERVER_TIMEOUT:60s}
+  grpc:
+    addr: ${GRPC_SERVICE_HOST:0.0.0.0}
+    port: ${GRPC_SERVICE_PORT:9084}
+    timeout: ${GRPC_SERVER_TIMEOUT:60s}
+  plugin_manager:
+    cors_origins: ${CORS_ORIGINS:"http://localhost:3000,http://localhost:3001,http://localhost:5001,http://localhost:3002"}
+    enterprise_jwt_token: ${DASHBOARD_JWT_SECRET_KEY:YxCMgzchW6pO4xxyPojcceGpTcXif4RYj9MFqECBPHQ=}
+    credential_sync_cron: ${CREDENTIAL_SYNC_CRON:"0 * * * *"} # Every hour
+    credential_sync_timeout: ${CREDENTIAL_SYNC_TIMEOUT:30s}
+    inner_api_secret_key: ${PLUGIN_MANAGER_INNER_API_SECRET_KEY:difyai123456}
+    namespace: ${NAMESPACE:"default"}
+    plugin_cpu_request: ${PLUGIN_CPU_REQUEST:100m}
+    plugin_memory_request: ${PLUGIN_MEMORY_REQUEST:50Mi}
+    grpc_worker_limit: ${GRPC_WORKER_LIMIT:8}
+    plugin_dr_enabled: ${PLUGIN_DR_ENABLED:false}
+    all_workspace_plugin_timeout: ${ALL_WORKSPACE_PLUGIN_TIMEOUT:600s}
+data:
+  dify_inner_api:
+    endpoint: ${DIFY_ENDPOINT:}
+    api_key: ${DIFY_INNER_API_KEY:}
+  daemon_client:
+    endpoint: ${DAEMON_CLIENT_ENDPOINT:"http://localhost:5002"}
+    server_key: ${DAEMON_CLIENT_SERVER_KEY:lYkiYYT6owG+71oLerGzA7GXCgOT++6ovaezWAjpCjf+Sjc3ZtU+qUEi}
+    admin_api_key: ${DAEMON_CLIENT_ADMIN_API_KEY:lYkiYYT6owG+71oLerGzA7GXCgOT++6ovaezWAjpCjf+Sjc3ZtU+qUEi}
+    timeout: ${DAEMON_CLIENT_TIMEOUT:10s}
+    retry_count: ${DAEMON_CLIENT_RETRY_COUNT:2}
+  db_instance:
+    engine: ${DB_ENGINE:postgres}
+    host: ${DB_HOST:localhost}
+    port: ${DB_PORT:5432}
+    timezone: ${DB_TZ:UTC}
+
+    dialect_options:
+      postgres:
+        ssl_mode: ${DB_SSL_MODE:disable}
+        uri_scheme: ${DB_URI_SCHEME:postgresql}
+        extras: ${DB_EXTRAS:""}
+      mysql:
+        params: ${DB_PARAMS:"charset=utf8mb4&parseTime=true&loc=UTC"}
+        tls: ${DB_TLS:false}
+  enterprise_db:
+    name: ${ENTERPRISE_DB_NAME:enterprise}
+    user: ${ENTERPRISE_DB_USER:}
+    password: ${ENTERPRISE_DB_PASS:}
+  plugin_db:
+    name: ${PLUGIN_DB_NAME:dify_plugin}
+    user: ${PLUGIN_DB_USER:}
+    password: ${PLUGIN_DB_PASS:}
+  dify_db:
+    name: ${DIFY_DB_NAME:dify}
+    user: ${DIFY_DB_USER:}
+    password: ${DIFY_DB_PASS:}
+  redis:
+    # REDIS_MODE picks the active block. Allowed: "standalone" | "sentinel".
+    # Required — an empty mode is a hard startup error.
+    mode: ${REDIS_MODE:standalone}
+    standalone:
+      addr: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+    sentinel:
+      addrs: ${REDIS_SENTINEL_ADDRS:}
+      service_name: ${REDIS_SENTINEL_SERVICE_NAME:}
+      sentinel_username: ${REDIS_SENTINEL_USERNAME:}
+      sentinel_password: ${REDIS_SENTINEL_PASSWORD:}
+    common:
+      username: ${REDIS_USERNAME:}
+      password: ${REDIS_PASSWORD:difyai123456}
+      db: ${REDIS_DB:0}
+      use_ssl: ${REDIS_USE_SSL:false}
+      read_timeout: ${REDIS_READ_TIMEOUT:1s}
+      write_timeout: ${REDIS_WRITE_TIMEOUT:1s}
+      dial_timeout: ${REDIS_DIAL_TIMEOUT:10s}
+      max_retries: ${REDIS_MAX_RETRIES:3}
+      use_azure_managed_identity: ${REDIS_USE_AZURE_MANAGED_IDENTITY:false}
+  prometheus:
+    enabled: ${PROMETHEUS_ENABLED:false}
+    endpoint: ${PROMETHEUS_ENDPOINT:http://localhost:19090}
+    timeout: ${PROMETHEUS_TIMEOUT:10s}
+    username: ${PROMETHEUS_USERNAME:}
+    password: ${PROMETHEUS_PASSWORD:}
+    insecure: ${PROMETHEUS_INSECURE:false}
+  metrics:
+    tmp_dir: ${METRIC_TMP_DIR:/tmp}
+    retain_period: ${METRIC_RETAIN_PERIOD:604800s}
+    tsdb_block_size_limit_bytes: ${METRIC_TSDB_BLOCK_SIZE_LIMIT_BYTES:536870912}
+    scrape_timeout: ${METRIC_SCRAPE_TIMEOUT:10s}
+    scrape_interval: ${METRIC_SCRAPE_INTERVAL:20s}
+    source: ${METRIC_SOURCE:disabled}
+  marketplace:
+    url: ${MARKETPLACE_URL:https://marketplace.dify.ai}
+    enabled: ${MARKETPLACE_ENABLED:true}
+  key_provider:
+    # Global credential encryption key provider. Allowed: "local", "azure-keyvault".
+    # Defaults to "local" (RSA key pair managed in the enterprise DB).
+    provider: ${KEY_PROVIDER_TYPE:local}
+    # Only used when provider = azure-keyvault.
+    azureKeyVault:
+      url: ${AZURE_KEYVAULT_VAULT_URL:}
+      keySize: ${AZURE_KEYVAULT_KEY_SIZE:2048}
+      rotationIntervalDays: ${AZURE_KEYVAULT_ROTATION_INTERVAL_DAYS:90}
+
+environment:
+  k8s:
+    enabled: ${K8S_ENABLED:false}

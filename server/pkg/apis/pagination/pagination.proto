@@ -1,0 +1,56 @@
+syntax = "proto3";
+package pagination;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/pagination";
+
+// ------------------------------------------------------------
+// Special description
+// -----------------------------------------------------------
+// 1. total_count: the total number of items
+// 2. per_page: the number of items per page
+// 3. current_page: the current page number
+// 4. total_pages: the total number of pages
+// ------------------------------------------------------------
+
+// Pagination ： Just for pagination by page
+message Pagination {
+  // Total number of items
+  int32 total_count = 1;
+  // Number of items per page
+  int32 per_page = 2;
+  // Current page number
+  int32 current_page = 3;
+  // Total number of pages
+  int32 total_pages = 4;
+}
+
+// OffsetPagination: pagination by offset + limit
+message OffsetPagination {
+  // Requested page size (limit)
+  int32 page_size = 1;
+  // Requested offset (zero-based)
+  int64 offset = 2;
+
+  // Optional: only return when explicitly needed (and may be expensive)
+  optional int64 total_count = 3;
+  // Optional: derived fields for convenience
+  optional int32 current_page = 4;
+  optional int32 total_pages = 5;
+  optional bool has_next_page = 6;
+}
+
+// CursorPagination: pagination by cursor token
+message CursorPagination {
+  // Requested page size
+  int32 page_size = 1;
+  // Return to the front end to continue the request
+  string next_cursor = 2;
+  // Optional: support backward pagination when provided
+  optional string prev_cursor = 3;
+  // Optional: can be computed without total_count
+  optional bool has_next_page = 4;
+  optional bool has_prev_page = 5;
+
+  // Optional: only return when explicitly needed (and may be expensive)
+  optional int64 total_count = 6;
+}

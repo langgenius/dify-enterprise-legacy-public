@@ -1,0 +1,49 @@
+dist:
+  name: enterprise-collector
+  description: OTel Collector distribution for Dify Enterprise
+  output_path: ./cmd/collector
+
+exporters:
+  - gomod:
+      github.com/open-telemetry/opentelemetry-collector-contrib/exporter/prometheusexporter v0.165.0
+  - gomod:
+      go.opentelemetry.io/collector/exporter/otlpexporter v0.165.0
+  - gomod:
+      go.opentelemetry.io/collector/exporter/otlphttpexporter v0.165.0
+  - gomod: github.com/langgenius/dify-enterprise v0.0.1
+    path: .
+    import: github.com/langgenius/dify-enterprise/pkg/otel/exporters/logging
+  - gomod: github.com/langgenius/dify-enterprise v0.0.1
+    path: .
+    import: github.com/langgenius/dify-enterprise/pkg/otel/exporters/tokenquota
+
+processors:
+  - gomod:
+      go.opentelemetry.io/collector/processor/batchprocessor v0.165.0
+  - gomod: github.com/langgenius/dify-enterprise v0.0.1
+    path: .
+    import: github.com/langgenius/dify-enterprise/pkg/otel/processors/enterprisereporter
+
+receivers:
+  - gomod:
+      go.opentelemetry.io/collector/receiver/otlpreceiver v0.165.0
+  - gomod:
+      github.com/open-telemetry/opentelemetry-collector-contrib/receiver/prometheusreceiver v0.165.0
+      
+
+extensions:
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/extension/bearertokenauthextension v0.165.0
+  - gomod: github.com/langgenius/dify-enterprise v0.0.1
+    path: .
+    import: github.com/langgenius/dify-enterprise/pkg/otel/extensions/enterprise
+
+
+providers:
+  - gomod: go.opentelemetry.io/collector/confmap/provider/envprovider v1.18.0
+  - gomod: go.opentelemetry.io/collector/confmap/provider/fileprovider v1.18.0
+  - gomod: go.opentelemetry.io/collector/confmap/provider/yamlprovider v1.18.0
+  # Loads collector configuration from the enterprise database
+  # (engine selected by the DB_ENGINE env var).
+  - gomod: github.com/langgenius/dify-enterprise v0.0.1
+    path: .
+    import: github.com/langgenius/dify-enterprise/pkg/otel/confmap/provider/dbprovider

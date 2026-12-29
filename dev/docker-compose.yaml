@@ -1,0 +1,286 @@
+x-enterprise-env: &enterprise-env
+  DB_TYPE: ${DB_TYPE:-postgresql}
+  DB_HOST: ${DB_HOST:-host.docker.internal}
+  DB_PORT: ${DB_PORT:-5432}
+  DB_USER: ${DB_USERNAME:-postgres}
+  DB_PASS: ${DB_PASSWORD:-difyai123456}
+  DIFY_DB_NAME: ${DB_DATABASE:-dify}
+  DIFY_DB_USER: ${DB_USERNAME:-postgres}
+  DIFY_DB_PASS: ${DB_PASSWORD:-difyai123456}
+  ENTERPRISE_DB_NAME: enterprise
+  ENTERPRISE_DB_USER: ${DB_USERNAME:-postgres}
+  ENTERPRISE_DB_PASS: ${DB_PASSWORD:-difyai123456}
+  AUDIT_DB_NAME: audit
+  AUDIT_DB_USER: ${DB_USERNAME:-postgres}
+  AUDIT_DB_PASS: ${DB_PASSWORD:-difyai123456}
+  PLUGIN_DB_NAME: ${DB_PLUGIN_DATABASE:-dify_plugin}
+  PLUGIN_DB_USER: ${DB_USERNAME:-postgres}
+  PLUGIN_DB_PASS: ${DB_PASSWORD:-difyai123456}
+  REDIS_HOST: ${REDIS_HOST:-host.docker.internal}
+  REDIS_PORT: ${REDIS_PORT:-6379}
+  REDIS_USERNAME: ${REDIS_USERNAME:-}
+  REDIS_PASSWORD: ${REDIS_PASSWORD:-difyai123456}
+  REDIS_DB: ${REDIS_DB:-0}
+  REDIS_USE_SSL: ${REDIS_USE_SSL:-false}
+  DIFY_ENDPOINT: ${DIFY_ENDPOINT:-http://host.docker.internal:5001}
+  DIFY_INNER_API_KEY: ${INNER_API_KEY:-}
+  DIFY_SECRET_KEY: ${SECRET_KEY:-}
+  DIFY_CONSOLE_API_URL: ${CONSOLE_API_URL:-http://localhost:5001}
+  DIFY_WEBAPP_API_URL: ${APP_API_URL:-http://localhost:5001}
+  DIFY_CONSOLE_WEB_URL: ${CONSOLE_WEB_URL:-http://localhost:3000}
+  DIFY_WEBAPP_URL: ${APP_WEB_URL:-http://localhost:3000}
+  ENTERPRISE_URL: http://localhost:${EXPOSE_ENTERPRISE_PORT:-8082}
+  CORS_ORIGINS: ${CONSOLE_WEB_URL:-http://localhost:3000},http://localhost:3001,${CONSOLE_API_URL:-http://localhost:5001},http://localhost:${EXPOSE_ENTERPRISE_PORT:-8082}
+  ACCESS_TOKEN_EXPIRE_MINUTES: 60
+  DASHBOARD_JWT_SECRET_KEY: YxCMgzchW6pO4xxyPojcceGpTcXif4RYj9MFqECBPHQ=
+  ENTERPRISE_API_SECRET_KEY: bYZH2sJCzcFxCtroRLUhzbmnTLSrNb9GLr5dHq8rCdc=
+  ENTERPRISE_SECRET_KEY_SALT: 5f6a04d1b8a2b3c7d57dbe3c41a1c023
+  PASSWORD_ENCRYPTION_KEY: xHBzZKP288fiIUdCkYJW5Px/16kCqkJucXue6x/97eo=
+  PLUGIN_MANAGER_HTTP_ADDR: http://dify-plugin-manager:8084
+  PLUGIN_MANAGER_GRPC_ADDR: dify-plugin-manager:9084
+  PLUGIN_MANAGER_INNER_API_SECRET_KEY: difyai123456
+  DAEMON_CLIENT_ENDPOINT: ${PLUGIN_DAEMON_URL:-http://host.docker.internal:5002}
+  DAEMON_CLIENT_SERVER_KEY: ${PLUGIN_DAEMON_KEY:-lYkiYYT6owG+71oLerGzA7GXCgOT++6ovaezWAjpCjf+Sjc3ZtU+qUEi}
+  DAEMON_CLIENT_ADMIN_API_KEY: ${PLUGIN_DAEMON_KEY:-lYkiYYT6owG+71oLerGzA7GXCgOT++6ovaezWAjpCjf+Sjc3ZtU+qUEi}
+  ENTERPRISE_HTTP_ADDR: http://dify-enterprise:8082
+  ENTERPRISE_GRPC_ADDR: dify-enterprise:9000
+  ENTERPRISE_API_KEY: bYZH2sJCzcFxCtroRLUhzbmnTLSrNb9GLr5dHq8rCdc=
+  STORAGE_TYPE: local
+  STORAGE_LOCAL_PATH: /app/data
+  K8S_ENABLED: false
+
+x-license-env: &license-env
+  ENTERPRISE_LICENSE_SERVER: https://license.dify.dev/server
+  ENTERPRISE_VERIFY_LIB: /usr/lib/libdify_verify.wasm
+
+x-enterprise-local-env: &enterprise-local-env
+  DIFY_ENTERPRISE_FAKE_NID: ${DIFY_ENTERPRISE_FAKE_NID:-}
+
+x-license-volume: &license-volume
+  - ${ENTERPRISE_VERIFY_LIB_SOURCE:-../../deploy-files/enterprise/libs/libdify_verify.wasm}:/usr/lib/libdify_verify.wasm:ro
+
+services:
+  db_postgres_init:
+    image: postgres:15-alpine
+    restart: "no"
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    environment:
+      DB_TYPE: ${DB_TYPE:-postgresql}
+      PGPASSWORD: ${DB_PASSWORD:-difyai123456}
+      DB_HOST: ${DB_HOST:-host.docker.internal}
+      DB_PORT: ${DB_PORT:-5432}
+      DB_USER: ${DB_USERNAME:-postgres}
+      MAIN_DB_NAME: ${DB_DATABASE:-dify}
+      ENTERPRISE_DB_NAME: enterprise
+      AUDIT_DB_NAME: audit
+      PLUGIN_DB_NAME: ${DB_PLUGIN_DATABASE:-dify_plugin}
+    command:
+      - sh
+      - -c
+      - |
+        set -eu
+        if [ "$$DB_TYPE" != "postgresql" ]; then
+          exit 0
+        fi
+        until pg_isready -h "$$DB_HOST" -p "$$DB_PORT" -U "$$DB_USER" -d postgres; do sleep 1; done
+        for db in "$$MAIN_DB_NAME" "$$ENTERPRISE_DB_NAME" "$$AUDIT_DB_NAME" "$$PLUGIN_DB_NAME"; do
+          psql -h "$$DB_HOST" -p "$$DB_PORT" -U "$$DB_USER" -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='$$db'" | grep -q 1 || \
+            psql -h "$$DB_HOST" -p "$$DB_PORT" -U "$$DB_USER" -d postgres -c "CREATE DATABASE \"$$db\""
+        done
+
+  db_mysql_init:
+    image: mysql:8.0
+    restart: "no"
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    environment:
+      DB_TYPE: ${DB_TYPE:-postgresql}
+      MYSQL_PWD: ${DB_PASSWORD:-difyai123456}
+      DB_HOST: ${DB_HOST:-host.docker.internal}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_USER: ${DB_USERNAME:-root}
+      MAIN_DB_NAME: ${DB_DATABASE:-dify}
+      ENTERPRISE_DB_NAME: enterprise
+      AUDIT_DB_NAME: audit
+      PLUGIN_DB_NAME: ${DB_PLUGIN_DATABASE:-dify_plugin}
+    command:
+      - sh
+      - -c
+      - |
+        set -eu
+        if [ "$$DB_TYPE" != "mysql" ]; then
+          exit 0
+        fi
+        until mysqladmin ping -h "$$DB_HOST" -P "$$DB_PORT" -u "$$DB_USER" --silent; do sleep 1; done
+        for db in "$$MAIN_DB_NAME" "$$ENTERPRISE_DB_NAME" "$$AUDIT_DB_NAME" "$$PLUGIN_DB_NAME"; do
+          mysql -h "$$DB_HOST" -P "$$DB_PORT" -u "$$DB_USER" -e "CREATE DATABASE IF NOT EXISTS \`$$db\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+        done
+
+  dify-enterprise-migrate:
+    build:
+      context: ../server
+      dockerfile: hack/dockerfiles/enterprise/Dockerfile
+    restart: "no"
+    depends_on:
+      db_postgres_init:
+        condition: service_completed_successfully
+      db_mysql_init:
+        condition: service_completed_successfully
+    environment:
+      <<: *enterprise-env
+      DB_AUTO_MIGRATE: "false"
+    command:
+      - sh
+      - -c
+      - |
+        case "${DB_TYPE:-postgresql}" in
+          postgresql) export DB_ENGINE=postgres ;;
+          mysql) export DB_ENGINE=mysql ;;
+          *) echo "unsupported DB_TYPE=${DB_TYPE:-postgresql}"; exit 1 ;;
+        esac
+        exec /app/enterprise migrate up -conf /app/config.yaml
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  dify-enterprise:
+    build:
+      context: ../server
+      dockerfile: hack/dockerfiles/enterprise/Dockerfile
+    restart: unless-stopped
+    user: "0:0"
+    depends_on:
+      db_postgres_init:
+        condition: service_completed_successfully
+      db_mysql_init:
+        condition: service_completed_successfully
+      dify-enterprise-migrate:
+        condition: service_completed_successfully
+    environment:
+      <<: [*enterprise-env, *license-env, *enterprise-local-env]
+      DB_AUTO_MIGRATE: "false"
+      SERVICE_PORT: 8082
+      GRPC_SERVICE_PORT: 9000
+    command:
+      - sh
+      - -c
+      - |
+        case "${DB_TYPE:-postgresql}" in
+          postgresql) export DB_ENGINE=postgres ;;
+          mysql) export DB_ENGINE=mysql ;;
+          *) echo "unsupported DB_TYPE=${DB_TYPE:-postgresql}"; exit 1 ;;
+        esac
+        exec /app/enterprise -conf /app/config.yaml
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes: *license-volume
+
+  gateway:
+    build:
+      context: ../server
+      dockerfile: hack/dockerfiles/gateway/Dockerfile
+    restart: unless-stopped
+    environment:
+      LOG_FORMAT: json
+      ENTERPRISE_FRONTEND_URL: ${ENTERPRISE_FRONTEND_URL:-http://host.docker.internal:3001}
+      GATEWAY_REDIS_DSN: redis://:${REDIS_PASSWORD:-difyai123456}@${REDIS_HOST:-host.docker.internal}:${REDIS_PORT:-6379}
+    depends_on:
+      dify-enterprise:
+        condition: service_started
+      dify-audit:
+        condition: service_started
+      dify-plugin-manager:
+        condition: service_started
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    ports:
+      - "${EXPOSE_ENTERPRISE_PORT:-8082}:8082"
+    command: ["./gateway", "run", "--config", "/app/Caddyfile", "--adapter", "caddyfile"]
+    volumes:
+      - ./Caddyfile.dev:/app/Caddyfile:ro
+
+  dify-audit-migrate:
+    build:
+      context: ../server
+      dockerfile: hack/dockerfiles/audit/Dockerfile
+    restart: "no"
+    depends_on:
+      db_postgres_init:
+        condition: service_completed_successfully
+      db_mysql_init:
+        condition: service_completed_successfully
+    environment:
+      <<: *enterprise-env
+    command:
+      - sh
+      - -c
+      - |
+        case "${DB_TYPE:-postgresql}" in
+          postgresql) export DB_ENGINE=postgres ;;
+          mysql) export DB_ENGINE=mysql ;;
+          *) echo "unsupported DB_TYPE=${DB_TYPE:-postgresql}"; exit 1 ;;
+        esac
+        exec /app/audit migrate up -conf /app/config.yaml
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  dify-audit:
+    build:
+      context: ../server
+      dockerfile: hack/dockerfiles/audit/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      dify-audit-migrate:
+        condition: service_completed_successfully
+      db_postgres_init:
+        condition: service_completed_successfully
+      db_mysql_init:
+        condition: service_completed_successfully
+    environment:
+      <<: [*enterprise-env, *license-env]
+      DB_AUTO_MIGRATE: "false"
+      SERVICE_PORT: 8083
+      GRPC_SERVICE_PORT: 9083
+    command:
+      - sh
+      - -c
+      - |
+        case "${DB_TYPE:-postgresql}" in
+          postgresql) export DB_ENGINE=postgres ;;
+          mysql) export DB_ENGINE=mysql ;;
+          *) echo "unsupported DB_TYPE=${DB_TYPE:-postgresql}"; exit 1 ;;
+        esac
+        exec /app/start.sh
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes: *license-volume
+
+  dify-plugin-manager:
+    build:
+      context: ../server
+      dockerfile: hack/dockerfiles/plugin-manager/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db_postgres_init:
+        condition: service_completed_successfully
+      db_mysql_init:
+        condition: service_completed_successfully
+      dify-enterprise:
+        condition: service_started
+    environment:
+      <<: [*enterprise-env, *license-env]
+      SERVICE_PORT: 8084
+      GRPC_SERVICE_PORT: 9084
+    command:
+      - sh
+      - -c
+      - |
+        case "${DB_TYPE:-postgresql}" in
+          postgresql) export DB_ENGINE=postgres ;;
+          mysql) export DB_ENGINE=mysql ;;
+          *) echo "unsupported DB_TYPE=${DB_TYPE:-postgresql}"; exit 1 ;;
+        esac
+        exec /app/plugin-manager -conf /app/config.yaml
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes: *license-volume

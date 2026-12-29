@@ -1,0 +1,138 @@
+version: "2"
+
+run:
+  timeout: 30m
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
+
+linters:
+  default: none
+  enable:
+    - depguard
+    - forbidigo
+    - gocritic
+    - govet
+    - ineffassign
+    - revive
+    - staticcheck
+    - testifylint
+    - unused
+  exclusions:
+    paths:
+      - (^|/)third_party(/|$)
+    rules:
+      - linters:
+          - gocritic
+        text: "ifElseChain: rewrite if-else to switch statement"
+
+      - linters:
+          - revive
+          - staticcheck
+        text: comment on exported (method|function|type|const)|should have( a package)? comment|comment should be of the form|exported (.+) should have comment( \(or a comment on this block\))? or be unexported|package comment should be of the form "(.+)...|comment on exported (.+) should be of the form "(.+)...|should have a package comment
+
+      - linters:
+          - govet
+        text: "lostcancel|printf"
+
+      - linters:
+          - gocritic
+        text: "append result not assigned to the same slice|put a space between `//` and comment text|sloppyLen|elseif|should rewrite switch statement to if statement|regexpMust|wrapperFunc: use strings.ReplaceAll|singleCaseSwitch|deprecatedComment|exitAfterDefer|captLocal|unlambda|underef|unslice|valSwap|typeSwitchVar"
+
+      - linters:
+          - gocritic
+        text: "assignOp:"
+  settings:
+    depguard:
+      rules:
+        go-cmp:
+          files:
+            - $all
+            - "!$test"
+            - "!**/test/**"
+            - "!**/testing/**"
+          deny:
+            - pkg: "github.com/google/go-cmp/cmp"
+              desc: "cmp is allowed only in test files"
+
+    forbidigo:
+      analyze-types: true
+      forbid: []
+    gocritic:
+      enabled-checks:
+        - equalFold
+        - boolExprSimplify
+    revive:
+      rules:
+        - name: exported
+          arguments:
+            - disableStutteringCheck
+    staticcheck:
+      checks:
+        - "all"
+        - "-QF1001"
+        - "-QF1002"
+        - "-QF1003"
+        - "-QF1004"
+        - "-QF1006"
+        - "-QF1007"
+        - "-QF1008"
+        - "-QF1009"
+        - "-QF1011"
+        - "-QF1012"
+        - "-S1000"
+        - "-S1002"
+        - "-S1003"
+        - "-S1004"
+        - "-S1005"
+        - "-S1006"
+        - "-S1007"
+        - "-S1008"
+        - "-S1009"
+        - "-S1011"
+        - "-S1012"
+        - "-S1016"
+        - "-S1017"
+        - "-S1019"
+        - "-S1021"
+        - "-S1023"
+        - "-S1024"
+        - "-S1025"
+        - "-S1028"
+        - "-S1030"
+        - "-S1034"
+        - "-S1036"
+        - "-S1038"
+        - "-S1039"
+        - "-S1040"
+        - "-SA1006"
+        - "-SA1019"
+        - "-SA2002"
+        - "-SA4006"
+        - "-SA4011"
+        - "-ST1000"
+        - "-ST1001"
+        - "-ST1003"
+        - "-ST1005"
+        - "-ST1006"
+        - "-ST1008"
+        - "-ST1011"
+        - "-ST1012"
+        - "-ST1013"
+        - "-ST1016"
+        - "-ST1017"
+        - "-ST1020"
+        - "-ST1023"
+    testifylint:
+      enable-all: true
+      disable:
+        - empty
+        - encoded-compare
+        - error-nil
+        - expected-actual
+        - float-compare
+        - formatter
+        - len
+        - useless-assert
+        - require-error

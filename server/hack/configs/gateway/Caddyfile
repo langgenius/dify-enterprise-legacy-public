@@ -1,0 +1,239 @@
+{
+	order dify_audit before reverse_proxy
+	order dify_credential_patcher before reverse_proxy
+	order dify_resource_group before reverse_proxy
+	order dify_appdeploy_service_api_router before reverse_proxy
+	order dify_appdeploy_webapp_router before reverse_proxy
+	order dify_workflow_deployment_patcher before reverse_proxy
+	order dify_deletion_guard before reverse_proxy
+
+	# Force JSON format for default logger (before config is loaded, Caddy uses its own format)
+	# After config is loaded, all logs use the schema format
+	log default {
+		output stdout
+		format schema {
+			service gateway
+		}
+		level INFO
+	}
+}
+
+console.dify.local {
+	header {
+		-Server
+		-X-Powered-By
+		Strict-Transport-Security "max-age=31536000;"
+	}
+
+	route {
+		dify_audit "redis://:difyai123456@redis:6379" 4
+		dify_resource_group {
+			enterprise_endpoint http://dify-enterprise:8082
+			enterprise_api_key bYZH2sJCzcFxCtroRLUhzbmnTLSrNb9GLr5dHq8rCdc=
+			enterprise_timeout 60s
+		}
+
+		# Handle credential patching - only for specific credential/info endpoints
+		# These MUST come BEFORE the general /console/api/enterprise/* route
+		handle /console/api/workspaces/current/tool-provider/builtin/* {
+				dify_credential_patcher "redis://:difyai123456@redis:6379"
+				reverse_proxy http://api:5001
+		}
+		handle /console/api/workspaces/current/model-providers* {
+				dify_credential_patcher "redis://:difyai123456@redis:6379"
+				reverse_proxy http://api:5001
+		}
+
+		# Add explicit account path handling
+		handle /console/api/account/* {
+			reverse_proxy http://api:5001
+		}
+
+		@workflow_deployment_list {
+			method GET
+			path_regexp workflow_deployment_list ^/console/api/apps/[^/]+/workflows$
+		}
+		handle @workflow_deployment_list {
+			dify_workflow_deployment_patcher {
+				enterprise_url http://dify-enterprise:8082
+				inner_secret bYZH2sJCzcFxCtroRLUhzbmnTLSrNb9GLr5dHq8rCdc=
+			}
+			reverse_proxy http://api:5001
+		}
+
+		@app_deploy_guarded_delete {
+			method DELETE
+			path_regexp app_deploy_guarded_delete ^/console/api/apps/[^/]+(/workflows/[^/]+)?$
+		}
+		handle @app_deploy_guarded_delete {
+			dify_deletion_guard {
+				enterprise_url http://dify-enterprise:8082
+				inner_secret bYZH2sJCzcFxCtroRLUhzbmnTLSrNb9GLr5dHq8rCdc=
+			}
+			reverse_proxy http://api:5001
+		}
+
+		# Enterprise routes - must come AFTER specific credential routes
+		handle /console/api/enterprise/* {
+			reverse_proxy http://dify-enterprise:8082
+		}
+
+		handle /console/api/* {
+			reverse_proxy http://api:5001
+		}
+
+		handle /v1/* {
+			reverse_proxy http://api:5001
+		}
+
+		handle /openapi/* {
+			reverse_proxy http://api:5001
+		}
+
+		handle /api/enterprise/* {
+			reverse_proxy http://dify-enterprise:8082
+		}
+
+		handle /api/* {
+			reverse_proxy http://api:5001
+		}
+
+		handle /e/* {
+			reverse_proxy http://plugin_daemon:5002
+
+		}
+
+		handle * {
+			reverse_proxy http://web:3000
+		}
+	}
+
+	encode zstd gzip
+	
+	respond /test 200 {
+		body "OK"
+	}
+	reverse_proxy {
+		transport http {
+			dial_timeout 10s
+			keepalive 30s
+			keepalive_interval 30s
+			#       tls_trusted_ca_certs /etc/ssl/certs/ca-certificates.crt
+		}
+	}
+}
+
+enterprise.dify.local {
+	header {
+		-Server
+		-X-Powered-By
+		Strict-Transport-Security "max-age=31536000;"
+	}
+
+	route {
+		dify_audit "redis://:difyai123456@redis:6379" 4
+
+		handle /v1/audit/* {
+			reverse_proxy http://dify-audit:8083
+		}
+		
+		handle /v1/plugin-manager/* {
+			reverse_proxy http://dify-plugin-manager:8084
+		}
+
+		handle /admin-api/* {
+			reverse_proxy http://dify-enterprise:8082
+		}
+
+		handle /scim/* {
+			reverse_proxy http://dify-enterprise:8082
+		}
+
+		handle /v1/* {
+			reverse_proxy http://dify-enterprise:8082
+		}
+
+		handle * {
+			reverse_proxy http://dify-enterprise-frontend:3000
+		}
+	}
+
+	encode zstd gzip
+
+	respond /test 200 {
+		body "OK"
+	}
+	reverse_proxy {
+		transport http {
+			dial_timeout 10s
+			keepalive 30s
+			keepalive_interval 30s
+			#       tls_trusted_ca_certs /etc/ssl/certs/ca-certificates.crt
+		}
+	}
+}
+
+app.dify.local {
+	dify_resource_group {
+		enterprise_endpoint http://dify-enterprise:8082
+		enterprise_api_key bYZH2sJCzcFxCtroRLUhzbmnTLSrNb9GLr5dHq8rCdc=
+		enterprise_timeout 60s
+	}
+
+	handle /api/enterprise/* {
+		reverse_proxy http://dify-enterprise:8082
+	}
+
+	handle /api/environment/* {
+		dify_appdeploy_webapp_router {
+			enterprise_url http://dify-enterprise:8082
+			inner_secret bYZH2sJCzcFxCtroRLUhzbmnTLSrNb9GLr5dHq8rCdc=
+			redis_dsn redis://:difyai123456@redis:6379/0
+			dify_url http://api:5001
+		}
+		reverse_proxy {vars.dify_upstream}
+	}
+
+	handle /files/* {
+		reverse_proxy http://api:5001
+	}
+
+	handle /api/* {
+		dify_audit "redis://:difyai123456@redis:6379" 4
+		reverse_proxy http://api:5001
+	}
+
+	handle /* {
+		reverse_proxy http://web:3000
+	}
+
+}
+
+upload.dify.local {
+	handle /files/* {
+		reverse_proxy http://api:5001
+	}
+}
+
+api.dify.local {
+	dify_resource_group {
+		enterprise_endpoint http://dify-enterprise:8082
+		enterprise_api_key bYZH2sJCzcFxCtroRLUhzbmnTLSrNb9GLr5dHq8rCdc=
+		enterprise_timeout 60s
+	}
+
+	handle /v2/* {
+		dify_appdeploy_service_api_router {
+			enterprise_url http://dify-enterprise:8082
+			inner_secret bYZH2sJCzcFxCtroRLUhzbmnTLSrNb9GLr5dHq8rCdc=
+			redis_dsn redis://:difyai123456@redis:6379/0
+			file_api_url http://api:5001
+		}
+		uri replace /v2/ /v1/
+		reverse_proxy {vars.dify_upstream}
+	}
+
+	handle /v1/* {
+		reverse_proxy http://api:5001
+	}
+}

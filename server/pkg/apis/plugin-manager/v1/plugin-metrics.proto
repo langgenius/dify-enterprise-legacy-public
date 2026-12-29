@@ -1,0 +1,49 @@
+syntax = "proto3";
+package dify.enterprise.api.plugin_manager;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/plugin-manager/v1;v1";
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+
+service PluginManagerMetrics {
+  rpc QueryTimeseriesMetrics(QueryTimeseriesMetricsRequest)
+      returns (QueryTimeseriesMetricsReply) {
+    option (google.api.http) = {
+      get: "/v1/plugin-manager/metrics/{plugin_instance_id}/{metric_name}"
+    };
+  }
+}
+
+enum MetricName {
+  METRIC_NAME_UNKNOWN = 0;
+  METRIC_NAME_CPU = 1;
+  METRIC_NAME_MEMORY = 2;
+  METRIC_NAME_NETWORK_RX = 3;
+  METRIC_NAME_NETWORK_TX = 4;
+}
+
+message QueryTimeseriesMetricsRequest {
+  string plugin_instance_id = 1;
+  MetricName metric_name = 2;
+
+  // in milliseconds
+  google.protobuf.Timestamp start = 3;
+  google.protobuf.Timestamp end = 4;
+  int64 step_millis = 5;
+}
+
+message MetricDataSample {
+  google.protobuf.Timestamp timestamp = 1;
+  optional double value = 2;
+}
+
+message MetricSeries {
+  string name = 1;
+  map<string, string> labels = 2;
+  repeated MetricDataSample data = 3;
+}
+
+message QueryTimeseriesMetricsReply {
+  repeated MetricSeries serieses = 1;
+}

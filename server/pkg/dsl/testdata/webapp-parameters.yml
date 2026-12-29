@@ -1,0 +1,34 @@
+app:
+  name: webapp-parameters
+workflow:
+  features:
+    file_upload:
+      enabled: true
+      allowed_file_types:
+        - image
+    retriever_resource:
+      enabled: false
+    opening_statement: Welcome
+  graph:
+    nodes:
+      - id: start
+        data:
+          type: start
+          variables:
+            - variable: customer_name
+              label: Customer name
+              type: text-input
+              required: true
+              max_length: 48
+              default: ""
+            - variable: priority
+              label: Priority
+              type: select
+              required: false
+              options:
+                - normal
+                - urgent
+              default: normal
+      - id: end
+        data:
+          type: end

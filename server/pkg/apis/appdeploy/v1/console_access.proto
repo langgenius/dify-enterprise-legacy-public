@@ -1,0 +1,345 @@
+syntax = "proto3";
+package dify.enterprise.api.appdeploy.v1;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/appdeploy/v1;v1";
+
+import "google/api/annotations.proto";
+import "google/api/field_behavior.proto";
+import "validate/validate.proto";
+
+service ConsoleAccessService {
+  rpc GetEnvironmentSite(GetEnvironmentSiteRequest) returns (EnvironmentSite) {
+    option (google.api.http) = {
+      get: "/console/api/enterprise/app-deploy/apps/{app_id}/environments/{environment_id}/site"
+    };
+  }
+
+  rpc UpdateEnvironmentSite(UpdateEnvironmentSiteRequest)
+      returns (EnvironmentSite) {
+    option (google.api.http) = {
+      patch: "/console/api/enterprise/app-deploy/apps/{app_id}/environments/{environment_id}/site"
+      body: "site"
+    };
+  }
+
+  rpc ResetEnvironmentSiteAccessToken(ResetEnvironmentSiteAccessTokenRequest)
+      returns (EnvironmentSite) {
+    option (google.api.http) = {
+      post: "/console/api/enterprise/app-deploy/apps/{app_id}/environments/{environment_id}/site/access-token-reset"
+    };
+  }
+
+  rpc UpdateEnvironmentWebAppAccessMode(
+      UpdateEnvironmentWebAppAccessModeRequest) returns (EnvironmentSite) {
+    option (google.api.http) = {
+      post: "/console/api/enterprise/app-deploy/apps/{app_id}/environments/{environment_id}/webapp/access-mode"
+      body: "access"
+    };
+  }
+
+  rpc GetEnvironmentWebAppSubjects(GetEnvironmentWebAppSubjectsRequest)
+      returns (GetEnvironmentWebAppSubjectsResponse) {
+    option (google.api.http) = {
+      get: "/console/api/enterprise/app-deploy/apps/{app_id}/environments/{environment_id}/webapp/subjects"
+    };
+  }
+
+  rpc GetEnvironmentAPI(GetEnvironmentAPIRequest) returns (EnvironmentAPI) {
+    option (google.api.http) = {
+      get: "/console/api/enterprise/app-deploy/apps/{app_id}/environments/{environment_id}/api"
+    };
+  }
+
+  rpc UpdateEnvironmentAPI(UpdateEnvironmentAPIRequest)
+      returns (EnvironmentAPI) {
+    option (google.api.http) = {
+      patch: "/console/api/enterprise/app-deploy/apps/{app_id}/environments/{environment_id}/api"
+      body: "api"
+    };
+  }
+
+  rpc ListEnvironmentApiKeys(ListEnvironmentApiKeysRequest)
+      returns (ListEnvironmentApiKeysResponse) {
+    option (google.api.http) = {
+      get: "/console/api/enterprise/app-deploy/apps/{app_id}/environments/{environment_id}/api-keys"
+    };
+  }
+
+  rpc CreateEnvironmentApiKey(CreateEnvironmentApiKeyRequest)
+      returns (EnvironmentApiKey) {
+    option (google.api.http) = {
+      post: "/console/api/enterprise/app-deploy/apps/{app_id}/environments/{environment_id}/api-keys"
+    };
+  }
+
+  rpc DeleteEnvironmentApiKey(DeleteEnvironmentApiKeyRequest)
+      returns (DeleteEnvironmentApiKeyResponse) {
+    option (google.api.http) = {
+      delete: "/console/api/enterprise/app-deploy/apps/{app_id}/environments/{environment_id}/api-keys/{api_key_id}"
+    };
+  }
+
+  rpc GetEnvironmentMCPServer(GetEnvironmentMCPServerRequest)
+      returns (EnvironmentMCPServer) {
+    option (google.api.http) = {
+      get: "/console/api/enterprise/app-deploy/apps/{app_id}/environments/{environment_id}/server"
+    };
+  }
+
+  rpc ListEnvironmentTriggers(ListEnvironmentTriggersRequest)
+      returns (ListEnvironmentTriggersResponse) {
+    option (google.api.http) = {
+      get: "/console/api/enterprise/app-deploy/apps/{app_id}/environments/{environment_id}/triggers"
+    };
+  }
+}
+
+message EnvironmentSite {
+  bool enabled = 1 [(google.api.field_behavior) = REQUIRED];
+  string code = 2 [(google.api.field_behavior) = REQUIRED];
+  string app_base_url = 3
+      [json_name = "app_base_url", (google.api.field_behavior) = REQUIRED];
+  string access_mode = 4
+      [json_name = "access_mode", (google.api.field_behavior) = REQUIRED];
+}
+
+message EnvironmentAPI {
+  bool enabled = 1 [(google.api.field_behavior) = REQUIRED];
+  string base_url = 2
+      [json_name = "base_url", (google.api.field_behavior) = REQUIRED];
+  uint32 api_key_count = 3
+      [json_name = "api_key_count", (google.api.field_behavior) = REQUIRED];
+}
+
+message EnvironmentApiKey {
+  string id = 1 [(google.api.field_behavior) = REQUIRED];
+  string type = 2 [(google.api.field_behavior) = REQUIRED];
+  string token = 3 [(google.api.field_behavior) = REQUIRED];
+  optional double last_used_at = 4 [json_name = "last_used_at"];
+  double created_at = 5
+      [json_name = "created_at", (google.api.field_behavior) = REQUIRED];
+}
+
+message EnvironmentMCPServer {}
+
+message EnvironmentTrigger {}
+
+message EnvironmentWebAppSubject {
+  string subject_id = 1 [json_name = "subject_id"];
+  string subject_type = 2 [json_name = "subject_type"];
+
+  message AccountData {
+    string id = 1;
+    string name = 2;
+    string email = 3;
+    string avatar = 4;
+  }
+
+  message GroupData {
+    string id = 1;
+    string name = 2;
+    int32 group_size = 3 [json_name = "group_size"];
+  }
+
+  optional AccountData account_data = 3 [json_name = "account_data"];
+  optional GroupData group_data = 4 [json_name = "group_data"];
+}
+
+message EnvironmentSiteUpdate {
+  bool enabled = 1 [(google.api.field_behavior) = REQUIRED];
+}
+
+message EnvironmentAPIUpdate {
+  bool enabled = 1 [(google.api.field_behavior) = REQUIRED];
+}
+
+message EnvironmentWebAppAccessModeUpdate {
+  string access_mode = 1 [
+    json_name = "access_mode",
+    (validate.rules).string = {
+      in: [ "public", "private", "private_all", "sso_verified" ]
+    },
+    (google.api.field_behavior) = REQUIRED
+  ];
+  repeated EnvironmentWebAppSubject subjects = 2;
+}
+
+message GetEnvironmentSiteRequest {
+  string app_id = 1 [
+    json_name = "app_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string environment_id = 2 [
+    json_name = "environment_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message UpdateEnvironmentSiteRequest {
+  string app_id = 1 [
+    json_name = "app_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string environment_id = 2 [
+    json_name = "environment_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  EnvironmentSiteUpdate site = 3 [(google.api.field_behavior) = REQUIRED];
+}
+
+message ResetEnvironmentSiteAccessTokenRequest {
+  string app_id = 1 [
+    json_name = "app_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string environment_id = 2 [
+    json_name = "environment_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message UpdateEnvironmentWebAppAccessModeRequest {
+  string app_id = 1 [
+    json_name = "app_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string environment_id = 2 [
+    json_name = "environment_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  EnvironmentWebAppAccessModeUpdate access = 3
+      [(google.api.field_behavior) = REQUIRED];
+}
+
+message GetEnvironmentWebAppSubjectsRequest {
+  string app_id = 1 [
+    json_name = "app_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string environment_id = 2 [
+    json_name = "environment_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message GetEnvironmentWebAppSubjectsResponse {
+  repeated EnvironmentWebAppSubject subjects = 1
+      [(google.api.field_behavior) = REQUIRED];
+}
+
+message GetEnvironmentAPIRequest {
+  string app_id = 1 [
+    json_name = "app_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string environment_id = 2 [
+    json_name = "environment_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message UpdateEnvironmentAPIRequest {
+  string app_id = 1 [
+    json_name = "app_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string environment_id = 2 [
+    json_name = "environment_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  EnvironmentAPIUpdate api = 3 [(google.api.field_behavior) = REQUIRED];
+}
+
+message ListEnvironmentApiKeysRequest {
+  string app_id = 1 [
+    json_name = "app_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string environment_id = 2 [
+    json_name = "environment_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message ListEnvironmentApiKeysResponse {
+  repeated EnvironmentApiKey data = 1 [(google.api.field_behavior) = REQUIRED];
+}
+
+message CreateEnvironmentApiKeyRequest {
+  string app_id = 1 [
+    json_name = "app_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string environment_id = 2 [
+    json_name = "environment_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message DeleteEnvironmentApiKeyRequest {
+  string app_id = 1 [
+    json_name = "app_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string environment_id = 2 [
+    json_name = "environment_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string api_key_id = 3 [
+    json_name = "api_key_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message DeleteEnvironmentApiKeyResponse {}
+
+message GetEnvironmentMCPServerRequest {
+  string app_id = 1 [
+    json_name = "app_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string environment_id = 2 [
+    json_name = "environment_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message ListEnvironmentTriggersRequest {
+  string app_id = 1 [
+    json_name = "app_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string environment_id = 2 [
+    json_name = "environment_id",
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message ListEnvironmentTriggersResponse {
+  repeated EnvironmentTrigger data = 1 [(google.api.field_behavior) = REQUIRED];
+}

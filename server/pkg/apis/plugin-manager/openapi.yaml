@@ -1,0 +1,2656 @@
+# Generated with protoc-gen-openapi
+# https://github.com/google/gnostic/tree/master/cmd/protoc-gen-openapi
+
+openapi: 3.0.3
+info:
+    title: ""
+    version: 0.0.1
+paths:
+    /v1/healthz:
+        get:
+            tags:
+                - PluginManagerTelemetry
+            operationId: PluginManagerTelemetry_Healthz
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.HealthzReply'
+    /v1/plugin-manager/admin/migrate-plugin-instance:
+        post:
+            tags:
+                - Admin
+            operationId: Admin_MigratePluginInstance
+            requestBody:
+                content:
+                    application/json: {}
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /v1/plugin-manager/credential-policies:
+        get:
+            tags:
+                - PluginManagerCredentialPolicy
+            operationId: PluginManagerCredentialPolicy_GetCredentialPolicy
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.GetCredentialPolicyReply'
+        put:
+            tags:
+                - PluginManagerCredentialPolicy
+            operationId: PluginManagerCredentialPolicy_UpdateCredentialPolicy
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.UpdateCredentialPolicyRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.UpdateCredentialPolicyReply'
+        post:
+            tags:
+                - PluginManagerCredentialPolicy
+            operationId: PluginManagerCredentialPolicy_CreateCredentialPolicy
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.CreateCredentialPolicyRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.CreateCredentialPolicyReply'
+    /v1/plugin-manager/credential-policies/check:
+        post:
+            tags:
+                - PluginManagerCredentialPolicy
+            operationId: PluginManagerCredentialPolicy_CheckCredentialPolicy
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.CheckCredentialPolicyRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.CheckCredentialPolicyReply'
+    /v1/plugin-manager/credential-policies/{id}:
+        delete:
+            tags:
+                - PluginManagerCredentialPolicy
+            operationId: PluginManagerCredentialPolicy_DeleteCredentialPolicy
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.DeleteCredentialPolicyRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.DeleteCredentialPolicyReply'
+    /v1/plugin-manager/credential-tenant-joins:
+        get:
+            tags:
+                - PluginManagerCredentialTenantJoin
+            operationId: PluginManagerCredentialTenantJoin_ListCredentialTenantJoins
+            parameters:
+                - name: credentialId
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.ListCredentialTenantJoinsReply'
+        post:
+            tags:
+                - PluginManagerCredentialTenantJoin
+            operationId: PluginManagerCredentialTenantJoin_CreateCredentialTenantJoin
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.CreateCredentialTenantJoinRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.CreateCredentialTenantJoinReply'
+        delete:
+            tags:
+                - PluginManagerCredentialTenantJoin
+            operationId: PluginManagerCredentialTenantJoin_BatchDeleteCredentialTenantJoins
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.BatchDeleteCredentialTenantJoinsRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.BatchDeleteCredentialTenantJoinsReply'
+    /v1/plugin-manager/credential-tenant-joins/batch-create:
+        post:
+            tags:
+                - PluginManagerCredentialTenantJoin
+            operationId: PluginManagerCredentialTenantJoin_BatchCreateCredentialTenantJoins
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.BatchCreateCredentialTenantJoinsRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.BatchCreateCredentialTenantJoinsReply'
+    /v1/plugin-manager/credential-tenant-joins/delete-with-usage-check:
+        post:
+            tags:
+                - PluginManagerCredentialTenantJoin
+            operationId: PluginManagerCredentialTenantJoin_DeleteCredentialTenantJoinsWithUsageCheck
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.DeleteCredentialTenantJoinsWithUsageCheckRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.DeleteCredentialTenantJoinsWithUsageCheckReply'
+    /v1/plugin-manager/credential-tenant-joins/operate:
+        post:
+            tags:
+                - PluginManagerCredentialTenantJoin
+            operationId: PluginManagerCredentialTenantJoin_OperateCredentialTenantJoins
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.OperateCredentialTenantJoinsRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.OperateCredentialTenantJoinsReply'
+    /v1/plugin-manager/credential-tenant-joins/{id}:
+        delete:
+            tags:
+                - PluginManagerCredentialTenantJoin
+            operationId: PluginManagerCredentialTenantJoin_DeleteCredentialTenantJoin
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.DeleteCredentialTenantJoinRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.DeleteCredentialTenantJoinReply'
+    /v1/plugin-manager/credentials:
+        get:
+            tags:
+                - PluginManagerCredential
+            operationId: PluginManagerCredential_ListCredentials
+            parameters:
+                - name: search
+                  in: query
+                  schema:
+                    type: string
+                - name: type
+                  in: query
+                  schema:
+                    enum:
+                        - CREDENTIAL_TYPE_MODEL
+                        - CREDENTIAL_TYPE_PLUGIN
+                        - CREDENTIAL_TYPE_ALL
+                    type: string
+                    format: enum
+                - name: pageNumber
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: resultsPerPage
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: reverse
+                  in: query
+                  schema:
+                    type: boolean
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.ListCredentialsReply'
+        post:
+            tags:
+                - PluginManagerCredential
+            operationId: PluginManagerCredential_CreateCredential
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.CreateCredentialRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.CreateCredentialReply'
+    /v1/plugin-manager/credentials/delete-all-for-workspace:
+        delete:
+            tags:
+                - PluginManagerCredential
+            operationId: PluginManagerCredential_DeleteAllCredentialForWorkspace
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.DeleteAllCredentialForWorkspaceRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.DeleteAllCredentialForWorkspaceReply'
+    /v1/plugin-manager/credentials/delete-with-usage-check:
+        post:
+            tags:
+                - PluginManagerCredential
+            operationId: PluginManagerCredential_DeleteCredentialWithUsageCheck
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.DeleteCredentialWithUsageCheckRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.DeleteCredentialWithUsageCheckReply'
+    /v1/plugin-manager/credentials/get-all-used-workspace-and-workflows:
+        get:
+            tags:
+                - PluginManagerCredential
+            operationId: PluginManagerCredential_GetAllUsedWorkspaceAndWorkflows
+            parameters:
+                - name: type
+                  in: query
+                  schema:
+                    enum:
+                        - CREDENTIAL_TYPE_MODEL
+                        - CREDENTIAL_TYPE_PLUGIN
+                        - CREDENTIAL_TYPE_ALL
+                    type: string
+                    format: enum
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.GetAllUsedWorkspaceAndWorkflowsReply'
+    /v1/plugin-manager/credentials/sync-for-new-workspace:
+        post:
+            tags:
+                - PluginManagerCredential
+            operationId: PluginManagerCredential_SyncCredentialForNewWorkspace
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.SyncCredentialForNewWorkspaceRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.SyncCredentialForNewWorkspaceReply'
+    /v1/plugin-manager/credentials/{id}:
+        get:
+            tags:
+                - PluginManagerCredential
+            operationId: PluginManagerCredential_GetCredential
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.GetCredentialReply'
+        put:
+            tags:
+                - PluginManagerCredential
+            operationId: PluginManagerCredential_UpdateCredential
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.UpdateCredentialRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.UpdateCredentialReply'
+        delete:
+            tags:
+                - PluginManagerCredential
+            operationId: PluginManagerCredential_DeleteCredential
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.DeleteCredentialRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.DeleteCredentialReply'
+    /v1/plugin-manager/features:
+        get:
+            tags:
+                - Features
+            operationId: Features_ListFeatures
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.ListFeaturesReply'
+    /v1/plugin-manager/inner/check-credential-policy-compliance:
+        post:
+            tags:
+                - PluginManagerInner
+            operationId: PluginManagerInner_CheckCredentialPolicyCompliance
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.CheckCredentialPolicyComplianceRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.CheckCredentialPolicyComplianceReply'
+    /v1/plugin-manager/inner/check-stale-instances:
+        post:
+            tags:
+                - PluginManagerInner
+            description: Clean up plugin instances whose metadata is not found in plugin daemon
+            operationId: PluginManagerInner_CheckStaleInstances
+            requestBody:
+                content:
+                    application/json: {}
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.CheckStaleInstancesReply'
+    /v1/plugin-manager/inner/get-installed-model-for-tenant:
+        post:
+            tags:
+                - PluginManagerInner
+            operationId: PluginManagerInner_GetInstalledModelForTenant
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.GetInstalledModelForTenantRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.GetInstalledModelReply'
+    /v1/plugin-manager/inner/get-installed-tool-for-tenant:
+        post:
+            tags:
+                - PluginManagerInner
+            operationId: PluginManagerInner_GetInstalledToolForTenant
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.GetInstalledToolForTenantRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.GetInstalledToolReply'
+    /v1/plugin-manager/inner/pre-uninstall-plugin:
+        post:
+            tags:
+                - PluginManagerInner
+            operationId: PluginManagerInner_PreUninstallPlugin
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.PreUninstallPluginRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /v1/plugin-manager/install-tasks:
+        get:
+            tags:
+                - PluginInstallTask
+            operationId: PluginInstallTask_ListPluginInstallTasks
+            parameters:
+                - name: pageNumber
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: resultsPerPage
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.ListInstallTasksReply'
+    /v1/plugin-manager/install-tasks/cleanup:
+        delete:
+            tags:
+                - PluginInstallTask
+            operationId: PluginInstallTask_CleanUpPluginInstallTask
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /v1/plugin-manager/install-tasks/{id}:
+        delete:
+            tags:
+                - PluginInstallTask
+            operationId: PluginInstallTask_DeleteInstallTask
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /v1/plugin-manager/install-tasks/{id}/logs:
+        get:
+            tags:
+                - PluginInstallTask
+            operationId: PluginInstallTask_GetPluginInstallTaskLogs
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.GetInstallTaskLogsReply'
+    /v1/plugin-manager/installed-plugins/icon/{icon}:
+        get:
+            tags:
+                - InstalledPlugin
+            operationId: InstalledPlugin_GetInstalledPluginIcon
+            parameters:
+                - name: icon
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        '*/*': {}
+    /v1/plugin-manager/installed-plugins/model/**:
+        get:
+            tags:
+                - InstalledPlugin
+            operationId: InstalledPlugin_GetInstalledModel
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.GetInstalledModelReply'
+    /v1/plugin-manager/installed-plugins/models:
+        get:
+            tags:
+                - InstalledPlugin
+            operationId: InstalledPlugin_ListInstalledModels
+            parameters:
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: pageNumber
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: resultsPerPage
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.ListInstalledModelsReply'
+    /v1/plugin-manager/installed-plugins/tool/**:
+        get:
+            tags:
+                - InstalledPlugin
+            operationId: InstalledPlugin_GetInstalledTool
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.GetInstalledToolReply'
+    /v1/plugin-manager/installed-plugins/tools:
+        get:
+            tags:
+                - InstalledPlugin
+            operationId: InstalledPlugin_ListInstalledTools
+            parameters:
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: pageNumber
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: resultsPerPage
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.ListInstalledToolsReply'
+    /v1/plugin-manager/metrics/{pluginInstanceId}/{metricName}:
+        get:
+            tags:
+                - PluginManagerMetrics
+            operationId: PluginManagerMetrics_QueryTimeseriesMetrics
+            parameters:
+                - name: pluginInstanceId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: metricName
+                  in: path
+                  required: true
+                  schema:
+                    enum:
+                        - METRIC_NAME_UNKNOWN
+                        - METRIC_NAME_CPU
+                        - METRIC_NAME_MEMORY
+                        - METRIC_NAME_NETWORK_RX
+                        - METRIC_NAME_NETWORK_TX
+                    type: string
+                    format: enum
+                - name: start
+                  in: query
+                  description: in milliseconds
+                  schema:
+                    type: string
+                    format: date-time
+                - name: end
+                  in: query
+                  schema:
+                    type: string
+                    format: date-time
+                - name: stepMillis
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.QueryTimeseriesMetricsReply'
+    /v1/plugin-manager/plugin-instances:
+        get:
+            tags:
+                - PluginInstance
+            operationId: PluginInstance_ListPluginInstances
+            parameters:
+                - name: pluginUniqueIdentifier
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.ListPluginInstancesReply'
+    /v1/plugin-manager/plugin-instances/active:
+        get:
+            tags:
+                - PluginInstance
+            description: Get currently active plugin instance
+            operationId: PluginInstance_GetActivePluginInstance
+            parameters:
+                - name: pluginUniqueIdentifier
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.GetActivePluginInstanceReply'
+    /v1/plugin-manager/plugin-instances/global-env:
+        get:
+            tags:
+                - PluginInstance
+            description: |-
+                List global environment variables
+                 Global environment variables are applied to plugin instances when they are
+                 installed
+            operationId: PluginInstance_ListGlobalEnv
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.Env'
+        post:
+            tags:
+                - PluginInstance
+            description: |-
+                Create or update a global environment variable
+                 If the environment variable already exists, it will be updated
+                 Otherwise, it will be created
+            operationId: PluginInstance_CreateOrUpdateGlobalEnv
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.PluginInstanceEnvRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+        delete:
+            tags:
+                - PluginInstance
+            operationId: PluginInstance_DeleteGlobalEnv
+            parameters:
+                - name: name
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /v1/plugin-manager/plugin-instances/requests:
+        get:
+            tags:
+                - PluginInstance
+            operationId: PluginInstance_GetPluginInstanceRequests
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.GetPluginInstanceRequestsReply'
+    /v1/plugin-manager/plugin-instances/{id}:
+        delete:
+            tags:
+                - PluginInstance
+            operationId: PluginInstance_DeletePluginInstance
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /v1/plugin-manager/plugin-instances/{id}/configs:
+        get:
+            tags:
+                - PluginInstance
+            operationId: PluginInstance_GetPluginInstanceConfig
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.GetPluginInstanceConfigReply'
+    /v1/plugin-manager/plugin-instances/{id}/env:
+        put:
+            tags:
+                - PluginInstance
+            description: |-
+                Save env for a plugin instance. This is an idempotent operation.
+                 If it already exists, it will be updated
+                 Otherwise, it will be created
+            operationId: PluginInstance_SavePluginInstanceEnv
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.PluginInstanceEnvRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+        delete:
+            tags:
+                - PluginInstance
+            description: Delete a env given its name
+            operationId: PluginInstance_DeletePluginInstanceEnv
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: name
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /v1/plugin-manager/plugin-instances/{id}/env/abort:
+        post:
+            tags:
+                - PluginInstance
+            description: Abort all env config changes made that are not applied
+            operationId: PluginInstance_AbortPluginInstanceEnvConfig
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /v1/plugin-manager/plugin-instances/{id}/metadata:
+        get:
+            tags:
+                - PluginInstance
+            operationId: PluginInstance_GetPluginInstanceMetadata
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.PluginInstanceMetadataReply'
+    /v1/plugin-manager/plugin-instances/{id}/pods:
+        get:
+            tags:
+                - PluginInstance
+            operationId: PluginInstance_ListPluginInstancePods
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.ListPluginInstancePodsReply'
+    /v1/plugin-manager/plugin-instances/{id}/resource-config:
+        post:
+            tags:
+                - PluginInstance
+            description: Update plugin instance resource config without applying any changes
+            operationId: PluginInstance_UpdatePluginInstanceResourceConfig
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.UpdatePluginInstanceResourceConfigRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /v1/plugin-manager/plugin-instances/{id}/resource-config/abort:
+        post:
+            tags:
+                - PluginInstance
+            description: Abort all resource config changes made that are not applied
+            operationId: PluginInstance_AbortPluginInstanceResourceConfig
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /v1/plugin-manager/plugin-instances/{id}/restart:
+        post:
+            tags:
+                - PluginInstance
+            description: Apply all changes and restart the plugin instance
+            operationId: PluginInstance_RestartPluginInstance
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.PluginInstanceSimpleRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /v1/plugin-manager/plugin-instances/{id}/scale:
+        post:
+            tags:
+                - PluginInstance
+            description: Scale out a plugin instance without applying any changes
+            operationId: PluginInstance_ScalePluginInstance
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.PluginInstanceScaleRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /v1/plugin-manager/plugins:
+        get:
+            tags:
+                - PluginManagerPlugin
+            description: List installed plugins
+            operationId: PluginManagerPlugin_ListPlugins
+            parameters:
+                - name: category
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: pageNumber
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: resultsPerPage
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.ListPluginsReply'
+    /v1/plugin-manager/plugins/all-workspace-policy:
+        put:
+            tags:
+                - PluginManagerPlugin
+            operationId: PluginManagerPlugin_SetPluginAllWorkspacePolicy
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.SetPluginAllWorkspacePolicyRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /v1/plugin-manager/plugins/apply:
+        post:
+            tags:
+                - PluginManagerPlugin
+            description: |-
+                Apply plugin to tenants
+                 If the plugin is already installed with an older version, it will be
+                 upgraded to the latest version Plugins will be uninstalled fromtenants that
+                 already installed the plugin but is not declared in the request
+            operationId: PluginManagerPlugin_ApplyPlugin
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.ApplyPluginRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.ApplyPluginReply'
+    /v1/plugin-manager/plugins/ids:
+        get:
+            tags:
+                - PluginManagerPlugin
+            description: |-
+                List installed plugin ids
+                 each plugin id contains multiple versions
+            operationId: PluginManagerPlugin_ListPluginIds
+            parameters:
+                - name: category
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: pageNumber
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: resultsPerPage
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.ListPluginIdsReply'
+    /v1/plugin-manager/plugins/install:
+        post:
+            tags:
+                - PluginManagerPlugin
+            description: install plugin runtime and allocate to tenants
+            operationId: PluginManagerPlugin_InstallPlugin
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.InstallPluginRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.InstallPluginReply'
+    /v1/plugin-manager/plugins/installed-workspaces:
+        get:
+            tags:
+                - PluginManagerPlugin
+            description: List installed workspaces by plugin unique identifier
+            operationId: PluginManagerPlugin_ListInstalledWorkspaces
+            parameters:
+                - name: pluginUniqueIdentifier
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.ListInstalledWorkspacesReply'
+    /v1/plugin-manager/plugins/installed-workspaces-and-workflows:
+        get:
+            tags:
+                - PluginManagerPlugin
+            description: List workspaces and workflows that are using given plugin
+            operationId: PluginManagerPlugin_ListInstalledWorkspacesAndWorkflows
+            parameters:
+                - name: pluginUniqueIdentifier
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.PluginWorkspaceAndWorkflowsReply'
+    /v1/plugin-manager/plugins/reinstall:
+        post:
+            tags:
+                - PluginInstance
+            description: |-
+                Reinstall a plugin, a new instance will be created and set to active
+                 automatically
+            operationId: PluginInstance_ReinstallPlugin
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.PluginSimpleRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /v1/plugin-manager/plugins/rollback:
+        post:
+            tags:
+                - PluginInstance
+            description: |-
+                Rollback a plugin to a given instance id
+                 the target instance will be the active instance on success
+            operationId: PluginInstance_RollbackPlugin
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.PluginRollbackRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /v1/plugin-manager/plugins/tenants/**:
+        delete:
+            tags:
+                - PluginManagerPlugin
+            operationId: PluginManagerPlugin_UninstallAllPluginsForTenant
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /v1/plugin-manager/plugins/types/**:
+        get:
+            tags:
+                - PluginManagerPlugin
+            operationId: PluginManagerPlugin_GetPluginId
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.PluginTypeItem'
+    /v1/plugin-manager/plugins/types/installed-workspaces:
+        get:
+            tags:
+                - PluginManagerPlugin
+            description: List installed workspaces by plugin id
+            operationId: PluginManagerPlugin_ListInstalledWorkspacesByPluginId
+            parameters:
+                - name: pluginId
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.ListInstalledWorkspacesReply'
+    /v1/plugin-manager/plugins/uninstall:
+        post:
+            tags:
+                - PluginManagerPlugin
+            description: uninstall plugin and runtime from all tenants
+            operationId: PluginManagerPlugin_UninstallPlugin
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.PluginSimpleRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /v1/plugin-manager/plugins/used-workflows:
+        get:
+            tags:
+                - PluginManagerPlugin
+            operationId: PluginManagerPlugin_ListUsedWorkflows
+            parameters:
+                - name: pluginUniqueIdentifier
+                  in: query
+                  schema:
+                    type: string
+                - name: tenantId
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.ListUsedWorkflowsReply'
+    /v1/plugin-manager/workspaces/list:
+        get:
+            tags:
+                - PluginManagerCredentialTenantJoin
+            operationId: PluginManagerCredentialTenantJoin_GetWorkspaceList
+            parameters:
+                - name: name
+                  in: query
+                  schema:
+                    type: string
+                - name: status
+                  in: query
+                  schema:
+                    type: string
+                - name: workspaceId
+                  in: query
+                  schema:
+                    type: string
+                - name: pageNumber
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: resultsPerPage
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: reverse
+                  in: query
+                  schema:
+                    type: boolean
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.ListWorkspacesReply'
+components:
+    schemas:
+        dify.enterprise.api.plugin_manager.ApplyPluginReply:
+            type: object
+            properties:
+                taskIds:
+                    type: array
+                    items:
+                        type: string
+        dify.enterprise.api.plugin_manager.ApplyPluginRequest:
+            type: object
+            properties:
+                pluginUniqueIdentifier:
+                    type: string
+                tenantIds:
+                    type: array
+                    items:
+                        type: string
+                source:
+                    type: string
+                    description: |-
+                        source is used for first installation and upgrade
+                         ignored for allocations.
+        dify.enterprise.api.plugin_manager.BatchCreateCredentialTenantJoinsReply:
+            type: object
+            properties:
+                message:
+                    type: string
+        dify.enterprise.api.plugin_manager.BatchCreateCredentialTenantJoinsRequest:
+            type: object
+            properties:
+                isAll:
+                    type: boolean
+                credentialId:
+                    type: string
+                credentialTenantJoins:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.CreateCredentialTenantJoinRequest'
+        dify.enterprise.api.plugin_manager.BatchDeleteCredentialTenantJoinsReply:
+            type: object
+            properties:
+                message:
+                    type: string
+        dify.enterprise.api.plugin_manager.BatchDeleteCredentialTenantJoinsRequest:
+            type: object
+            properties:
+                ids:
+                    type: array
+                    items:
+                        type: string
+        dify.enterprise.api.plugin_manager.CheckCredentialPolicyComplianceReply:
+            type: object
+            properties:
+                result:
+                    type: boolean
+        dify.enterprise.api.plugin_manager.CheckCredentialPolicyComplianceRequest:
+            type: object
+            properties:
+                difyCredentialId:
+                    type: string
+                provider:
+                    type: string
+                credentialType:
+                    enum:
+                        - CREDENTIAL_TYPE_MODEL
+                        - CREDENTIAL_TYPE_PLUGIN
+                        - CREDENTIAL_TYPE_ALL
+                    type: string
+                    format: enum
+        dify.enterprise.api.plugin_manager.CheckCredentialPolicyReply:
+            type: object
+            properties:
+                usageCount:
+                    type: integer
+                    format: int32
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.CheckCredentialPolicyReplyItem'
+        dify.enterprise.api.plugin_manager.CheckCredentialPolicyReplyItem:
+            type: object
+            properties:
+                credentialId:
+                    type: string
+                credentialName:
+                    type: string
+                providerName:
+                    type: string
+                providerVersion:
+                    type: string
+                providerId:
+                    type: string
+                workspace:
+                    $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.Workspace'
+                workflow:
+                    $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.Workflow'
+                generalModel:
+                    enum:
+                        - GENERAL_MODEL_UNSPECIFIED
+                        - GENERAL_MODEL_GENERAL
+                        - GENERAL_MODEL_CUSTOMER
+                    type: string
+                    format: enum
+                customerModelName:
+                    type: string
+                isDefault:
+                    type: boolean
+        dify.enterprise.api.plugin_manager.CheckCredentialPolicyRequest:
+            type: object
+            properties:
+                allowToolsUseCustomToken:
+                    type: boolean
+                exceptToolPlugins:
+                    type: array
+                    items:
+                        type: string
+                allowModelsUseCustomToken:
+                    type: boolean
+                exceptModelPlugins:
+                    type: array
+                    items:
+                        type: string
+                type:
+                    enum:
+                        - CREDENTIAL_TYPE_MODEL
+                        - CREDENTIAL_TYPE_PLUGIN
+                        - CREDENTIAL_TYPE_ALL
+                    type: string
+                    format: enum
+        dify.enterprise.api.plugin_manager.CheckStaleInstancesReply:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        type: string
+        dify.enterprise.api.plugin_manager.CreateCredentialPolicyReply:
+            type: object
+            properties:
+                id:
+                    type: string
+        dify.enterprise.api.plugin_manager.CreateCredentialPolicyRequest:
+            type: object
+            properties:
+                allowToolsUseCustomToken:
+                    type: boolean
+                exceptToolPlugins:
+                    type: array
+                    items:
+                        type: string
+                allowModelsUseCustomToken:
+                    type: boolean
+                exceptModelPlugins:
+                    type: array
+                    items:
+                        type: string
+        dify.enterprise.api.plugin_manager.CreateCredentialReply:
+            type: object
+            properties:
+                id:
+                    type: string
+                displayName:
+                    type: string
+                pluginName:
+                    type: string
+                pluginVersion:
+                    type: string
+                pluginId:
+                    type: string
+                pluginArgs:
+                    type: object
+                generalModel:
+                    enum:
+                        - GENERAL_MODEL_UNSPECIFIED
+                        - GENERAL_MODEL_GENERAL
+                        - GENERAL_MODEL_CUSTOMER
+                    type: string
+                    format: enum
+                customModelArgs:
+                    type: object
+                type:
+                    enum:
+                        - CREDENTIAL_TYPE_MODEL
+                        - CREDENTIAL_TYPE_PLUGIN
+                        - CREDENTIAL_TYPE_ALL
+                    type: string
+                    format: enum
+                customerModelName:
+                    type: string
+                customerModelType:
+                    type: string
+        dify.enterprise.api.plugin_manager.CreateCredentialRequest:
+            type: object
+            properties:
+                displayName:
+                    type: string
+                pluginName:
+                    type: string
+                pluginVersion:
+                    type: string
+                pluginId:
+                    type: string
+                pluginArgs:
+                    type: object
+                generalModel:
+                    enum:
+                        - GENERAL_MODEL_UNSPECIFIED
+                        - GENERAL_MODEL_GENERAL
+                        - GENERAL_MODEL_CUSTOMER
+                    type: string
+                    format: enum
+                customModelArgs:
+                    type: object
+                type:
+                    enum:
+                        - CREDENTIAL_TYPE_MODEL
+                        - CREDENTIAL_TYPE_PLUGIN
+                        - CREDENTIAL_TYPE_ALL
+                    type: string
+                    format: enum
+                customerModelName:
+                    type: string
+                customerModelType:
+                    type: string
+        dify.enterprise.api.plugin_manager.CreateCredentialTenantJoinReply:
+            type: object
+            properties:
+                id:
+                    type: string
+        dify.enterprise.api.plugin_manager.CreateCredentialTenantJoinRequest:
+            type: object
+            properties:
+                displayName:
+                    type: string
+                allocatedTenant:
+                    type: string
+                credentialId:
+                    type: string
+        dify.enterprise.api.plugin_manager.DeleteAllCredentialForWorkspaceReply:
+            type: object
+            properties:
+                message:
+                    type: string
+        dify.enterprise.api.plugin_manager.DeleteAllCredentialForWorkspaceRequest:
+            type: object
+            properties:
+                workspaceId:
+                    type: string
+        dify.enterprise.api.plugin_manager.DeleteCredentialPolicyReply:
+            type: object
+            properties:
+                id:
+                    type: string
+        dify.enterprise.api.plugin_manager.DeleteCredentialPolicyRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+        dify.enterprise.api.plugin_manager.DeleteCredentialReply:
+            type: object
+            properties:
+                id:
+                    type: string
+        dify.enterprise.api.plugin_manager.DeleteCredentialRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+        dify.enterprise.api.plugin_manager.DeleteCredentialTenantJoinReply:
+            type: object
+            properties:
+                id:
+                    type: string
+        dify.enterprise.api.plugin_manager.DeleteCredentialTenantJoinRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+        dify.enterprise.api.plugin_manager.DeleteCredentialTenantJoinsWithUsageCheckReply:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.DeleteCredentialWithUsageCheckReplyItem'
+        dify.enterprise.api.plugin_manager.DeleteCredentialTenantJoinsWithUsageCheckRequest:
+            type: object
+            properties:
+                ids:
+                    type: array
+                    items:
+                        type: string
+        dify.enterprise.api.plugin_manager.DeleteCredentialWithUsageCheckReply:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.DeleteCredentialWithUsageCheckReplyItem'
+        dify.enterprise.api.plugin_manager.DeleteCredentialWithUsageCheckReplyItem:
+            type: object
+            properties:
+                credentialId:
+                    type: string
+                credentialName:
+                    type: string
+                providerName:
+                    type: string
+                providerVersion:
+                    type: string
+                providerId:
+                    type: string
+                workspace:
+                    $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.Workspace'
+                workflows:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.Workflow'
+                generalModel:
+                    enum:
+                        - GENERAL_MODEL_UNSPECIFIED
+                        - GENERAL_MODEL_GENERAL
+                        - GENERAL_MODEL_CUSTOMER
+                    type: string
+                    format: enum
+                customerModelName:
+                    type: string
+                isDefault:
+                    type: boolean
+        dify.enterprise.api.plugin_manager.DeleteCredentialWithUsageCheckRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+        dify.enterprise.api.plugin_manager.Env:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.EnvItem'
+        dify.enterprise.api.plugin_manager.EnvItem:
+            type: object
+            properties:
+                name:
+                    type: string
+                value:
+                    type: string
+        dify.enterprise.api.plugin_manager.ExceptPlugin:
+            type: object
+            properties:
+                pluginId:
+                    type: string
+                pluginName:
+                    type: string
+                pluginIcon:
+                    type: string
+                pluginIconDark:
+                    type: string
+        dify.enterprise.api.plugin_manager.FeatureItem:
+            type: object
+            properties:
+                enabled:
+                    type: boolean
+        dify.enterprise.api.plugin_manager.GetActivePluginInstanceReply:
+            type: object
+            properties:
+                id:
+                    type: string
+                pluginUniqueIdentifier:
+                    type: string
+                status:
+                    enum:
+                        - PLUGIN_INSTANCE_STATUS_UNKNOWN
+                        - PLUGIN_INSTANCE_STATUS_INIT
+                        - PLUGIN_INSTANCE_STATUS_BUILDING
+                        - PLUGIN_INSTANCE_STATUS_BUILD_COMPLETED
+                        - PLUGIN_INSTANCE_STATUS_BUILD_FAILED
+                        - PLUGIN_INSTANCE_STATUS_RUNNING
+                        - PLUGIN_INSTANCE_STATUS_UNHEALTHY
+                        - PLUGIN_INSTANCE_STATUS_UPGRADING
+                        - PLUGIN_INSTANCE_STATUS_SCALING
+                    type: string
+                    format: enum
+                createdAt:
+                    type: string
+                    format: date-time
+        dify.enterprise.api.plugin_manager.GetAllUsedWorkspaceAndWorkflowsReply:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.DeleteCredentialWithUsageCheckReplyItem'
+        dify.enterprise.api.plugin_manager.GetCredentialPolicyReply:
+            type: object
+            properties:
+                id:
+                    type: string
+                allowToolsUseCustomToken:
+                    type: boolean
+                exceptToolPlugins:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.ExceptPlugin'
+                allowModelsUseCustomToken:
+                    type: boolean
+                exceptModelPlugins:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.ExceptPlugin'
+                createdAt:
+                    type: string
+                    format: date-time
+                updatedAt:
+                    type: string
+                    format: date-time
+        dify.enterprise.api.plugin_manager.GetCredentialReply:
+            type: object
+            properties:
+                id:
+                    type: string
+                displayName:
+                    type: string
+                pluginName:
+                    type: string
+                pluginVersion:
+                    type: string
+                pluginId:
+                    type: string
+                pluginIcon:
+                    type: string
+                pluginIconDark:
+                    type: string
+                pluginArgs:
+                    type: object
+                generalModel:
+                    enum:
+                        - GENERAL_MODEL_UNSPECIFIED
+                        - GENERAL_MODEL_GENERAL
+                        - GENERAL_MODEL_CUSTOMER
+                    type: string
+                    format: enum
+                customModelArgs:
+                    type: object
+                type:
+                    enum:
+                        - CREDENTIAL_TYPE_MODEL
+                        - CREDENTIAL_TYPE_PLUGIN
+                        - CREDENTIAL_TYPE_ALL
+                    type: string
+                    format: enum
+                customerModelName:
+                    type: string
+                customerModelType:
+                    type: string
+                isAllTenant:
+                    type: boolean
+        dify.enterprise.api.plugin_manager.GetInstallTaskLogsReply:
+            type: object
+            properties:
+                logs:
+                    type: string
+        dify.enterprise.api.plugin_manager.GetInstalledModelForTenantRequest:
+            type: object
+            properties:
+                pluginId:
+                    type: string
+                tenantId:
+                    type: string
+        dify.enterprise.api.plugin_manager.GetInstalledModelItem:
+            type: object
+            properties:
+                pluginId:
+                    type: string
+                providerName:
+                    type: string
+                version:
+                    type: string
+                providerCredentialSchema:
+                    $ref: '#/components/schemas/google.protobuf.Value'
+                modelCredentialSchema:
+                    $ref: '#/components/schemas/google.protobuf.Value'
+                models:
+                    $ref: '#/components/schemas/google.protobuf.Value'
+                supportedModelTypes:
+                    $ref: '#/components/schemas/google.protobuf.Value'
+                help:
+                    $ref: '#/components/schemas/google.protobuf.Value'
+                icon:
+                    type: string
+                iconDark:
+                    type: string
+                pluginUniqueIdentifier:
+                    type: string
+        dify.enterprise.api.plugin_manager.GetInstalledModelReply:
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.GetInstalledModelItem'
+        dify.enterprise.api.plugin_manager.GetInstalledToolForTenantRequest:
+            type: object
+            properties:
+                pluginId:
+                    type: string
+                tenantId:
+                    type: string
+        dify.enterprise.api.plugin_manager.GetInstalledToolItem:
+            type: object
+            properties:
+                pluginId:
+                    type: string
+                providerName:
+                    type: string
+                version:
+                    type: string
+                credentialsSchema:
+                    $ref: '#/components/schemas/google.protobuf.Value'
+                oauthSchema:
+                    $ref: '#/components/schemas/google.protobuf.Value'
+                icon:
+                    type: string
+                iconDark:
+                    type: string
+        dify.enterprise.api.plugin_manager.GetInstalledToolReply:
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.GetInstalledToolItem'
+        dify.enterprise.api.plugin_manager.GetPluginInstanceConfigReply:
+            type: object
+            properties:
+                resourceConfig:
+                    $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.ResourceConfig'
+                env:
+                    $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.Env'
+                replicas:
+                    type: integer
+                    format: int32
+                dirty:
+                    type: boolean
+        dify.enterprise.api.plugin_manager.GetPluginInstanceRequestsReply:
+            type: object
+            properties:
+                cpuRequest:
+                    type: number
+                    description: cpu vcores
+                    format: float
+                memoryRequest:
+                    type: string
+                    description: memory in bytes
+        dify.enterprise.api.plugin_manager.HealthzReply:
+            type: object
+            properties:
+                message:
+                    type: string
+                status:
+                    type: string
+        dify.enterprise.api.plugin_manager.InstallPluginReply:
+            type: object
+            properties:
+                taskIds:
+                    type: array
+                    items:
+                        type: string
+        dify.enterprise.api.plugin_manager.InstallPluginRequest:
+            type: object
+            properties:
+                pluginUniqueIdentifier:
+                    type: string
+                    description: |-
+                        full identifier with hash
+                         for example
+                         yzddmr6/chatflow_invoker:0.0.4@0ce8b043c62cf5dd1c82e28c23658e2f0068cf9e1404ae9ad80c3f345917cc43
+                source:
+                    type: string
+                    description: can be marketplace or package
+        dify.enterprise.api.plugin_manager.InstallTaskPluginItem:
+            type: object
+            properties:
+                pluginUniqueIdentifier:
+                    type: string
+                status:
+                    type: string
+                icon:
+                    type: string
+                iconDark:
+                    type: string
+                message:
+                    type: string
+                labels:
+                    type: object
+                    additionalProperties:
+                        type: string
+                pluginId:
+                    type: string
+                version:
+                    type: string
+        dify.enterprise.api.plugin_manager.InstallationItem:
+            type: object
+            properties:
+                tenantId:
+                    type: string
+                source:
+                    type: string
+        dify.enterprise.api.plugin_manager.ListCredentialGroupByPluginItem:
+            type: object
+            properties:
+                pluginId:
+                    type: string
+                pluginName:
+                    type: string
+                pluginIcon:
+                    type: string
+                pluginIconDark:
+                    type: string
+                credentials:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.ListCredentialItem'
+        dify.enterprise.api.plugin_manager.ListCredentialItem:
+            type: object
+            properties:
+                id:
+                    type: string
+                displayName:
+                    type: string
+                pluginName:
+                    type: string
+                pluginVersion:
+                    type: string
+                pluginId:
+                    type: string
+                createdAt:
+                    type: string
+                    format: date-time
+                updatedAt:
+                    type: string
+                    format: date-time
+                allocateWorkspaces:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.Workspace'
+                usedWorkspaces:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.Workspace'
+                customerModelName:
+                    type: string
+                customerModelType:
+                    type: string
+                isAllTenant:
+                    type: boolean
+        dify.enterprise.api.plugin_manager.ListCredentialTenantJoinItem:
+            type: object
+            properties:
+                id:
+                    type: string
+                displayName:
+                    type: string
+                allocatedTenant:
+                    type: string
+                tenantName:
+                    type: string
+                workspace:
+                    $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.Workspace'
+        dify.enterprise.api.plugin_manager.ListCredentialTenantJoinsReply:
+            type: object
+            properties:
+                credentialTenantJoins:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.ListCredentialTenantJoinItem'
+        dify.enterprise.api.plugin_manager.ListCredentialsReply:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.ListCredentialGroupByPluginItem'
+                pagination:
+                    $ref: '#/components/schemas/pagination.Pagination'
+        dify.enterprise.api.plugin_manager.ListFeaturesReply:
+            type: object
+            properties:
+                serverless:
+                    $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.FeatureItem'
+                metrics:
+                    $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.FeatureItem'
+                env:
+                    $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.FeatureItem'
+        dify.enterprise.api.plugin_manager.ListInstallTasksItem:
+            type: object
+            properties:
+                id:
+                    type: string
+                status:
+                    type: string
+                totalPlugins:
+                    type: integer
+                    format: int32
+                plugins:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.InstallTaskPluginItem'
+                createdAt:
+                    type: string
+                    format: date-time
+                updatedAt:
+                    type: string
+                    format: date-time
+        dify.enterprise.api.plugin_manager.ListInstallTasksReply:
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.ListInstallTasksItem'
+                pagination:
+                    $ref: '#/components/schemas/pagination.Pagination'
+        dify.enterprise.api.plugin_manager.ListInstalledModelsReply:
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.ListInstalledPluginItem'
+                pagination:
+                    $ref: '#/components/schemas/pagination.Pagination'
+        dify.enterprise.api.plugin_manager.ListInstalledPluginItem:
+            type: object
+            properties:
+                pluginId:
+                    type: string
+                author:
+                    type: string
+                name:
+                    type: string
+                label:
+                    type: object
+                icon:
+                    type: string
+                iconDark:
+                    type: string
+        dify.enterprise.api.plugin_manager.ListInstalledToolsReply:
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.ListInstalledPluginItem'
+                pagination:
+                    $ref: '#/components/schemas/pagination.Pagination'
+        dify.enterprise.api.plugin_manager.ListInstalledWorkspaceItem:
+            type: object
+            properties:
+                id:
+                    type: string
+                name:
+                    type: string
+                owner:
+                    $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.WorkspaceOwner'
+                installedVersion:
+                    type: string
+                installedPluginUniqueIdentifier:
+                    type: string
+        dify.enterprise.api.plugin_manager.ListInstalledWorkspacesReply:
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.ListInstalledWorkspaceItem'
+        dify.enterprise.api.plugin_manager.ListPluginIdsReply:
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.PluginTypeItem'
+                pagination:
+                    $ref: '#/components/schemas/pagination.Pagination'
+        dify.enterprise.api.plugin_manager.ListPluginInstancePodsReply:
+            type: object
+            properties:
+                runners:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.PluginInstancePodItem'
+                builders:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.PluginInstancePodItem'
+                replicas:
+                    type: integer
+                    description: |-
+                        desired replicas of plugin instance
+                         number of pod can exceed this value, for example, while scaling out or
+                         rolling restart
+                    format: int32
+        dify.enterprise.api.plugin_manager.ListPluginInstancesReply:
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.PluginInstanceItem'
+        dify.enterprise.api.plugin_manager.ListPluginsReply:
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.PluginItem'
+                pagination:
+                    $ref: '#/components/schemas/pagination.Pagination'
+        dify.enterprise.api.plugin_manager.ListUsedWorkflowsReply:
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.Workflow'
+        dify.enterprise.api.plugin_manager.ListWorkspacesReply:
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.Workspace'
+                pagination:
+                    $ref: '#/components/schemas/pagination.Pagination'
+        dify.enterprise.api.plugin_manager.MetricDataSample:
+            type: object
+            properties:
+                timestamp:
+                    type: string
+                    format: date-time
+                value:
+                    type: number
+                    format: double
+        dify.enterprise.api.plugin_manager.MetricSeries:
+            type: object
+            properties:
+                name:
+                    type: string
+                labels:
+                    type: object
+                    additionalProperties:
+                        type: string
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.MetricDataSample'
+        dify.enterprise.api.plugin_manager.OperateCredentialTenantJoinsReply:
+            type: object
+            properties:
+                message:
+                    type: string
+        dify.enterprise.api.plugin_manager.OperateCredentialTenantJoinsRequest:
+            type: object
+            properties:
+                credentialId:
+                    type: string
+                isAll:
+                    type: boolean
+                batchDeleteIds:
+                    type: array
+                    items:
+                        type: string
+                batchCreateCredentialTenantJoins:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.CreateCredentialTenantJoinRequest'
+        dify.enterprise.api.plugin_manager.PluginInstanceEnvRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                env:
+                    $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.EnvItem'
+        dify.enterprise.api.plugin_manager.PluginInstanceItem:
+            type: object
+            properties:
+                id:
+                    type: string
+                createdAt:
+                    type: string
+                    format: date-time
+                replicas:
+                    type: integer
+                    format: int32
+                status:
+                    enum:
+                        - PLUGIN_INSTANCE_STATUS_UNKNOWN
+                        - PLUGIN_INSTANCE_STATUS_INIT
+                        - PLUGIN_INSTANCE_STATUS_BUILDING
+                        - PLUGIN_INSTANCE_STATUS_BUILD_COMPLETED
+                        - PLUGIN_INSTANCE_STATUS_BUILD_FAILED
+                        - PLUGIN_INSTANCE_STATUS_RUNNING
+                        - PLUGIN_INSTANCE_STATUS_UNHEALTHY
+                        - PLUGIN_INSTANCE_STATUS_UPGRADING
+                        - PLUGIN_INSTANCE_STATUS_SCALING
+                    type: string
+                    format: enum
+                active:
+                    type: boolean
+                    description: only one instance can be active at a time
+        dify.enterprise.api.plugin_manager.PluginInstanceMetadataReply:
+            type: object
+            properties:
+                id:
+                    type: string
+                pluginUniqueIdentifier:
+                    type: string
+                status:
+                    enum:
+                        - PLUGIN_INSTANCE_STATUS_UNKNOWN
+                        - PLUGIN_INSTANCE_STATUS_INIT
+                        - PLUGIN_INSTANCE_STATUS_BUILDING
+                        - PLUGIN_INSTANCE_STATUS_BUILD_COMPLETED
+                        - PLUGIN_INSTANCE_STATUS_BUILD_FAILED
+                        - PLUGIN_INSTANCE_STATUS_RUNNING
+                        - PLUGIN_INSTANCE_STATUS_UNHEALTHY
+                        - PLUGIN_INSTANCE_STATUS_UPGRADING
+                        - PLUGIN_INSTANCE_STATUS_SCALING
+                    type: string
+                    format: enum
+                createdAt:
+                    type: string
+                    format: date-time
+                pluginId:
+                    type: string
+                version:
+                    type: string
+        dify.enterprise.api.plugin_manager.PluginInstancePodItem:
+            type: object
+            properties:
+                id:
+                    type: string
+                namespace:
+                    type: string
+                name:
+                    type: string
+                status:
+                    enum:
+                        - POD_STATUS_UNKNOWN
+                        - POD_STATUS_PENDING
+                        - POD_STATUS_RUNNING
+                        - POD_STATUS_SUCCEEDED
+                        - POD_STATUS_FAILED
+                    type: string
+                    format: enum
+                createdAt:
+                    type: string
+                    format: date-time
+                cpuUsagePercentage:
+                    type: number
+                    format: double
+                memoryUsagePercentage:
+                    type: number
+                    format: double
+                networkTx:
+                    type: number
+                    format: double
+                networkRx:
+                    type: number
+                    format: double
+        dify.enterprise.api.plugin_manager.PluginInstanceScaleRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                replicas:
+                    type: integer
+                    format: int32
+        dify.enterprise.api.plugin_manager.PluginInstanceSimpleRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+        dify.enterprise.api.plugin_manager.PluginItem:
+            type: object
+            properties:
+                version:
+                    type: string
+                checksum:
+                    type: string
+                pluginUniqueIdentifier:
+                    type: string
+                pluginIcon:
+                    type: string
+                pluginIconDark:
+                    type: string
+                activeInstance:
+                    $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.PluginInstanceItem'
+                installations:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.InstallationItem'
+                category:
+                    type: string
+                pluginName:
+                    type: string
+                label:
+                    type: object
+                    additionalProperties:
+                        type: string
+                    description: |-
+                        i18n name, for example
+                         en_US
+                         zh_Hans
+        dify.enterprise.api.plugin_manager.PluginRollbackRequest:
+            type: object
+            properties:
+                instanceId:
+                    type: string
+        dify.enterprise.api.plugin_manager.PluginSimpleRequest:
+            type: object
+            properties:
+                pluginUniqueIdentifier:
+                    type: string
+        dify.enterprise.api.plugin_manager.PluginTypeItem:
+            type: object
+            properties:
+                id:
+                    type: string
+                pluginId:
+                    type: string
+                category:
+                    type: string
+                plugins:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.PluginItem'
+                allWorkspacePolicyEnabled:
+                    type: boolean
+        dify.enterprise.api.plugin_manager.PluginWorkspaceAndWorkflowItem:
+            type: object
+            properties:
+                workspace:
+                    $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.Workspace'
+                workflows:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.Workflow'
+        dify.enterprise.api.plugin_manager.PluginWorkspaceAndWorkflowsReply:
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.PluginWorkspaceAndWorkflowItem'
+        dify.enterprise.api.plugin_manager.PreUninstallPluginRequest:
+            type: object
+            properties:
+                pluginUniqueIdentifier:
+                    type: string
+                tenantId:
+                    type: string
+            description: |-
+                PreUninstallPlugin is invoked by dify console to perform necessary
+                 pre-uninstall checks one typical use case is to ensure the plugin is globally
+                 referenced before uninstalling, otherwise, the plugin will be garbage
+                 collected by plugin daemon
+
+                 The uninstallation will block until the pre-uninstall finishes or fails.
+        dify.enterprise.api.plugin_manager.QueryTimeseriesMetricsReply:
+            type: object
+            properties:
+                serieses:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.MetricSeries'
+        dify.enterprise.api.plugin_manager.ResourceConfig:
+            type: object
+            properties:
+                cpuLimit:
+                    type: number
+                    format: double
+                memoryLimit:
+                    type: number
+                    format: double
+        dify.enterprise.api.plugin_manager.SetPluginAllWorkspacePolicyRequest:
+            type: object
+            properties:
+                pluginUniqueIdentifier:
+                    type: string
+                enabled:
+                    type: boolean
+        dify.enterprise.api.plugin_manager.SyncCredentialForNewWorkspaceReply:
+            type: object
+            properties:
+                message:
+                    type: string
+        dify.enterprise.api.plugin_manager.SyncCredentialForNewWorkspaceRequest:
+            type: object
+            properties:
+                workspaceId:
+                    type: string
+        dify.enterprise.api.plugin_manager.UpdateCredentialPolicyReply:
+            type: object
+            properties:
+                id:
+                    type: string
+                allowToolsUseCustomToken:
+                    type: boolean
+                exceptToolPlugins:
+                    type: array
+                    items:
+                        type: string
+                allowModelsUseCustomToken:
+                    type: boolean
+                exceptModelPlugins:
+                    type: array
+                    items:
+                        type: string
+                createdAt:
+                    type: string
+                    format: date-time
+                updatedAt:
+                    type: string
+                    format: date-time
+        dify.enterprise.api.plugin_manager.UpdateCredentialPolicyRequest:
+            type: object
+            properties:
+                allowToolsUseCustomToken:
+                    type: boolean
+                exceptToolPlugins:
+                    type: array
+                    items:
+                        type: string
+                allowModelsUseCustomToken:
+                    type: boolean
+                exceptModelPlugins:
+                    type: array
+                    items:
+                        type: string
+                type:
+                    enum:
+                        - CREDENTIAL_TYPE_MODEL
+                        - CREDENTIAL_TYPE_PLUGIN
+                        - CREDENTIAL_TYPE_ALL
+                    type: string
+                    format: enum
+        dify.enterprise.api.plugin_manager.UpdateCredentialReply:
+            type: object
+            properties:
+                id:
+                    type: string
+                displayName:
+                    type: string
+                pluginName:
+                    type: string
+                pluginVersion:
+                    type: string
+                pluginId:
+                    type: string
+                pluginArgs:
+                    type: object
+                generalModel:
+                    enum:
+                        - GENERAL_MODEL_UNSPECIFIED
+                        - GENERAL_MODEL_GENERAL
+                        - GENERAL_MODEL_CUSTOMER
+                    type: string
+                    format: enum
+                customModelArgs:
+                    type: object
+                customerModelName:
+                    type: string
+                customerModelType:
+                    type: string
+        dify.enterprise.api.plugin_manager.UpdateCredentialRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                displayName:
+                    type: string
+                pluginName:
+                    type: string
+                pluginVersion:
+                    type: string
+                pluginId:
+                    type: string
+                pluginArgs:
+                    type: object
+                generalModel:
+                    enum:
+                        - GENERAL_MODEL_UNSPECIFIED
+                        - GENERAL_MODEL_GENERAL
+                        - GENERAL_MODEL_CUSTOMER
+                    type: string
+                    format: enum
+                customModelArgs:
+                    type: object
+                customerModelName:
+                    type: string
+                customerModelType:
+                    type: string
+        dify.enterprise.api.plugin_manager.UpdatePluginInstanceResourceConfigRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                cpuLimit:
+                    type: string
+                    description: |-
+                        cpu is a float number in most cases. unit can also be accepted, such like
+                         100m, which is equivalent to 0.1
+                memoryLimit:
+                    type: string
+                    description: |-
+                        memory must be a string with proper unit, e.g. 1024Mi
+                         if unit is not provided, it will be treated as bytes
+        dify.enterprise.api.plugin_manager.Workflow:
+            type: object
+            properties:
+                appId:
+                    type: string
+                appIcon:
+                    type: string
+                appName:
+                    type: string
+                appIconBackground:
+                    type: string
+                type:
+                    type: string
+        dify.enterprise.api.plugin_manager.Workspace:
+            type: object
+            properties:
+                id:
+                    type: string
+                name:
+                    type: string
+                status:
+                    type: string
+                createdAt:
+                    type: string
+                    format: date-time
+                owner:
+                    $ref: '#/components/schemas/dify.enterprise.api.plugin_manager.WorkspaceOwner'
+        dify.enterprise.api.plugin_manager.WorkspaceOwner:
+            type: object
+            properties:
+                email:
+                    type: string
+                name:
+                    type: string
+                id:
+                    type: string
+        google.protobuf.Value:
+            description: Represents a dynamically typed value which can be either null, a number, a string, a boolean, a recursive struct value, or a list of values.
+        pagination.Pagination:
+            type: object
+            properties:
+                totalCount:
+                    type: integer
+                    description: Total number of items
+                    format: int32
+                perPage:
+                    type: integer
+                    description: Number of items per page
+                    format: int32
+                currentPage:
+                    type: integer
+                    description: Current page number
+                    format: int32
+                totalPages:
+                    type: integer
+                    description: Total number of pages
+                    format: int32
+            description: Pagination ： Just for pagination by page
+tags:
+    - name: Admin
+    - name: Features
+    - name: InstalledPlugin
+    - name: PluginInstallTask
+    - name: PluginInstance
+    - name: PluginManagerCredential
+    - name: PluginManagerCredentialPolicy
+    - name: PluginManagerCredentialTenantJoin
+    - name: PluginManagerInner
+    - name: PluginManagerMetrics
+    - name: PluginManagerPlugin
+    - name: PluginManagerTelemetry

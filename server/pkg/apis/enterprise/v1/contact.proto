@@ -1,0 +1,168 @@
+syntax = "proto3";
+
+package dify.enterprise.api.enterprise;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/enterprise/v1;v1";
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+import "v1/im_channel.proto";
+import "validate/validate.proto";
+
+// Contacts represent users of the whole deployment, regardless of workspace
+// membership. Every method requires an authenticated EE enterprise
+// administrator. Use the existing member APIs to change user profiles or
+// account status.
+service EnterpriseContact {
+  // Returns HUMAN_INPUT_CONTACT_NOT_FOUND for an unavailable, deleted or
+  // foreign Contact.
+  rpc GetContact(GetContactRequest) returns (GetContactResponse) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/integrations/im/contacts/{contact_id}"
+    };
+  }
+
+  // Only synchronized identities for the current Channel are searchable.
+  // Returns HUMAN_INPUT_CHANNEL_NOT_CONFIGURED without a Channel, and an empty
+  // collection before identities have been synchronized. Does not start a sync.
+  rpc ListIMIdentities(ListIMIdentitiesRequest)
+  returns (ListIMIdentitiesResponse) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/integrations/im/identities"
+    };
+  }
+
+  // Replaces both the Contact's old default and the selected identity's old
+  // Organization default, if occupied.
+  // An identical assignment preserves the binding ID; reassignment uses a new
+  // ID. If the operation fails, existing bindings remain unchanged.
+  rpc SetContactIMBinding(SetContactIMBindingRequest)
+  returns (SetContactIMBindingResponse) {
+    option (google.api.http) = {
+      put : "/v1/dashboard/api/integrations/im/contacts/{contact_id}/bindings"
+      body: "*"
+    };
+  }
+
+  // A missing default returns HUMAN_INPUT_IM_BINDING_NOT_FOUND.
+  // The Contact and synchronized identity remain available after unbinding.
+  rpc DeleteContactIMBinding(DeleteContactIMBindingRequest)
+  returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      delete: "/v1/dashboard/api/integrations/im/contacts/{contact_id}/bindings"
+    };
+  }
+}
+
+message Contact {
+  // Unchanged when the user joins or leaves individual workspaces.
+  string id    = 1;
+  string name  = 2;
+  string email = 3;
+  // Empty when no avatar is available.
+  string avatar_url = 4;
+  // Time when the user joined this Dify deployment.
+  // Unchanged when the user joins or leaves individual workspaces.
+  google.protobuf.Timestamp joined_at = 5;
+  // Empty without a default binding. Currently contains at most one item.
+  repeated ContactIMBinding im_bindings = 6;
+}
+
+// Organization default only.
+message ContactIMBinding {
+  // Changes on reassignment; an identical SetContactIMBinding preserves it.
+  string     id       = 1;
+  IMProvider provider = 2;
+}
+
+message ContactIMBindingDetail {
+  string                  id       = 1;
+  IMProvider              provider = 2;
+  ContactIMIdentityDetail identity = 3;
+}
+
+message ContactIMIdentityDetail {
+  // Internal synchronized identity ID, not provider_user_id.
+  string id               = 1;
+  string provider_user_id = 2;
+
+  // empty display_name means diplay_name is not retrived from IM provider
+  string display_name = 3;
+  // empty email means email is not retrived from IM provider
+  string email = 4;
+}
+
+message ContactSummary {
+  string id    = 1;
+  string name  = 2;
+  string email = 3;
+  // Empty when no avatar is available.
+  string avatar_url = 4;
+  // Contact creation time; this is not the deployment joining time.
+  google.protobuf.Timestamp created_at = 5;
+}
+
+enum IMIdentityBindingStatus {
+  IM_IDENTITY_BINDING_STATUS_UNSPECIFIED = 0;
+  IM_IDENTITY_BINDING_STATUS_UNBOUND     = 1;
+  IM_IDENTITY_BINDING_STATUS_BOUND       = 2;
+}
+
+message IMIdentity {
+  // Use this identifier when setting a binding; provider_user_id is not
+  // accepted.
+  string     id               = 1;
+  IMProvider provider         = 2;
+  string     provider_user_id = 3;
+  // empty display_name means diplay_name is not retrived from IM provider
+  string display_name = 4;
+    // empty display_name means diplay_name is not retrived from IM provider
+  string email = 5;
+  // Organization default binding only.
+  IMIdentityBindingStatus binding_status = 6;
+}
+
+message GetContactRequest {
+  // Use the Contact ID from ListMembersReply.im_contacts_by_account_id.
+  string contact_id = 1 [(validate.rules).string.min_len = 1];
+}
+
+message GetContactResponse {
+  Contact contact = 1;
+  // Identity details are returned only by the detail read, not by binding PUT.
+  repeated ContactIMBindingDetail im_binding_details = 2;
+}
+
+message ListIMIdentitiesRequest {
+  // Matches provider user ID, display name or email.
+  string keyword = 1;
+  // Zero selects page 1.
+  int32 page = 2 [(validate.rules).int32.gte = 0];
+  // Zero selects 20 entries.
+  int32 limit = 3 [(validate.rules).int32 = { gte: 0, lte: 100 }];
+}
+
+// Page and limit contain the effective values after defaulting.
+// A page beyond the end is empty; total still counts all matching identities.
+message ListIMIdentitiesResponse {
+  repeated IMIdentity data  = 1;
+  int32               page  = 2;
+  int32               limit = 3;
+  int32               total = 4;
+}
+
+message SetContactIMBindingRequest {
+  string contact_id = 1 [(validate.rules).string.min_len = 1];
+  // Must identify an existing synchronized identity in the current Channel.
+  string identity_id = 2 [(validate.rules).string.min_len = 1];
+}
+
+message SetContactIMBindingResponse {
+  // Contact snapshot after the assignment, including default binding summaries.
+  Contact contact = 1;
+}
+
+message DeleteContactIMBindingRequest {
+  string contact_id = 1 [(validate.rules).string.min_len = 1];
+}

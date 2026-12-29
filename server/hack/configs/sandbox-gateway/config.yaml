@@ -1,0 +1,110 @@
+server:
+  http:
+    addr: ${SERVICE_HOST:0.0.0.0}
+    port: ${SERVICE_PORT:8090}
+    timeout: ${SERVER_TIMEOUT:800s}
+  sandbox_gateway:
+    namespace: ${SANDBOX_NAMESPACE:default}
+    default_template: ${SANDBOX_DEFAULT_TEMPLATE:dify-sandbox}
+    warm_pool_name: ${SANDBOX_WARM_POOL_NAME:}
+    inner_api_secret_key: ${SANDBOX_INNER_API_SECRET_KEY:}
+    sandbox_ready_timeout: ${SANDBOX_READY_TIMEOUT:180s}
+    # Legacy 0s sentinel selects the gateway default (6m, or 15m with cold storage enabled).
+    inactive_ttl: ${SANDBOX_INACTIVE_TTL:0s}
+    reap_interval: ${SANDBOX_REAP_INTERVAL:30s}
+    provision:
+      # Legacy 0s sentinel selects the gateway default (30m, or 2h with cold storage enabled).
+      sandbox_ttl: ${SANDBOX_TTL:0s}
+      # Optional continuous hot Claim lifetime cap (unset = unlimited).
+      # Loaded via os.LookupEnv from SANDBOX_MAX_HOT_LIFETIME (must be > 0s when set).
+    runtime:
+      port: ${SANDBOX_RUNTIME_PORT:5004}
+      auth_token: ${SANDBOX_RUNTIME_AUTH_TOKEN:}
+    workspace_cold:
+      # Archiving behavior fields (backend-agnostic) can be overridden via
+      # os.LookupEnv (unset => YAML/default; invalid => startup fail-fast):
+      #   SANDBOX_WORKSPACE_COLD_ENABLED
+      #   SANDBOX_WORKSPACE_COLD_FAILURE_POLICY (RETAIN | DELETE)
+      #   SANDBOX_WORKSPACE_COLD_MAX_SIZE_BYTES
+      #   SANDBOX_WORKSPACE_COLD_TIMEOUT
+      #   SANDBOX_WORKSPACE_COLD_MAX_CONCURRENT
+      #   SANDBOX_WORKSPACE_COLD_RETENTION_TTL (unset => falls back to effective provision.sandbox_ttl)
+      #   SANDBOX_WORKSPACE_COLD_ORPHAN_SWEEP_INTERVAL
+      # Note: google.protobuf.Duration in YAML requires seconds format (180s, 1800s).
+      enabled: false
+      failure_policy: RETAIN
+      max_size_bytes: 1073741824
+      timeout: 180s
+      max_concurrent: 4
+      orphan_sweep_interval: 1800s
+      # Canonical object-storage cold archive backend.
+      # When storage is omitted, it falls back to home_snapshot.storage.
+      # Keep the storage and prefix available to all replicas during rollout/rollback.
+      # Overridable via os.LookupEnv: SANDBOX_WORKSPACE_COLD_OSS_KEY_PREFIX
+      oss:
+        key_prefix: workspace-cold/
+    home_snapshot:
+      enabled: ${SANDBOX_HOME_SNAPSHOT_ENABLED:true}
+      key_prefix: ${SANDBOX_HOME_SNAPSHOT_KEY_PREFIX:home-snapshots/}
+      max_size_bytes: ${SANDBOX_HOME_SNAPSHOT_MAX_SIZE_BYTES:67108864}
+      max_concurrent: ${SANDBOX_HOME_SNAPSHOT_MAX_CONCURRENT:4}
+      snapshot_timeout: ${SANDBOX_HOME_SNAPSHOT_TIMEOUT:30s}
+      storage:
+        type: ${STORAGE_TYPE:}
+        bucket: ${STORAGE_BUCKET_NAME:}
+        s3:
+          endpoint: ${S3_ENDPOINT:}
+          region: ${S3_REGION:}
+          access_key: ${S3_ACCESS_KEY:}
+          secret_key: ${S3_SECRET_KEY:}
+          use_path_style: ${S3_USE_PATH_STYLE:false}
+          use_aws: ${USE_AWS_S3:false}
+          use_iam_role: ${S3_USE_AWS_MANAGED_IAM:false}
+        azure_blob:
+          connection_string: ${AZURE_BLOB_STORAGE_CONNECTION_STRING:}
+          use_managed_identity: ${AZURE_BLOB_STORAGE_USE_MANAGED_IDENTITY:false}
+          service_url: ${AZURE_BLOB_ACCOUNT_URL:}
+        gcs:
+          credentials_b64: ${GOOGLE_STORAGE_SERVICE_ACCOUNT_JSON_BASE64:}
+        aliyun_oss:
+          region: ${ALIYUN_OSS_REGION:}
+          endpoint: ${ALIYUN_OSS_ENDPOINT:}
+          access_key: ${ALIYUN_OSS_ACCESS_KEY:}
+          secret_key: ${ALIYUN_OSS_SECRET_KEY:}
+          auth_version: ${ALIYUN_OSS_AUTH_VERSION:}
+          path: ${ALIYUN_OSS_PATH:}
+        tencent_cos:
+          region: ${TENCENT_COS_REGION:}
+          secret_id: ${TENCENT_COS_SECRET_ID:}
+          secret_key: ${TENCENT_COS_SECRET_KEY:}
+        huawei_obs:
+          access_key: ${HUAWEI_OBS_ACCESS_KEY:}
+          secret_key: ${HUAWEI_OBS_SECRET_KEY:}
+          server: ${HUAWEI_OBS_SERVER:}
+          path_style: ${HUAWEI_OBS_PATH_STYLE:false}
+        volcengine_tos:
+          region: ${VOLCENGINE_TOS_REGION:}
+          endpoint: ${VOLCENGINE_TOS_ENDPOINT:}
+          access_key: ${VOLCENGINE_TOS_ACCESS_KEY:}
+          secret_key: ${VOLCENGINE_TOS_SECRET_KEY:}
+  data:
+    redis:
+      mode: ${REDIS_MODE:standalone}
+      standalone:
+        addr: ${REDIS_HOST:localhost}
+        port: ${REDIS_PORT:6379}
+      sentinel:
+        addrs: ${REDIS_SENTINEL_ADDRS:}
+        service_name: ${REDIS_SENTINEL_SERVICE_NAME:}
+        sentinel_username: ${REDIS_SENTINEL_USERNAME:}
+        sentinel_password: ${REDIS_SENTINEL_PASSWORD:}
+      common:
+        username: ${REDIS_USERNAME:}
+        password: ${REDIS_PASSWORD:difyai123456}
+        db: ${REDIS_DB:0}
+        use_ssl: ${REDIS_USE_SSL:false}
+        read_timeout: ${REDIS_READ_TIMEOUT:1s}
+        write_timeout: ${REDIS_WRITE_TIMEOUT:1s}
+        dial_timeout: ${REDIS_DIAL_TIMEOUT:10s}
+        max_retries: ${REDIS_MAX_RETRIES:3}
+        use_azure_managed_identity: ${REDIS_USE_AZURE_MANAGED_IDENTITY:false}

@@ -1,0 +1,32 @@
+FROM dhi.io/python:3-debian13-dev
+
+# Bring in the standalone uv/uvx binaries so plugin builds can run `uv sync`
+# without needing network access to ghcr.io at plugin-image build time.
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/
+
+RUN apt update && apt install -y --no-install-recommends \
+    init-system-helpers \
+    ffmpeg \
+    build-essential \
+    passwd \
+    pkg-config \
+    cmake \
+    libcairo2-dev \
+    libgirepository1.0-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Pre-compile Python standard library while still root to avoid permission issues
+# Handle both standard path (/usr/local/lib) and DHI path (/opt/python/lib)
+RUN python -m compileall -q /usr/local/lib/python*/ /opt/python/lib/python*/ 2>/dev/null || true
+
+# Create non-root user and group
+RUN groupadd -r appuser --gid=1001 && \
+    useradd -r -g appuser --uid=1001 --home-dir=/app --shell=/bin/bash appuser
+
+# Create working directory with proper ownership
+RUN mkdir -p /app && chown -R appuser:appuser /app
+
+WORKDIR /app
+
+# Switch to non-root user
+USER appuser

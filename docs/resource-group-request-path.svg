@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2742.2549999999997 712.2" width="2742.2549999999997" height="712.2" style="--bg:#1c1a19;--fg:#CECDC3;--line:#343331;--accent:#DA702C;--muted:#807e79;--surface:#1C1B1A;--border:#343331">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM%20Plex%20Sans%2C%20sans-serif:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'IBM Plex Sans, sans-serif', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<g class="subgraph" data-id="Gateway" data-label="Gateway">
+  <rect x="1918.6699999999998" y="300.21083333333337" width="336.26399999999995" height="130.7" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1918.6699999999998" y="300.21083333333337" width="336.26399999999995" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1930.6699999999998" y="314.21083333333337" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Gateway</text>
+</g>
+<g class="subgraph" data-id="Enterprise_Service" data-label="Enterprise_Service">
+  <rect x="626.904" y="142.26666666666665" width="926.4179999999999" height="411.3416666666667" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="626.904" y="142.26666666666665" width="926.4179999999999" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="638.904" y="156.26666666666665" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Enterprise_Service</text>
+</g>
+<g class="subgraph" data-id="Redis_Identity" data-label="Redis_Identity">
+  <rect x="179.815" y="94.30000000000001" width="259.941" height="113.80000000000001" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="179.815" y="94.30000000000001" width="259.941" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="191.815" y="108.30000000000001" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Redis_Identity</text>
+</g>
+<g class="subgraph" data-id="Redis_AppMembership" data-label="Redis_AppMembership">
+  <rect x="73.94200000000001" y="236.10000000000002" width="322.926" height="113.80000000000001" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="73.94200000000001" y="236.10000000000002" width="322.926" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="85.94200000000001" y="250.10000000000002" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Redis_AppMembership</text>
+</g>
+<g class="subgraph" data-id="Redis_GroupState" data-label="Redis_GroupState">
+  <rect x="1767.794" y="495.1041666666667" width="408.8819999999999" height="130.7" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1767.794" y="495.1041666666667" width="408.8819999999999" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1779.794" y="509.1041666666667" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Redis_GroupState</text>
+</g>
+<g class="subgraph" data-id="Redis_Runtime" data-label="Redis_Runtime">
+  <rect x="2308.9339999999997" y="271.50416666666666" width="393.3209999999999" height="195.60000000000002" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="2308.9339999999997" y="271.50416666666666" width="393.3209999999999" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="2320.9339999999997" y="285.50416666666666" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Redis_Runtime</text>
+</g>
+<g class="subgraph" data-id="Enterprise_DB" data-label="Enterprise_DB">
+  <rect x="40" y="377.90000000000003" width="368.868" height="294.3" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="40" y="377.90000000000003" width="368.868" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="52" y="391.90000000000003" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Enterprise_DB</text>
+</g>
+<polyline class="edge" data-from="D4" data-to="E1a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="app_id" points="380.6415,448.8 426.868,448.80000000000007 426.868,245.10000000000002 608.904,245.10000000000002 608.904,222.13333333333333 646.9795,222.13333333333333" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="R4" data-to="E1a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="cached app_id" points="423.756,165.20000000000002 608.904,165.19999999999993 608.904,204.19999999999993 646.9795,204.19999999999993" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E1a" data-to="R4" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="fill identity cache" points="936.4235,204.2 1876.6699999999998,204.2 1876.6699999999998,84.30000000000001 161.815,84.30000000000001 161.815,165.2 195.815,165.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D1" data-to="E1b" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="memberships" points="405.09450000000004,539.0500000000001 584.904,539.0500000000001 584.904,303.93333333333334 646.9795,303.93333333333334" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="R1" data-to="E1b" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="cached memberships" points="380.868,307 438.868,307 438.868,316 572.904,316 572.904,286 646.9795,286" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E1b" data-to="R1" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="fill app-membership cache" points="937.9055,286 1888.6699999999998,286 1888.6699999999998,51 55.94200000000001,51 55.94200000000001,307 89.94200000000001,307" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D2" data-to="E1c" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="group states" points="392.868,629.3000000000001 504.448,629.3000000000001 504.448,609.825 596.904,609.825 596.904,501.7416666666667 682.5475,501.7416666666667" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="R2" data-to="E1c" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="cached group states" points="2160.676,574.4541666666668 2194.676,574.4541666666667 2194.676,644.8041666666668 608.904,644.8041666666668 608.904,519.6750000000001 682.5474999999999,519.6750000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E1c" data-to="R2" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="fill group-state cache" points="894.1865,519.675 945.8299999999999,519.675 945.8299999999999,527.3583333333333 1595.3220000000001,527.3583333333333 1595.3220000000001,574.4541666666667 1783.794,574.4541666666667" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E1d" data-to="R3a" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="RPM admit / tracking markers" points="929.7544999999999,360.62666666666667 945.8299999999999,360.62666666666667 945.8299999999999,337.725 1900.6699999999998,337.725 1900.6699999999998,261.91083333333336 2290.9339999999997,261.91083333333336 2290.9339999999997,342.40416666666664 2324.9339999999997,342.4041666666667" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E1d" data-to="R3b" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="concurrency admit / tracking markers" points="929.7544999999999,392.9066666666667 957.8299999999999,392.9066666666667 957.8299999999999,514.3583333333333 1749.794,514.3583333333333 1749.794,470.87 2290.9339999999997,470.87 2290.9339999999997,424.20416666666665 2324.9339999999997,424.20416666666665" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E1" data-to="G1" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="resolved groups + block decision + admission handle" points="1537.322,422.09000000000003 1595.322,422.09000000000003 1595.322,379.5608333333334 1934.6699999999998,379.56083333333333" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E1a" data-to="E1" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="resolved app_id" points="936.4235,222.13333333333333 993.8299999999999,222.13333333333333 993.8299999999999,426.7166666666667 1192.612,426.7166666666667 1192.612,422.09000000000003 1228.612,422.09000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E1b" data-to="E1" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="membership-aware group refs" points="937.9055,303.93333333333334 969.8299999999999,303.93333333333334 969.8299999999999,460.01666666666665 1192.612,460.01666666666665 1192.612,433.87333333333333 1228.612,433.87333333333333" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E1c" data-to="E1" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="group states" points="894.1865,501.7416666666667 969.8299999999999,501.7416666666667 969.8299999999999,493.31666666666666 1204.612,493.31666666666666 1204.612,445.6566666666667 1228.612,445.6566666666667" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E1" data-to="E1d" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="deduped per-group admission input" points="1228.612,398.52333333333337 1204.612,398.52333333333337 1204.612,360.1166666666667 981.8299999999999,360.1166666666667 981.8299999999999,371.38666666666666 929.7544999999999,371.38666666666666" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E1d" data-to="E1" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="admit result + admission handle" points="929.7544999999999,382.14666666666665 981.8299999999999,382.14666666666665 981.8299999999999,393.4166666666667 1192.612,393.4166666666667 1192.612,410.3066666666667 1228.612,410.3066666666667" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="D4" data-to="E1a" data-label="app_id">
+  <rect x="527.178" y="229.10000000000002" width="49.726000000000006" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="552.041" y="244.25000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">app_id</text>
+</g>
+<g class="edge-label" data-from="R4" data-to="E1a" data-label="cached app_id">
+  <rect x="489.7559999999999" y="149.2" width="87.14800000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="533.3299999999999" y="164.35" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">cached app_id</text>
+</g>
+<g class="edge-label" data-from="E1a" data-to="R4" data-label="fill identity cache">
+  <rect x="1774.9879999999998" y="68.30000000000001" width="93.68200000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1821.8289999999997" y="83.45000000000002" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">fill identity cache</text>
+</g>
+<g class="edge-label" data-from="D1" data-to="E1b" data-label="memberships">
+  <rect x="496.28999999999996" y="523.0500000000001" width="80.614" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="536.597" y="538.2" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">memberships</text>
+</g>
+<g class="edge-label" data-from="R1" data-to="E1b" data-label="cached memberships">
+  <rect x="446.86799999999994" y="300" width="118.036" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="505.88599999999997" y="315.15" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">cached memberships</text>
+</g>
+<g class="edge-label" data-from="E1b" data-to="R1" data-label="fill app-membership cache">
+  <rect x="1742.4379999999999" y="35" width="138.23200000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1811.5539999999999" y="50.15" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">fill app-membership cache</text>
+</g>
+<g class="edge-label" data-from="D2" data-to="E1c" data-label="group states">
+  <rect x="512.448" y="593.825" width="76.456" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="550.6759999999999" y="608.975" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">group states</text>
+</g>
+<g class="edge-label" data-from="R2" data-to="E1c" data-label="cached group states">
+  <rect x="1603.9160000000002" y="628.8041666666668" width="113.87800000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1660.8550000000002" y="643.9541666666668" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">cached group states</text>
+</g>
+<g class="edge-label" data-from="E1c" data-to="R2" data-label="fill group-state cache">
+  <rect x="1603.3220000000001" y="558.4541666666667" width="114.47200000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1660.5580000000002" y="573.6041666666666" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">fill group-state cache</text>
+</g>
+<g class="edge-label" data-from="E1d" data-to="R3a" data-label="RPM admit / tracking markers">
+  <rect x="2104.6639999999998" y="245.91083333333333" width="154.27000000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="2181.799" y="261.06083333333333" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">RPM admit / tracking markers</text>
+</g>
+<g class="edge-label" data-from="E1d" data-to="R3b" data-label="concurrency admit / tracking markers">
+  <rect x="2064.866" y="454.87" width="194.068" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="2161.9" y="470.02" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">concurrency admit / tracking markers</text>
+</g>
+<g class="edge-label" data-from="E1" data-to="G1" data-label="resolved groups + block decision + admission handle">
+  <rect x="1603.322" y="363.5608333333334" width="265.34799999999996" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1735.9959999999999" y="378.71083333333337" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">resolved groups + block decision + admission handle</text>
+</g>
+<g class="edge-label" data-from="E1a" data-to="E1" data-label="resolved app_id">
+  <rect x="1046.083" y="410.7166666666667" width="94.27600000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1093.221" y="425.8666666666667" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">resolved app_id</text>
+</g>
+<g class="edge-label" data-from="E1b" data-to="E1" data-label="membership-aware group refs">
+  <rect x="1014.0070000000001" y="444.01666666666665" width="158.428" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1093.221" y="459.16666666666663" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">membership-aware group refs</text>
+</g>
+<g class="edge-label" data-from="E1c" data-to="E1" data-label="group states">
+  <rect x="1054.993" y="477.31666666666666" width="76.456" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1093.221" y="492.46666666666664" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">group states</text>
+</g>
+<g class="edge-label" data-from="E1" data-to="E1d" data-label="deduped per-group admission input">
+  <rect x="1001.83" y="344.1166666666667" width="182.78199999999998" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1093.221" y="359.26666666666665" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">deduped per-group admission input</text>
+</g>
+<g class="edge-label" data-from="E1d" data-to="E1" data-label="admit result + admission handle">
+  <rect x="1012.522" y="377.41666666666674" width="161.398" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1093.221" y="392.5666666666667" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">admit result + admission handle</text>
+</g>
+<g class="node" data-id="G1" data-label="Gateway resource-group middleware
+State: request identity, resolved groups,
+blocked flag, admission handle in request flow" data-shape="rectangle">
+  <rect x="1934.6699999999998" y="344.21083333333337" width="304.26399999999995" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="2086.8019999999997" y="379.5608333333334" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="2086.8019999999997" dy="-12.350000000000001">Gateway resource-group middleware</tspan><tspan x="2086.8019999999997" dy="16.900000000000002">State: request identity, resolved groups,</tspan><tspan x="2086.8019999999997" dy="16.900000000000002">blocked flag, admission handle in request flow</tspan></text>
+</g>
+<g class="node" data-id="E1" data-label="InnerResolve orchestrator
+State: assembled response, blocked decision,
+block reason/group, admission handle" data-shape="rectangle">
+  <rect x="1228.612" y="386.74" width="308.7099999999999" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1382.967" y="422.09000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="1382.967" dy="-12.350000000000001">InnerResolve orchestrator</tspan><tspan x="1382.967" dy="16.900000000000002">State: assembled response, blocked decision,</tspan><tspan x="1382.967" dy="16.900000000000002">block reason/group, admission handle</tspan></text>
+</g>
+<g class="node" data-id="E1a" data-label="Identity resolver
+State: token/app_code -&gt; app_id resolution" data-shape="rectangle">
+  <rect x="646.9795" y="186.26666666666665" width="289.44399999999996" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="791.7015" y="213.16666666666666" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="791.7015" dy="-3.9000000000000012">Identity resolver</tspan><tspan x="791.7015" dy="16.900000000000002">State: token/app_code -&gt; app_id resolution</tspan></text>
+</g>
+<g class="node" data-id="E1b" data-label="&quot;Membership resolver
+State: app_id -&gt; [{membership_id, group_id}" data-shape="rectangle">
+  <rect x="646.9795" y="268.06666666666666" width="290.926" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="792.4425" y="294.96666666666664" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="792.4425" dy="-3.9000000000000012">&quot;Membership resolver</tspan><tspan x="792.4425" dy="16.900000000000002">State: app_id -&gt; [{membership_id, group_id}</tspan></text>
+</g>
+<g class="node" data-id="E1c" data-label="Group-state resolver
+State: group_id -&gt; group state" data-shape="rectangle">
+  <rect x="682.5475" y="483.80833333333334" width="211.639" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="788.367" y="510.7083333333333" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="788.367" dy="-3.9000000000000012">Group-state resolver</tspan><tspan x="788.367" dy="16.900000000000002">State: group_id -&gt; group state</tspan></text>
+</g>
+<g class="node" data-id="E1d" data-label="Runtime admit module
+State: deduped per-group admission input" data-shape="rectangle">
+  <rect x="646.9795" y="349.8666666666667" width="282.77499999999986" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="788.367" y="376.76666666666665" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="788.367" dy="-3.9000000000000012">Runtime admit module</tspan><tspan x="788.367" dy="16.900000000000002">State: deduped per-group admission input</tspan></text>
+</g>
+<g class="node" data-id="R4" data-label="Identity cache
+State: token/app_code -&gt; app_id" data-shape="rectangle">
+  <rect x="195.815" y="138.3" width="227.94099999999997" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="309.78549999999996" y="165.20000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="309.78549999999996" dy="-3.9000000000000012">Identity cache</tspan><tspan x="309.78549999999996" dy="16.900000000000002">State: token/app_code -&gt; app_id</tspan></text>
+</g>
+<g class="node" data-id="R1" data-label="&quot;App-membership cache
+State: app_id -&gt; [{membership_id, group_id}" data-shape="rectangle">
+  <rect x="89.94200000000001" y="280.1" width="290.926" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="235.405" y="307" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="235.405" dy="-3.9000000000000012">&quot;App-membership cache</tspan><tspan x="235.405" dy="16.900000000000002">State: app_id -&gt; [{membership_id, group_id}</tspan></text>
+</g>
+<g class="node" data-id="R2" data-label="Group-state cache
+State: group_id -&gt; {enabled, limits, actions,
+rpm_reached, concurrency_reached, token_reached, ...}" data-shape="rectangle">
+  <rect x="1783.794" y="539.1041666666667" width="376.8819999999999" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1972.2350000000001" y="574.4541666666668" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="1972.2350000000001" dy="-12.350000000000001">Group-state cache</tspan><tspan x="1972.2350000000001" dy="16.900000000000002">State: group_id -&gt; {enabled, limits, actions,</tspan><tspan x="1972.2350000000001" dy="16.900000000000002">rpm_reached, concurrency_reached, token_reached, ...}</tspan></text>
+</g>
+<g class="node" data-id="R3a" data-label="RPM runtime keys
+State: 1-second buckets per group over the latest minute" data-shape="rectangle">
+  <rect x="2324.9339999999997" y="315.50416666666666" width="361.3209999999999" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="2505.5944999999997" y="342.40416666666664" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="2505.5944999999997" dy="-3.9000000000000012">RPM runtime keys</tspan><tspan x="2505.5944999999997" dy="16.900000000000002">State: 1-second buckets per group over the latest minute</tspan></text>
+</g>
+<g class="node" data-id="R3b" data-label="Concurrency runtime keys
+State: per-group in-flight request markers" data-shape="rectangle">
+  <rect x="2324.9339999999997" y="397.3041666666667" width="280.552" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="2465.2099999999996" y="424.20416666666665" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="2465.2099999999996" dy="-3.9000000000000012">Concurrency runtime keys</tspan><tspan x="2465.2099999999996" dy="16.900000000000002">State: per-group in-flight request markers</tspan></text>
+</g>
+<g class="node" data-id="D1" data-label="resource_group_apps
+State: membership rows
+id=membership_id, group_id, app_id" data-shape="rectangle">
+  <rect x="152.70050000000003" y="503.70000000000005" width="252.39399999999998" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="278.89750000000004" y="539.0500000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="278.89750000000004" dy="-12.350000000000001">resource_group_apps</tspan><tspan x="278.89750000000004" dy="16.900000000000002">State: membership rows</tspan><tspan x="278.89750000000004" dy="16.900000000000002">id=membership_id, group_id, app_id</tspan></text>
+</g>
+<g class="node" data-id="D2" data-label="resource_groups
+State: group config + persisted reached timestamps" data-shape="rectangle">
+  <rect x="56" y="602.4000000000001" width="336.868" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="224.434" y="629.3000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="224.434" dy="-3.9000000000000012">resource_groups</tspan><tspan x="224.434" dy="16.900000000000002">State: group config + persisted reached timestamps</tspan></text>
+</g>
+<g class="node" data-id="D4" data-label="Dify identity source
+State: token/app_code -&gt; app_id" data-shape="rectangle">
+  <rect x="152.70050000000003" y="421.90000000000003" width="227.94099999999997" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="266.67100000000005" y="448.8" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="266.67100000000005" dy="-3.9000000000000012">Dify identity source</tspan><tspan x="266.67100000000005" dy="16.900000000000002">State: token/app_code -&gt; app_id</tspan></text>
+</g>
+</svg>

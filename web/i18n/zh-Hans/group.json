@@ -1,0 +1,13 @@
+{
+  "manageButton": "分组管理",
+  "manageDialog.title": "分组管理",
+  "manageDialog.description": "管理您的分组",
+  "manageDialog.modifyTip": "更新成功",
+  "manageDialog.createTip": "创建成功",
+  "manageDialog.memberNotEmpty": "分组下有成员，无法删除",
+  "deleteDialog.title": "删除分组",
+  "deleteDialog.description": "您确定要删除此分组吗？",
+  "deleteDialog.inputDelete": "输入[DELETE]确认删除",
+  "deleteDialog.deleteTip": "删除成功",
+  "joinedGroup": "已加入的分组"
+}

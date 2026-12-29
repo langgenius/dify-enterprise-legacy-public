@@ -1,0 +1,87 @@
+name: plugin-build-base
+
+on:
+  workflow_dispatch:
+    inputs:
+      push_to_dockerhub:
+        description: 'Push to Docker Hub'
+        required: false
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+      push_to_coding:
+        description: 'Push to Coding Artifacts'
+        required: false
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+
+jobs:
+  plugin-build-base:
+    strategy:
+      fail-fast: false
+      matrix:
+        dockerfile: ["Dockerfile-python-3.12", "Dockerfile-python-3.13", "Dockerfile-python-3.14"]
+    runs-on: depot-ubuntu-24.04-4
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Set up Depot CLI
+        uses: depot/setup-action@v1
+
+      - name: Resolve image tags
+        id: tags
+        run: |
+          tn="${{ matrix.dockerfile }}"
+          tn="${tn#Dockerfile-}"
+          tn="${tn/-/:}"
+          tags_file="$RUNNER_TEMP/tags.txt"
+          : > "$tags_file"
+          if [ "${{ inputs.push_to_dockerhub }}" = "true" ]; then
+            printf 'docker.io/langgenius/plugin-build-base-%s-secure\n' "$tn" >> "$tags_file"
+          fi
+          if [ "${{ inputs.push_to_coding }}" = "true" ]; then
+            printf 'g-hsod9681-docker.pkg.coding.net/dify-artifact/dify/plugin-build-base-%s-secure\n' "$tn" >> "$tags_file"
+          fi
+          {
+            echo 'tags<<EOF'
+            cat "$tags_file"
+            echo EOF
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Login to Docker Hardened Images
+        uses: docker/login-action@v3
+        with:
+          registry: dhi.io
+          username: ${{ secrets.DOCKERHUB_USER }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Login docker hub
+        if: inputs.push_to_dockerhub == 'true'
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USER }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Login to Coding artifacts repo
+        if: inputs.push_to_coding == 'true'
+        uses: docker/login-action@v3
+        with:
+          registry: g-hsod9681-docker.pkg.coding.net
+          username: dify-1720173981126
+          password: ${{ secrets.CODING_LANGGENIUS_AI_SECRET }}
+      - name: Build and push plugin build base images
+        if: inputs.push_to_dockerhub == 'true' || inputs.push_to_coding == 'true'
+        uses: depot/build-push-action@v1
+        with:
+          project: ${{ vars.DEPOT_PROJECT_ID }}
+          context: ./server
+          file: ./server/hack/dockerfiles/plugin-build-base/${{ matrix.dockerfile }}
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.tags.outputs.tags }}

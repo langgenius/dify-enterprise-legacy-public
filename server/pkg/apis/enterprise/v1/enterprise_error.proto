@@ -1,0 +1,172 @@
+syntax = "proto3";
+
+package dify.enterprise.api.enterprise;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/enterprise/v1;v1";
+
+import "errors/errors.proto";
+
+enum ErrorReason {
+  option (errors.default_code) = 500;
+  UNKNOWN = 0 [(errors.code) = 500];
+  INTERNAL = 1 [(errors.code) = 500];
+
+  // system error 10xxxx
+  DATABASE = 100001 [(errors.code) = 500];
+
+  // common parameter errors 1001xx
+  INVALID_REQUEST_PARAMETER = 100101 [(errors.code) = 400];
+  MISSING_REQUIRED_PARAMETER = 100102 [(errors.code) = 400];
+  INVALID_INTERFACE_LANGUAGE = 100103 [(errors.code) = 400];
+  INVALID_TIMEZONE = 100104 [(errors.code) = 400];
+
+  // authorization and authentication errors 1002xx
+  PASSWORD_INCORRECT = 100201 [(errors.code) = 401];
+  PASSWORD_CONFIRMATION_MISMATCH = 100202 [(errors.code) = 400];
+  INVALID_TOKEN = 100203 [(errors.code) = 401];
+  GENERATE_TOKEN_FAILED = 100204 [(errors.code) = 500];
+  LOGIN_FAILED = 100205 [(errors.code) = 401];
+  REGISTER_FAILED = 100206 [(errors.code) = 400];
+  INVALID_PASSWORD = 100207 [(errors.code) = 400];
+  PASSWORD_TOO_WEAK = 100208 [(errors.code) = 400];
+  EMAIL_OR_PASSWORD_INCORRECT = 100209 [(errors.code) = 401];
+  PASSWORD_POLICY_VIOLATION = 100210 [(errors.code) = 400];
+
+  // password validation specific errors 1002xx
+  PASSWORD_VALIDATION_TOO_SHORT = 100211 [(errors.code) = 400];
+  PASSWORD_VALIDATION_MISSING_DIGIT = 100212 [(errors.code) = 400];
+  PASSWORD_VALIDATION_MISSING_LOWER = 100213 [(errors.code) = 400];
+  PASSWORD_VALIDATION_MISSING_UPPER = 100214 [(errors.code) = 400];
+  PASSWORD_VALIDATION_MISSING_SPECIAL = 100215 [(errors.code) = 400];
+  PASSWORD_VALIDATION_TOO_MANY_REPEATED = 100216 [(errors.code) = 400];
+  PASSWORD_VALIDATION_SEQUENTIAL = 100217 [(errors.code) = 400];
+  PASSWORD_VALIDATION_SAME_AS_LAST = 100218 [(errors.code) = 400];
+  PASSWORD_VALIDATION_WEAK_STRENGTH = 100219 [(errors.code) = 400];
+  EMAIL_PASSWORD_LOGIN_DISABLED = 100220 [(errors.code) = 403];
+
+  // encode/decode errors 1003xx
+  ENCODE_FAILED = 100301 [(errors.code) = 500];
+  DECODE_FAILED = 100302 [(errors.code) = 500];
+  INVALID_UUID = 100303 [(errors.code) = 500];
+  INVALID_JSON = 100304 [(errors.code) = 500];
+
+  INVALID_ARGUMENT = 100401 [(errors.code) = 400];
+
+  // enterprise errors 21xxxx
+  // user errors 2100xx
+  USER_NOT_FOUND = 210001 [(errors.code) = 404];
+  USER_EMAIL_NOT_FOUND = 210002 [(errors.code) = 404];
+  USER_BANNED = 210003 [(errors.code) = 403];
+  USER_EXISTS = 210004 [(errors.code) = 409];
+  CREATE_USER_FAILED = 210005 [(errors.code) = 500];
+  USER_UNAUTHENTICATED = 210006 [(errors.code) = 401];
+  USER_RATE_LIMIT_EXCEEDED = 210007 [(errors.code) = 429];
+
+  // workspace errors 2101xx
+  WORKSPACE_NOT_FOUND = 210101 [(errors.code) = 404];
+  WORKSPACE_ALREADY_EXISTS = 210102 [(errors.code) = 409];
+  INVALID_WORKSPACE_STATUS = 210103 [(errors.code) = 400];
+  CANNOT_MODIFY_DEFAULT_WORKSPACE = 210104 [(errors.code) = 400];
+  CANNOT_SET_ARCHIVED_AS_DEFAULT = 210105 [(errors.code) = 400];
+
+  // member errors 2102xx
+  MEMBER_NOT_FOUND = 210201 [(errors.code) = 404];
+  MEMBER_ALREADY_EXISTS = 210202 [(errors.code) = 409];
+  MEMBER_EMAIL_ALREADY_EXISTS = 210203 [(errors.code) = 409];
+  INVALID_MEMBER_STATUS = 210204 [(errors.code) = 400];
+  INVALID_WORKSPACE_MEMBER_ROLE = 210205 [(errors.code) = 400];
+  MEMBER_BANNED = 210206 [(errors.code) = 403];
+  EMAIL_NOT_EXISTS = 210207 [(errors.code) = 404];
+  EMAIL_ALREADY_EXISTS = 210208 [(errors.code) = 409];
+  WORKSPACE_MEMBER_NOT_FOUND = 210209 [(errors.code) = 404];
+  MEMBER_IS_OWNER = 210110 [(errors.code) = 400];
+  WORKSPACE_ALREADY_HAS_OWNER = 210111 [(errors.code) = 400];
+  CANNOT_DELETE_WORKSPACE_OWNER = 210210 [(errors.code) = 400];
+  WORKSPACE_OWNER_TRANSFER_REQUIRED = 210211 [(errors.code) = 400];
+  WORKSPACE_OWNER_TRANSFER_INVALID = 210212 [(errors.code) = 400];
+  WORKSPACE_OWNER_TRANSFER_SAME_MEMBER = 210213 [(errors.code) = 400];
+  WORKSPACE_OWNER_TRANSFER_FROM_NOT_OWNER = 210214 [(errors.code) = 400];
+  WORKSPACE_OWNER_TRANSFER_TARGET_NOT_FOUND = 210215 [(errors.code) = 404];
+  WORKSPACE_OWNER_TRANSFER_TARGET_INACTIVE = 210216 [(errors.code) = 400];
+  CANNOT_JOIN_AS_OWNER = 210217 [(errors.code) = 400];
+  WORKSPACE_NO_CURRENT_OWNER = 210218 [(errors.code) = 400];
+
+  // license errors 2103xx
+  LICENSE_NOT_FOUND = 210301 [(errors.code) = 404];
+  LICENSE_MODE_NOT_OFFLINE = 210302 [(errors.code) = 400];
+  LICENSE_MODE_NOT_ONLINE = 210303 [(errors.code) = 400];
+  LICENSE_CLUSTER_ID_CHANGED = 210304 [(errors.code) = 400];
+
+  // secretkey  2104xx
+  SECRET_KEY_NAME_EMPTY = 210401 [(errors.code) = 400];
+  SECRET_KEY_GENERATION_FAILED = 210402 [(errors.code) = 500];
+  SECRET_KEY_CREATION_FAILED = 210403 [(errors.code) = 500];
+  SECRET_KEY_DELETE_FAILED = 210404 [(errors.code) = 500];
+  SECRET_KEY_NOT_FOUND = 210405 [(errors.code) = 404];
+  SECRET_KEY_ALREADY_EXISTS = 210406 [(errors.code) = 409];
+
+  // SSO errors 2105xx
+  SSO_ACCESS_DENIED = 210501 [(errors.code) = 403];
+  SSO_UPDATE_FAILED = 210502 [(errors.code) = 500];
+  SSO_CONFIGURATION_ERROR = 210503 [(errors.code) = 400];
+  SSO_LOGIN_FAILED = 210504 [(errors.code) = 401];
+
+  // SCIM errors 2106xx
+  SCIM_TOKEN_ALREADY_EXISTS = 210601 [(errors.code) = 409];
+  SCIM_TOKEN_NOT_FOUND = 210602 [(errors.code) = 404];
+
+  // Brand errors 2107xx
+  BRANDING_IMAGE_SIZE_EXCEED = 210701 [(errors.code) = 400];
+  BRANDING_TITLE_TOO_LONG = 210702 [(errors.code) = 400];
+  BRANDING_FULL_BRANDING_INFO_REQUIRED = 210703 [(errors.code) = 400];
+
+  // MFA errors 2108xx
+  MFA_INVALID_CODE = 210801 [(errors.code) = 400];
+  MFA_INVALID_CODE_TYPE = 210802 [(errors.code) = 400];
+  MFA_ALREADY_SETUP = 210803 [(errors.code) = 409];
+  MFA_NO_BACKUP_CODE = 210804 [(errors.code) = 400];
+
+  // Mail errors 2109xx
+  MAIL_TEMPLATE_NOT_FOUND = 210901 [(errors.code) = 404];
+  MAIL_SEND_FAILED = 210902 [(errors.code) = 500];
+
+  // WebApp errors 2110xx
+  ErrInvalidSubjectType = 211001 [(errors.code) = 400];
+  ErrInvalidAccessMode = 211002 [(errors.code) = 400];
+  reserved 211003, 211004;
+
+  ErrBadOtlpEndpoint = 211101 [(errors.code) = 400];
+
+  // --------------------------------------------------------------------------
+  // HITL errors 2112xx
+
+  // The addressed ID is no longer current, absent or outside this deployment.
+  HUMAN_INPUT_CHANNEL_NOT_FOUND = 211201 [(errors.code) = 404];
+  // A current Channel is required by the operation, but none is configured.
+  HUMAN_INPUT_CHANNEL_NOT_CONFIGURED = 211202 [(errors.code) = 404];
+  // Refresh the existing Channel instead of retrying create as an upsert.
+  HUMAN_INPUT_CHANNEL_ALREADY_CONFIGURED = 211203 [(errors.code) = 409];
+  // Reload configuration before reapplying edits; never substitute a newer
+  // token.
+  HUMAN_INPUT_PROVIDER_CONFIGURATION_UPDATED = 211204 [(errors.code) = 409];
+  // Ordinary update cannot change provider namespace; use explicit replacement.
+  HUMAN_INPUT_REPLACEMENT_REQUIRED = 211205 [(errors.code) = 409];
+  // Includes unavailable Accounts; canonical existence does not imply
+  // readability.
+  HUMAN_INPUT_CONTACT_NOT_FOUND = 211206 [(errors.code) = 404];
+  // The identity is not available for binding in the current Channel.
+  HUMAN_INPUT_IM_IDENTITY_NOT_FOUND = 211207 [(errors.code) = 404];
+  // No Organization default exists for the Contact in the current Channel.
+  HUMAN_INPUT_IM_BINDING_NOT_FOUND = 211208 [(errors.code) = 404];
+  // Concurrent modification prevented atomic replacement of the default binding.
+  HUMAN_INPUT_IM_BINDING_CONFLICT = 211209 [(errors.code) = 409];
+  // A current Channel exists but has no synchronization run to read yet.
+  HUMAN_INPUT_IM_SYNC_RUN_NOT_FOUND = 211210 [(errors.code) = 404];
+  // The Channel revision changed while synchronization was being selected.
+  HUMAN_INPUT_IM_SYNC_REVISION_CHANGED = 211211 [(errors.code) = 409];
+  // A queued run may already be persisted; failure does not imply no run
+  // exists.
+  HUMAN_INPUT_IM_SYNC_DISPATCH_UNAVAILABLE = 211212 [(errors.code) = 503];
+
+  // --------------------------------------------------------------------------
+}

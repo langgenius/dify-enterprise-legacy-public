@@ -1,0 +1,245 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3078.7459999999996 777.0566666666665" width="3078.7459999999996" height="777.0566666666665" style="--bg:#1c1a19;--fg:#CECDC3;--line:#343331;--accent:#DA702C;--muted:#807e79;--surface:#1C1B1A;--border:#343331">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM%20Plex%20Sans%2C%20sans-serif:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'IBM Plex Sans, sans-serif', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<g class="subgraph" data-id="Gateway" data-label="Gateway">
+  <rect x="417.4059999999999" y="122.95166666666648" width="337.7459999999999" height="113.80000000000001" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="417.4059999999999" y="122.95166666666648" width="337.7459999999999" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="429.4059999999999" y="136.95166666666648" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Gateway</text>
+</g>
+<g class="subgraph" data-id="Enterprise_Service" data-label="Enterprise_Service">
+  <rect x="992.7899999999998" y="122.95166666666648" width="939.6089999999999" height="457.90000000000003" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="992.7899999999998" y="122.95166666666648" width="939.6089999999999" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1004.7899999999998" y="136.95166666666648" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Enterprise_Service</text>
+</g>
+<g class="subgraph" data-id="Redis_AppMembership" data-label="Redis_AppMembership">
+  <rect x="2204.729" y="229.48166666666657" width="322.926" height="113.80000000000001" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="2204.729" y="229.48166666666657" width="322.926" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="2216.729" y="243.48166666666657" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Redis_AppMembership</text>
+</g>
+<g class="subgraph" data-id="Redis_GroupState" data-label="Redis_GroupState">
+  <rect x="2284.0159999999996" y="371.2816666666666" width="243.639" height="113.80000000000001" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="2284.0159999999996" y="371.2816666666666" width="243.639" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="2296.0159999999996" y="385.2816666666666" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Redis_GroupState</text>
+</g>
+<g class="subgraph" data-id="Redis_Runtime" data-label="Redis_Runtime">
+  <rect x="58" y="337.6266666666665" width="393.3209999999999" height="195.60000000000002" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="58" y="337.6266666666665" width="393.3209999999999" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="70" y="351.6266666666665" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Redis_Runtime</text>
+</g>
+<g class="subgraph" data-id="Enterprise_DB" data-label="Enterprise_DB">
+  <rect x="2581.6549999999997" y="249.75499999999988" width="407.091" height="277.40000000000003" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="2581.6549999999997" y="249.75499999999988" width="407.091" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="2593.6549999999997" y="263.7549999999999" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Enterprise_DB</text>
+</g>
+<g class="subgraph" data-id="OTel" data-label="OTel">
+  <rect x="505.3209999999999" y="278.9916666666665" width="265.8689999999999" height="113.80000000000001" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="505.3209999999999" y="278.9916666666665" width="265.8689999999999" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="517.3209999999999" y="292.9916666666665" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">OTel</text>
+</g>
+<polyline class="edge" data-from="G2" data-to="E2" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="admission handle release" points="739.1519999999998,193.8516666666665 1070.3132499999997,193.85166666666646" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E2" data-to="R3b" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="remove in-flight concurrency markers" points="1382.72825,193.8516666666665 1950.399,193.8516666666665 1950.399,51.00000000000003 40,51.00000000000003 40,490.3266666666665 114.3845,490.3266666666666" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="R3a" data-to="E3" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="current RPM counts" points="435.3209999999999,408.5266666666665 822.6939999999998,408.5266666666665 822.6939999999998,432.7766666666665 974.7899999999998,432.7766666666665 974.7899999999998,442.7016666666664 1070.3132500000002,442.7016666666665" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="R3b" data-to="E3" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="current concurrency counts" points="394.93649999999997,490.3266666666665 770.8959999999998,490.3266666666665 770.8959999999998,482.1766666666665 938.7899999999998,482.1766666666665 938.7899999999998,456.1516666666665 1070.3132500000002,456.1516666666665" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D2" data-to="E3" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="current group config/state" points="2971.4121999999998,393.48833333333323 3030.7459999999996,393.48833333333323 3030.7459999999996,651.3066666666666 974.79,651.3066666666666 974.79,486.15166666666653 1044.79,486.1516666666665 1044.79,469.6016666666665 1070.3132500000002,469.6016666666665" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E3" data-to="D2" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="updated rpm/concurrency reached timestamps" points="1413.85025,465.1183333333332 1435.2979999999998,465.1183333333332 1435.2979999999998,466.3016666666665 2053.0919999999996,466.3016666666665 2053.0919999999996,557.3816666666667 2551.6549999999997,557.3816666666667 2551.6549999999997,415.90499999999986 2634.5442,415.9049999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="O1" data-to="E4" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="token deltas by app_id" points="755.1899999999998,349.8916666666665 974.7899999999998,349.8916666666665 974.7899999999998,358.8316666666664 1070.31325,358.8316666666665" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D1" data-to="E4" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="membership snapshot" points="2893.0885,484.2549999999999 3006.7459999999996,484.2549999999999 3006.7459999999996,717.9066666666665 950.79,717.9066666666665 950.79,466.15166666666653 1020.79,466.1516666666665 1020.79,372.9716666666665 1070.31325,372.9716666666665" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E4" data-to="D3" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="upsert token deltas" points="1436.8212499999997,348.2266666666666 1435.2979999999998,348.2266666666666 1435.2979999999998,333.38166666666655 1986.399,333.38166666666655 1986.399,181.69999999999996 2539.6549999999997,181.69999999999996 2539.6549999999997,330.65499999999986 2609.6549999999997,330.6549999999999 2609.6549999999997,329.62166666666656 2633.6549999999997,329.62166666666656" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D3" data-to="E4" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="token totals by group" points="2972.7459999999996,320.65499999999986 3006.7459999999996,320.65499999999986 3006.7459999999996,63 974.79,63 974.79,183.85166666666646 1020.79,183.85166666666646 1020.79,344.6916666666665 1070.31325,344.6916666666665" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D2" data-to="E4" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="current group config/state" points="2971.4121999999998,411.42166666666657 3018.7459999999996,411.42166666666657 3018.7459999999996,684.6066666666666 962.79,684.6066666666666 962.79,476.15166666666653 1032.79,476.1516666666665 1032.79,387.1116666666665 1070.31325,387.1116666666665" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E4" data-to="D2" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="updated token reached timestamp" points="1436.8212499999997,383.57666666666654 1435.2979999999998,383.57666666666654 1435.2979999999998,408.1816666666665 2065.0919999999996,408.1816666666665 2065.0919999999996,524.0816666666667 2539.6549999999997,524.0816666666667 2539.6549999999997,402.4549999999999 2634.5442,402.4549999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A1" data-to="D1" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="membership row changes" points="1417.7404999999999,546.9183333333332 1435.2979999999998,546.9183333333332 1435.2979999999998,548.1016666666666 2041.0919999999996,548.1016666666666 2041.0919999999996,608.2066666666666 2563.6549999999997,608.2066666666666 2563.6549999999997,484.2549999999999 2713.3124999999995,484.2549999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A2" data-to="D2" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="group config changes" points="1428.8555,275.65166666666653 1974.399,275.65166666666653 1974.399,148.4 2551.6549999999997,148.4 2551.6549999999997,320.65499999999986 2621.6549999999997,320.6549999999999 2621.6549999999997,389.0049999999999 2634.5442,389.0049999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A2" data-to="D3" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="quota reset/delete" points="1428.8555,262.2016666666665 1962.399,262.2016666666665 1962.399,115.09999999999994 2563.6549999999997,115.09999999999994 2563.6549999999997,310.65499999999986 2609.6549999999997,310.6549999999999 2609.6549999999997,311.6883333333333 2633.6549999999997,311.6883333333333" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E5" data-to="R1" data-style="dotted" data-arrow-start="false" data-arrow-end="true" data-label="DEL app_id -&gt; memberships" points="1916.399,362.3149999999998 1998.399,362.3149999999998 1998.399,300.38166666666655 2220.729,300.3816666666666" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E5" data-to="R2" data-style="dotted" data-arrow-start="false" data-arrow-end="true" data-label="DEL group_id -&gt; group state" points="1916.399,380.2483333333332 2077.0919999999996,380.2483333333332 2077.0919999999996,442.1816666666666 2300.0159999999996,442.1816666666665" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E3" data-to="E5" data-style="dotted" data-arrow-start="false" data-arrow-end="true" data-label="invalidate changed group-state keys" points="1413.85025,447.18499999999983 1435.2979999999998,447.18499999999983 1435.2979999999998,446.00166666666655 1662.8319999999999,446.00166666666655 1662.8319999999999,376.6616666666665 1698.8319999999999,376.6616666666665" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E4" data-to="E5" data-style="dotted" data-arrow-start="false" data-arrow-end="true" data-label="invalidate changed group-state keys" points="1436.8212499999997,365.90166666666653 1698.8319999999999,365.90166666666653" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A1" data-to="E5" data-style="dotted" data-arrow-start="false" data-arrow-end="true" data-label="invalidate app-membership keys" points="1417.7404999999999,528.9849999999999 1435.2979999999998,528.9849999999999 1435.2979999999998,527.8016666666665 1674.8319999999999,527.8016666666665 1674.8319999999999,387.4216666666665 1698.8319999999999,387.4216666666665" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A2" data-to="E5" data-style="dotted" data-arrow-start="false" data-arrow-end="true" data-label="invalidate group-state keys" points="1428.8555,289.10166666666646 1435.2979999999998,289.10166666666646 1435.2979999999998,297.65166666666653 1662.8319999999999,297.65166666666653 1662.8319999999999,355.14166666666654 1698.8319999999999,355.14166666666654" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="G2" data-to="E2" data-label="admission handle release">
+  <rect x="805.1519999999998" y="177.85166666666646" width="137.63800000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="873.9709999999998" y="193.00166666666647" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">admission handle release</text>
+</g>
+<g class="edge-label" data-from="E2" data-to="R3b" data-label="remove in-flight concurrency markers">
+  <rect x="772.1279999999998" y="35.00000000000003" width="194.66200000000006" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="869.4589999999998" y="50.15000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">remove in-flight concurrency markers</text>
+</g>
+<g class="edge-label" data-from="R3a" data-to="E3" data-label="current RPM counts">
+  <rect x="830.6939999999998" y="416.7766666666666" width="112.09600000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="886.7419999999998" y="431.92666666666656" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">current RPM counts</text>
+</g>
+<g class="edge-label" data-from="R3b" data-to="E3" data-label="current concurrency counts">
+  <rect x="778.8959999999998" y="466.17666666666656" width="151.89400000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="854.8429999999998" y="481.32666666666654" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">current concurrency counts</text>
+</g>
+<g class="edge-label" data-from="D2" data-to="E3" data-label="current group config/state">
+  <rect x="2859.3259999999996" y="635.3066666666666" width="139.42000000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="2929.0359999999996" y="650.4566666666666" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">current group config/state</text>
+</g>
+<g class="edge-label" data-from="E3" data-to="D2" data-label="updated rpm/concurrency reached timestamps">
+  <rect x="2307.4129999999996" y="541.3816666666667" width="236.24200000000005" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="2425.5339999999997" y="556.5316666666666" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">updated rpm/concurrency reached timestamps</text>
+</g>
+<g class="edge-label" data-from="O1" data-to="E4" data-label="token deltas by app_id">
+  <rect x="821.1899999999998" y="333.8916666666666" width="121.60000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="881.9899999999998" y="349.0416666666666" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">token deltas by app_id</text>
+</g>
+<g class="edge-label" data-from="D1" data-to="E4" data-label="membership snapshot">
+  <rect x="2878.334" y="701.9066666666665" width="120.41199999999999" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="2938.54" y="717.0566666666665" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">membership snapshot</text>
+</g>
+<g class="edge-label" data-from="E4" data-to="D3" data-label="upsert token deltas">
+  <rect x="2424.9049999999997" y="165.69999999999996" width="106.75000000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="2478.2799999999997" y="180.84999999999997" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">upsert token deltas</text>
+</g>
+<g class="edge-label" data-from="D3" data-to="E4" data-label="token totals by group">
+  <rect x="2884.2739999999994" y="47" width="114.47200000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="2941.5099999999993" y="62.15" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">token totals by group</text>
+</g>
+<g class="edge-label" data-from="D2" data-to="E4" data-label="current group config/state">
+  <rect x="2859.3259999999996" y="668.6066666666666" width="139.42000000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="2929.0359999999996" y="683.7566666666665" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">current group config/state</text>
+</g>
+<g class="edge-label" data-from="E4" data-to="D2" data-label="updated token reached timestamp">
+  <rect x="2358.9709999999995" y="508.0816666666666" width="172.684" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="2445.3129999999996" y="523.2316666666666" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">updated token reached timestamp</text>
+</g>
+<g class="edge-label" data-from="A1" data-to="D1" data-label="membership row changes">
+  <rect x="2418.017" y="592.2066666666665" width="137.63800000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="2486.836" y="607.3566666666665" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">membership row changes</text>
+</g>
+<g class="edge-label" data-from="A2" data-to="D2" data-label="group config changes">
+  <rect x="2423.8369999999995" y="132.4" width="119.81800000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="2483.7459999999996" y="147.55" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">group config changes</text>
+</g>
+<g class="edge-label" data-from="A2" data-to="D3" data-label="quota reset/delete">
+  <rect x="2453.6569999999997" y="99.09999999999994" width="101.99800000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="2504.6559999999995" y="114.24999999999994" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">quota reset/delete</text>
+</g>
+<g class="edge-label" data-from="E5" data-to="R1" data-label="DEL app_id -&gt; memberships">
+  <rect x="2006.399" y="284.38166666666655" width="148.33" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="2080.564" y="299.5316666666665" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">DEL app_id -&gt; memberships</text>
+</g>
+<g class="edge-label" data-from="E5" data-to="R2" data-label="DEL group_id -&gt; group state">
+  <rect x="2085.0919999999996" y="426.1816666666666" width="148.924" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="2159.5539999999996" y="441.3316666666666" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">DEL group_id -&gt; group state</text>
+</g>
+<g class="edge-label" data-from="E3" data-to="E5" data-label="invalidate changed group-state keys">
+  <rect x="1467.2979999999995" y="430.00166666666655" width="187.53400000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1561.0649999999996" y="445.15166666666653" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">invalidate changed group-state keys</text>
+</g>
+<g class="edge-label" data-from="E4" data-to="E5" data-label="invalidate changed group-state keys">
+  <rect x="1467.2979999999995" y="349.90166666666653" width="187.53400000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1561.0649999999996" y="365.0516666666665" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">invalidate changed group-state keys</text>
+</g>
+<g class="edge-label" data-from="A1" data-to="E5" data-label="invalidate app-membership keys">
+  <rect x="1477.0989999999997" y="511.8016666666665" width="167.932" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1561.0649999999996" y="526.9516666666665" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">invalidate app-membership keys</text>
+</g>
+<g class="edge-label" data-from="A2" data-to="E5" data-label="invalidate group-state keys">
+  <rect x="1488.9789999999996" y="281.65166666666653" width="144.17200000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1561.0649999999996" y="296.8016666666665" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">invalidate group-state keys</text>
+</g>
+<g class="node" data-id="G2" data-label="Gateway deferred release
+State: admission handle for best-effort release" data-shape="rectangle">
+  <rect x="433.4059999999999" y="166.95166666666648" width="305.7459999999999" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="586.2789999999999" y="193.8516666666665" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="586.2789999999999" dy="-3.9000000000000012">Gateway deferred release</tspan><tspan x="586.2789999999999" dy="16.900000000000002">State: admission handle for best-effort release</tspan></text>
+</g>
+<g class="node" data-id="E2" data-label="InnerReleaseAdmission
+State: release request for concurrency handle" data-shape="rectangle">
+  <rect x="1070.31325" y="166.95166666666648" width="312.41499999999996" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1226.52075" y="193.8516666666665" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="1226.52075" dy="-3.9000000000000012">InnerReleaseAdmission</tspan><tspan x="1226.52075" dy="16.900000000000002">State: release request for concurrency handle</tspan></text>
+</g>
+<g class="node" data-id="E3" data-label="Runtime worker
+State: periodic reconcile for RPM/concurrency only" data-shape="rectangle">
+  <rect x="1070.31325" y="429.25166666666655" width="343.5369999999999" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1242.0817499999998" y="456.15166666666653" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="1242.0817499999998" dy="-3.9000000000000012">Runtime worker</tspan><tspan x="1242.0817499999998" dy="16.900000000000002">State: periodic reconcile for RPM/concurrency only</tspan></text>
+</g>
+<g class="node" data-id="E4" data-label="Token quota exporter
+State: pendingAppBuffer, buffer, membership snapshots,
+token reached-state reconcile" data-shape="rectangle">
+  <rect x="1070.31325" y="330.5516666666665" width="366.50799999999987" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1253.5672499999998" y="365.90166666666653" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="1253.5672499999998" dy="-12.350000000000001">Token quota exporter</tspan><tspan x="1253.5672499999998" dy="16.900000000000002">State: pendingAppBuffer, buffer, membership snapshots,</tspan><tspan x="1253.5672499999998" dy="16.900000000000002">token reached-state reconcile</tspan></text>
+</g>
+<g class="node" data-id="E5" data-label="Invalidator
+State: cache delete operations" data-shape="rectangle">
+  <rect x="1698.8319999999999" y="344.38166666666655" width="217.56699999999995" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1807.6154999999999" y="371.2816666666665" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="1807.6154999999999" dy="-3.9000000000000012">Invalidator</tspan><tspan x="1807.6154999999999" dy="16.900000000000002">State: cache delete operations</tspan></text>
+</g>
+<g class="node" data-id="A1" data-label="Membership admin flow
+State: add/remove app-group relations" data-shape="rectangle">
+  <rect x="1152.7495" y="511.0516666666665" width="264.991" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1285.245" y="537.9516666666665" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="1285.245" dy="-3.9000000000000012">Membership admin flow</tspan><tspan x="1285.245" dy="16.900000000000002">State: add/remove app-group relations</tspan></text>
+</g>
+<g class="node" data-id="A2" data-label="Group/quota admin flow
+State: update group config or reset quota" data-shape="rectangle">
+  <rect x="1152.7495" y="248.7516666666665" width="276.10599999999994" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1290.8024999999998" y="275.6516666666665" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="1290.8024999999998" dy="-3.9000000000000012">Group/quota admin flow</tspan><tspan x="1290.8024999999998" dy="16.900000000000002">State: update group config or reset quota</tspan></text>
+</g>
+<g class="node" data-id="R1" data-label="&quot;App-membership cache
+State: app_id -&gt; [{membership_id, group_id}" data-shape="rectangle">
+  <rect x="2220.729" y="273.48166666666657" width="290.926" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="2366.192" y="300.38166666666655" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="2366.192" dy="-3.9000000000000012">&quot;App-membership cache</tspan><tspan x="2366.192" dy="16.900000000000002">State: app_id -&gt; [{membership_id, group_id}</tspan></text>
+</g>
+<g class="node" data-id="R2" data-label="Group-state cache
+State: group_id -&gt; group state" data-shape="rectangle">
+  <rect x="2300.0159999999996" y="415.2816666666666" width="211.639" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="2405.8354999999997" y="442.18166666666656" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="2405.8354999999997" dy="-3.9000000000000012">Group-state cache</tspan><tspan x="2405.8354999999997" dy="16.900000000000002">State: group_id -&gt; group state</tspan></text>
+</g>
+<g class="node" data-id="R3a" data-label="RPM runtime keys
+State: 1-second buckets per group over the latest minute" data-shape="rectangle">
+  <rect x="74" y="381.6266666666665" width="361.3209999999999" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="254.66049999999996" y="408.5266666666665" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="254.66049999999996" dy="-3.9000000000000012">RPM runtime keys</tspan><tspan x="254.66049999999996" dy="16.900000000000002">State: 1-second buckets per group over the latest minute</tspan></text>
+</g>
+<g class="node" data-id="R3b" data-label="Concurrency runtime keys
+State: per-group in-flight request markers" data-shape="rectangle">
+  <rect x="114.38449999999995" y="463.4266666666665" width="280.552" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="254.66049999999996" y="490.3266666666665" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="254.66049999999996" dy="-3.9000000000000012">Concurrency runtime keys</tspan><tspan x="254.66049999999996" dy="16.900000000000002">State: per-group in-flight request markers</tspan></text>
+</g>
+<g class="node" data-id="D1" data-label="resource_group_apps
+State: membership rows" data-shape="rectangle">
+  <rect x="2713.3125" y="457.3549999999999" width="179.77599999999998" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="2803.2005" y="484.2549999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="2803.2005" dy="-3.9000000000000012">resource_group_apps</tspan><tspan x="2803.2005" dy="16.900000000000002">State: membership rows</tspan></text>
+</g>
+<g class="node" data-id="D2" data-label="resource_groups
+State: group config + persisted reached timestamps" data-shape="rectangle">
+  <rect x="2634.5442" y="375.5549999999999" width="336.868" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="2802.9782" y="402.45499999999987" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="2802.9782" dy="-3.9000000000000012">resource_groups</tspan><tspan x="2802.9782" dy="16.900000000000002">State: group config + persisted reached timestamps</tspan></text>
+</g>
+<g class="node" data-id="D3" data-label="resource_group_token_usage
+State: cumulative token_count by (group_id, app_id)" data-shape="rectangle">
+  <rect x="2633.6549999999997" y="293.7549999999999" width="339.091" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="2803.2005" y="320.65499999999986" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="2803.2005" dy="-3.9000000000000012">resource_group_token_usage</tspan><tspan x="2803.2005" dy="16.900000000000002">State: cumulative token_count by (group_id, app_id)</tspan></text>
+</g>
+<g class="node" data-id="O1" data-label="OTel metrics stream
+State: dify.tokens.total with app_id" data-shape="rectangle">
+  <rect x="521.3209999999999" y="322.9916666666665" width="233.86899999999994" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="638.2554999999999" y="349.8916666666665" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="638.2554999999999" dy="-3.9000000000000012">OTel metrics stream</tspan><tspan x="638.2554999999999" dy="16.900000000000002">State: dify.tokens.total with app_id</tspan></text>
+</g>
+</svg>

@@ -1,0 +1,191 @@
+name: enterprise-server-test
+
+on:
+  pull_request:
+    branches:
+      - main
+      - 'lts/**'
+  release:
+    types: [published]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    runs-on: depot-ubuntu-24.04-4
+    outputs:
+      migration: ${{ steps.filter.outputs.migration }}
+      base: ${{ steps.base.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Resolve comparison base
+        id: base
+        env:
+          BASE_BRANCH: ${{ github.base_ref || 'main' }}
+        run: |
+          git fetch origin "$BASE_BRANCH"
+          echo "sha=$(git merge-base HEAD "origin/$BASE_BRANCH")" >> "$GITHUB_OUTPUT"
+      - name: Detect migration changes
+        id: filter
+        env:
+          BASE: ${{ steps.base.outputs.sha }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [[ "$EVENT" == release ]] || git diff --name-only "$BASE" HEAD -- server/migrations server/hack/migration server/pkg/data/enterprise server/pkg/data/audit server/pkg/data/migration server/pkg/data/schemautil server/cmd/enterprise server/cmd/audit server/pkg/enterprise/data server/pkg/audit/data server/pkg/apis/enterprise-conf server/pkg/apis/audit-conf server/hack/configs/enterprise server/hack/configs/audit server/test/testdb server/test/upgrade server/go.mod server/go.sum dev/docker-compose.yaml make-rules Makefile .github/workflows/enterprise-pr-test.yml | grep -q .; then
+            echo 'migration=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'migration=false' >> "$GITHUB_OUTPUT"
+          fi
+
+  test:
+    runs-on: depot-ubuntu-24.04-4
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: setup go env
+        id: setup-go
+        uses: actions/setup-go@v6
+        with:
+          go-version: "1.26"
+          cache: true
+          cache-dependency-path: "**/go.sum"
+
+      - name: run tests
+        run: |
+          make test
+
+      - name: Output cache status to summary
+        if: always()
+        run: |
+          echo "## Go Setup Summary" >> $GITHUB_STEP_SUMMARY
+          echo "| Key | Value |" >> $GITHUB_STEP_SUMMARY
+          echo "|-----|-------|" >> $GITHUB_STEP_SUMMARY
+          echo "| go-version | \`${{ steps.setup-go.outputs.go-version }}\` |" >> $GITHUB_STEP_SUMMARY
+          echo "| cache-hit | \`${{ steps.setup-go.outputs.cache-hit }}\` |" >> $GITHUB_STEP_SUMMARY
+
+  enterprise-db-migration:
+    needs: changes
+    if: needs.changes.outputs.migration == 'true'
+    runs-on: depot-ubuntu-24.04-4
+    timeout-minutes: 30
+    strategy: &database-matrix
+      fail-fast: false
+      matrix:
+        include:
+          - engine: postgres
+            image: postgres:15.15-alpine
+            port: 5432
+            dsn: postgres://postgres:test@127.0.0.1:15432/postgres?sslmode=disable
+          - engine: mysql
+            image: mysql:8.0.44
+            port: 3306
+            dsn: root:test@tcp(127.0.0.1:15432)/mysql?parseTime=true
+          - engine: tidb
+            image: pingcap/tidb:v7.5.6
+            port: 4000
+            dsn: root:@tcp(127.0.0.1:15432)/mysql?parseTime=true
+    services: &database-services
+      database:
+        image: ${{ matrix.image }}
+        env:
+          POSTGRES_PASSWORD: test
+          MYSQL_ROOT_PASSWORD: test
+        ports:
+          - 15432:${{ matrix.port }}
+    env: &database-env
+      ENTERPRISE_TEST_DB_ENGINE: ${{ matrix.engine }}
+      ENTERPRISE_TEST_DB_ADMIN_DSN: ${{ matrix.dsn }}
+      DB_TEST_REQUIRED: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+      - name: Wait for SQL
+        working-directory: server
+        run: |
+          echo "::add-mask::$ENTERPRISE_TEST_DB_ADMIN_DSN"
+          go run ./test/testdb/ready
+      - name: Migration integrity and immutable history
+        if: matrix.engine == 'postgres'
+        working-directory: server
+        env:
+          BASE: ${{ needs.changes.outputs.base }}
+          BASE_REF: ${{ github.base_ref }}
+        run: go run ./hack/migration check -base "$BASE" $([[ $BASE_REF == lts/* ]] && echo -lts)
+      - name: Atlas execution and SQL replay
+        working-directory: server
+        run: |
+          go install gotest.tools/gotestsum@v1.13.0
+          gotestsum --junitfile db-migration.xml -- -tags=integration -count=1 -v ./pkg/data/migration ./pkg/enterprise/data ./pkg/audit/data
+      - name: Code generation and PG/TiDB replay
+        if: matrix.engine == 'postgres'
+        env:
+          BASE: ${{ needs.changes.outputs.base }}
+        run: |
+          (cd server && go generate ./pkg/data/enterprise ./pkg/data/audit && go mod tidy)
+          git diff --exit-code
+          make migration-check BASE="$BASE"
+      - name: Database diagnostics
+        if: failure()
+        run: docker logs '${{ job.services.database.id }}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: db-migration-${{ matrix.engine }}
+          path: server/db-migration.xml
+
+  enterprise-db-upgrade:
+    needs: changes
+    if: needs.changes.outputs.migration == 'true'
+    runs-on: depot-ubuntu-24.04-4
+    timeout-minutes: 40
+    strategy: *database-matrix
+    services: *database-services
+    env: *database-env
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+      - name: Wait for SQL
+        working-directory: server
+        run: |
+          echo "::add-mask::$ENTERPRISE_TEST_DB_ADMIN_DSN"
+          go run ./test/testdb/ready
+      - name: Upgrade historical Enterprise and audit schemas and verify seeds
+        env:
+          UPGRADE_JUNIT_DIR: ${{ runner.temp }}/upgrade-junit
+        run: |
+          go install gotest.tools/gotestsum@v1.13.0
+          make test-upgrade
+      - name: Database diagnostics
+        if: failure()
+        run: docker logs '${{ job.services.database.id }}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: db-upgrade-${{ matrix.engine }}
+          path: ${{ runner.temp }}/upgrade-junit
+
+  db-checks:
+    if: always()
+    needs: [changes, test, enterprise-db-migration, enterprise-db-upgrade]
+    runs-on: depot-ubuntu-24.04-4
+    steps:
+      - name: Aggregate results
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          echo "$RESULTS" | jq -e 'all(.[]; .result == "success" or .result == "skipped")'

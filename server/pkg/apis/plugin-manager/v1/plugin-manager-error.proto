@@ -1,0 +1,56 @@
+syntax = "proto3";
+
+package dify.enterprise.api.plugin_manager;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/plugin-manager/v1;v1";
+
+import "errors/errors.proto";
+
+enum ErrorReason {
+  option (errors.default_code) = 500;
+  UNKNOWN = 0 [(errors.code) = 500];
+  INTERNAL = 1 [(errors.code) = 500];
+  DIALOG_ERROR = 2 [(errors.code) = 400];
+  CUSTOMER_MODEL_NAME_EXISTS = 3 [(errors.code) = 400];
+
+  // system error 10xxxx
+  DATABASE = 100001 [(errors.code) = 500];
+
+  // common parameter errors 1001xx
+  INVALID_REQUEST_PARAMETER = 100101 [(errors.code) = 400];
+  MISSING_REQUIRED_PARAMETER = 100102 [(errors.code) = 400];
+  INVALID_INTERFACE_LANGUAGE = 100103 [(errors.code) = 400];
+  INVALID_TIMEZONE = 100104 [(errors.code) = 400];
+
+  // authorization and authentication errors 1002xx
+  INVALID_TOKEN = 100201 [(errors.code) = 401];
+
+  // encode/decode errors 1003xx
+  ENCODE_FAILED = 100301 [(errors.code) = 500];
+  DECODE_FAILED = 100302 [(errors.code) = 500];
+  INVALID_UUID = 100303 [(errors.code) = 500];
+  INVALID_JSON = 100304 [(errors.code) = 500];
+
+  INVALID_ARGUMENT = 100401 [(errors.code) = 400];
+
+  INVALID_FILE = 100402 [(errors.code) = 400];
+
+  // plugin-manager errors 21xxxx
+  CREDENTIAL_NOT_FOUND = 210001;
+  CREDENTIAL_TENANT_JOIN_NOT_FOUND = 210002;
+  BAD_CREDENTIAL = 210003;
+
+  // plugin-instance errors 22xxxx
+  PLUGIN_INSTANCE_NOT_FOUND = 220001 [(errors.code) = 404];
+  PLUGIN_NOT_FOUND = 220002 [(errors.code) = 404];
+
+  // thrown when trying to get logs of a pod that is not available
+  INSTANCE_LOG_UNAVAILABLE = 220010 [(errors.code) = 400];
+  INSTANCE_IS_ACTIVE = 220011 [(errors.code) = 400];
+  RESOURCE_REQUEST_GREATER_THAN_LIMIT = 220012 [(errors.code) = 400];
+
+  // thrown when trying to acquire a lock
+  LOCK_NOT_ACQUIRED = 220020 [(errors.code) = 409];
+
+  BAD_PLUGIN_UNIQUE_IDENTIFIER = 220030 [(errors.code) = 400];
+}

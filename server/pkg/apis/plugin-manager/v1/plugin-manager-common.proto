@@ -1,0 +1,40 @@
+syntax = "proto3";
+package dify.enterprise.api.plugin_manager;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/plugin-manager/v1;v1";
+
+import "google/api/annotations.proto";
+import "google/api/httpbody.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/struct.proto";
+import "validate/validate.proto";
+
+enum PluginInstanceStatus {
+  PLUGIN_INSTANCE_STATUS_UNKNOWN = 0;
+  PLUGIN_INSTANCE_STATUS_INIT = 1;
+  PLUGIN_INSTANCE_STATUS_BUILDING = 2;
+  PLUGIN_INSTANCE_STATUS_BUILD_COMPLETED = 3;
+  PLUGIN_INSTANCE_STATUS_BUILD_FAILED = 4;
+  PLUGIN_INSTANCE_STATUS_RUNNING = 5;
+  PLUGIN_INSTANCE_STATUS_UNHEALTHY = 6;
+  PLUGIN_INSTANCE_STATUS_UPGRADING = 7;
+  PLUGIN_INSTANCE_STATUS_SCALING = 8;
+}
+
+message PluginInstanceItem {
+  string id = 1;
+  google.protobuf.Timestamp created_at = 2;
+  int32 replicas = 3;
+  PluginInstanceStatus status = 4;
+  // only one instance can be active at a time
+  bool active = 5;
+}
+
+message PluginSimpleRequest {
+  string plugin_unique_identifier = 1;
+}
+
+message PluginIdSimpleRequest {
+  string plugin_id = 1;
+}

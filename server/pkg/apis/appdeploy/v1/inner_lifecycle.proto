@@ -1,0 +1,58 @@
+syntax = "proto3";
+package dify.enterprise.api.appdeploy.v1;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/appdeploy/v1;v1";
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "validate/validate.proto";
+
+service InnerLifecycleService {
+  rpc CheckAppDeletable(CheckAppDeletableRequest)
+      returns (CheckAppDeletableResponse) {
+    option (google.api.http) = {
+      post: "/inner/api/app-deploy/lifecycle/app-deletable"
+      body: "*"
+    };
+  }
+
+  rpc CheckSourceVersionDeletable(CheckSourceVersionDeletableRequest)
+      returns (CheckSourceVersionDeletableResponse) {
+    option (google.api.http) = {
+      post: "/inner/api/app-deploy/lifecycle/source-version-deletable"
+      body: "*"
+    };
+  }
+
+  rpc PrepareAppDeletion(PrepareAppDeletionRequest)
+      returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/inner/api/app-deploy/lifecycle/app-deletion"
+      body: "*"
+    };
+  }
+}
+
+message CheckAppDeletableRequest {
+  string app_id = 1 [(validate.rules).string.uuid = true];
+}
+
+message CheckAppDeletableResponse {
+  bool deletable = 1;
+  string reason = 2;
+}
+
+message CheckSourceVersionDeletableRequest {
+  string app_id = 1 [(validate.rules).string.uuid = true];
+  string source_version_id = 2 [(validate.rules).string.uuid = true];
+}
+
+message CheckSourceVersionDeletableResponse {
+  bool deletable = 1;
+  string reason = 2;
+}
+
+message PrepareAppDeletionRequest {
+  string tenant_id = 1 [(validate.rules).string.uuid = true];
+  string app_id = 2 [(validate.rules).string.uuid = true];
+}

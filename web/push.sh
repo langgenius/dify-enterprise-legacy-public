@@ -1,0 +1,1 @@
+docker push langgenius/dify-enterprise-frontend:"$1"

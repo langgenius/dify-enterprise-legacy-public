@@ -1,0 +1,250 @@
+syntax = "proto3";
+package dify.enterprise.api.appdeploy.v1;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/appdeploy/v1;v1";
+
+import "google/api/annotations.proto";
+import "google/api/field_behavior.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/struct.proto";
+import "validate/validate.proto";
+
+service WebAppPublicService {
+  rpc GetWebAppAccessMode(GetWebAppAccessModeRequest)
+      returns (GetWebAppAccessModeResponse) {
+    option (google.api.http) = {
+      get: "/api/environment/{app_code}/webapp/access-mode"
+    };
+  }
+
+  rpc GetWebAppPermission(GetWebAppPermissionRequest)
+      returns (GetWebAppPermissionResponse) {
+    option (google.api.http) = {
+      get: "/api/environment/{app_code}/webapp/permission"
+    };
+  }
+
+  rpc CreateWebAppPassport(GetWebAppPassportRequest)
+      returns (google.protobuf.Struct) {
+    option (google.api.http) = {
+      get: "/api/environment/{app_code}/passport"
+    };
+  }
+
+  rpc GetWebAppLoginStatus(GetWebAppLoginStatusRequest)
+      returns (GetWebAppLoginStatusResponse) {
+    option (google.api.http) = {
+      get: "/api/environment/{app_code}/login/status"
+    };
+  }
+
+  rpc GetWebAppSite(GetWebAppSiteRequest) returns (google.protobuf.Struct) {
+    option (google.api.http) = {
+      get: "/api/environment/{app_code}/site"
+    };
+  }
+
+  rpc GetWebAppParameters(GetWebAppParametersRequest)
+      returns (google.protobuf.Struct) {
+    option (google.api.http) = {
+      get: "/api/environment/{app_code}/parameters"
+    };
+  }
+
+  rpc GetWebAppMeta(GetWebAppMetaRequest) returns (google.protobuf.Struct) {
+    option (google.api.http) = {
+      get: "/api/environment/{app_code}/meta"
+    };
+  }
+
+  rpc ListWebAppConversations(ListWebAppConversationsRequest)
+      returns (google.protobuf.Struct) {
+    option (google.api.http) = {
+      get: "/api/environment/{app_code}/conversations"
+    };
+  }
+
+  rpc DeleteWebAppConversation(DeleteWebAppConversationRequest)
+      returns (google.protobuf.Struct) {
+    option (google.api.http) = {
+      delete: "/api/environment/{app_code}/conversations/{conversation_id}"
+    };
+  }
+
+  rpc RenameWebAppConversation(RenameWebAppConversationRequest)
+      returns (google.protobuf.Struct) {
+    option (google.api.http) = {
+      post: "/api/environment/{app_code}/conversations/{conversation_id}/name"
+      body: "*"
+    };
+  }
+
+  rpc PinWebAppConversation(UpdateWebAppConversationPinRequest)
+      returns (google.protobuf.Struct) {
+    option (google.api.http) = {
+      patch: "/api/environment/{app_code}/conversations/{conversation_id}/pin"
+    };
+  }
+
+  rpc UnpinWebAppConversation(UpdateWebAppConversationPinRequest)
+      returns (google.protobuf.Struct) {
+    option (google.api.http) = {
+      patch: "/api/environment/{app_code}/conversations/{conversation_id}/unpin"
+    };
+  }
+
+  rpc ListWebAppMessages(ListWebAppMessagesRequest)
+      returns (google.protobuf.Struct) {
+    option (google.api.http) = {
+      get: "/api/environment/{app_code}/messages"
+    };
+  }
+
+  rpc GetWebAppMessageFile(GetWebAppMessageFileRequest)
+      returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      get: "/api/environment/{app_code}/messages/{message_id}/files/{file_id}"
+    };
+  }
+}
+
+message GetWebAppAccessModeRequest {
+  string app_code = 1 [
+    (validate.rules).string.min_len = 1,
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message GetWebAppAccessModeResponse {
+  string access_mode = 1;
+}
+
+message GetWebAppPermissionRequest {
+  string app_id = 1 [
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string app_code = 2 [
+    (validate.rules).string.min_len = 1,
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message GetWebAppPermissionResponse {
+  bool result = 1;
+}
+
+message GetWebAppPassportRequest {
+  string app_code = 1 [
+    (validate.rules).string.min_len = 1,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string user_id = 2
+      [(validate.rules).string = { ignore_empty: true, max_len: 255 }];
+}
+
+message GetWebAppLoginStatusRequest {
+  string app_code = 1 [
+    (validate.rules).string.min_len = 1,
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message GetWebAppLoginStatusResponse {
+  bool logged_in = 1 [json_name = "logged_in"];
+  bool app_logged_in = 2 [json_name = "app_logged_in"];
+}
+
+message GetWebAppSiteRequest {
+  string app_code = 1 [
+    (validate.rules).string.min_len = 1,
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message GetWebAppParametersRequest {
+  string app_code = 1 [
+    (validate.rules).string.min_len = 1,
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message GetWebAppMetaRequest {
+  string app_code = 1 [
+    (validate.rules).string.min_len = 1,
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message ListWebAppConversationsRequest {
+  string app_code = 1 [
+    (validate.rules).string.min_len = 1,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string last_id = 2;
+  int32 limit = 3 [(validate.rules).int32 = { gte: 0, lte: 100 }];
+  bool pinned = 4;
+}
+
+message DeleteWebAppConversationRequest {
+  string app_code = 1 [
+    (validate.rules).string.min_len = 1,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string conversation_id = 2 [
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message RenameWebAppConversationRequest {
+  string app_code = 1 [
+    (validate.rules).string.min_len = 1,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string conversation_id = 2 [
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string name = 3 [(validate.rules).string.max_len = 255];
+  bool auto_generate = 4;
+}
+
+message UpdateWebAppConversationPinRequest {
+  string app_code = 1 [
+    (validate.rules).string.min_len = 1,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string conversation_id = 2 [
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message ListWebAppMessagesRequest {
+  string app_code = 1 [
+    (validate.rules).string.min_len = 1,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string conversation_id = 2 [
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string first_id = 3;
+  int32 limit = 4 [(validate.rules).int32 = { gte: 0, lte: 100 }];
+}
+
+message GetWebAppMessageFileRequest {
+  string app_code = 1 [
+    (validate.rules).string.min_len = 1,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string message_id = 2 [
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string file_id = 3 [
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+}

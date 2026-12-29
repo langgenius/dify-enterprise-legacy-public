@@ -1,0 +1,62 @@
+syntax = "proto3";
+package dify.enterprise.api.appdeploy.v1;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/appdeploy/v1;v1";
+
+import "google/api/annotations.proto";
+import "validate/validate.proto";
+import "v1/appdeploy_common.proto";
+
+service ApiTokenRouteService {
+  rpc ResolveApiTokenRoute(ResolveApiTokenRouteRequest)
+      returns (ResolveApiTokenRouteResponse) {
+    option (google.api.http) = {
+      post: "/inner/api/app-deploy/api-token-route"
+      body: "*"
+    };
+  }
+  rpc MintServiceApiFileGrant(MintServiceApiFileGrantRequest)
+      returns (MintServiceApiFileGrantResponse) {
+    option (google.api.http) = {
+      post: "/inner/api/app-deploy/service-api-file-grant"
+      body: "*"
+    };
+  }
+}
+
+enum RouteTargetKind {
+  ROUTE_TARGET_KIND_UNSPECIFIED = 0;
+  ROUTE_TARGET_KIND_K8S_SERVICE = 1;
+  ROUTE_TARGET_KIND_DIRECT_UPSTREAM = 2;
+}
+
+message ResolveApiTokenRouteRequest {
+  string token = 1 [(validate.rules).string.min_len = 1];
+}
+
+message ResolveApiTokenRouteResponse {
+  string environment_id = 1;
+  string namespace = 2;
+  string service_name = 3;
+  int32 service_port = 4;
+  string app_id = 5;
+  string tenant_id = 6;
+  string deployment_id = 7;
+  string serving_revision_id = 8;
+  RouteTargetKind target_kind = 9;
+  string direct_upstream = 10;
+  int64 assignment_generation = 11;
+  string decision = 12;
+}
+
+message MintServiceApiFileGrantRequest {
+  string tenant_id = 1 [(validate.rules).string.min_len = 1];
+  string app_id = 2 [(validate.rules).string.min_len = 1];
+  string environment_id = 3 [(validate.rules).string.min_len = 1];
+  string user = 4 [(validate.rules).string.min_len = 1];
+}
+
+message MintServiceApiFileGrantResponse {
+  string grant = 1;
+  int64 expires_at = 2;
+}

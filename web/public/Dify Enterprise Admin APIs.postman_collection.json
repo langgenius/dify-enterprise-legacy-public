@@ -1,0 +1,1168 @@
+{
+  "info": {
+    "_postman_id": "cc83a7d6-7295-4949-bba4-f8d3418b35b9",
+    "name": "Dify Enterprise Admin APIs",
+    "description": "Docs Version: 20250125",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "31295558",
+    "_collection_link": "https://go.postman.co/collection/29452394-cc83a7d6-7295-4949-bba4-f8d3418b35b9?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Workspaces",
+      "item": [
+        {
+          "name": "Get a Workspace",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/workspaces/{{workspace_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "workspaces",
+                "{{workspace_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Workspaces",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/workspaces?name&status&page=1&limit=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "workspaces"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": null,
+                  "description": "Optional"
+                },
+                {
+                  "key": "status",
+                  "value": null,
+                  "description": "Optional [\"normal\" , \"archive\"]"
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Default 1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "description": "Default 10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create a Workspace",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"<The name of workspace>\",\n    \"owner_email\": \"<The email of workspace owner>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/workspaces",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "workspaces"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update a Workspace",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"<The name of workspace>\",\n    \"status\": \"<The status of workspace: normal / archive>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/workspaces/{{workspace_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "workspaces",
+                "{{workspace_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a Workspace",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/workspaces/{{workspace_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "workspaces",
+                "{{workspace_id}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Members",
+      "item": [
+        {
+          "name": "Get a Member",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/members/{{member_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "members",
+                "{{member_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Members",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/members?name&email&status&page=1&limit=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "members"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": null,
+                  "description": "Optional"
+                },
+                {
+                  "key": "email",
+                  "value": null,
+                  "description": "Optional"
+                },
+                {
+                  "key": "status",
+                  "value": null,
+                  "description": "Optional [\"active\" , \"banned\"]"
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Default 1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "description": "Default 10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create a Member",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"<The name of member>\",\n    \"email\": \"<The email of memebr>\",\n    \"password\": \"<Optional: Password must contain letters and numbers, and the length must be greater than 8\",\n    \"interface_language\": \"en-US\",\n    \"timezone\": \"America/New_York\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/members",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "members"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update a Member",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"<The name of member>\",\n    \"email\": \"<The email of memebr>\",\n    \"status\": \"<The status of member: active / banned>\",\n    \"password\": \"<Optional: Password must contain letters and numbers, and the length must be greater than 8\",\n    \"interface_language\": \"en-US\",\n    \"timezone\": \"America/New_York\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/members/{{member_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "members",
+                "{{member_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a Member",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/members/{{member_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "members",
+                "{{member_id}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Workspace Member",
+      "item": [
+        {
+          "name": "Get Workspace Member",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/workspaces/{{workspace_id}}/members/{{member_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "workspaces",
+                "{{workspace_id}}",
+                "members",
+                "{{member_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Workspace Members",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/workspaces/{{workspace_id}}/members?workspace_role&page=1&limit=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "workspaces",
+                "{{workspace_id}}",
+                "members"
+              ],
+              "query": [
+                {
+                  "key": "workspace_role",
+                  "value": null,
+                  "description": "Optional [\"owner\", \"admin\", \"editor\", \"normal\"]"
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Default 1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "description": "Default 10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Workspace Member",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"member_id\": \"{{member_id}}\",\n  \"workspace_role\": \"normal\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/workspaces/{{workspace_id}}/members",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "workspaces",
+                "{{workspace_id}}",
+                "members"
+              ]
+            },
+            "description": "Repeating the same workspace_role preserves existing RBAC bindings. A different base role that conflicts with manual bindings returns 409. Use PUT to change an existing assignment."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Workspace Member",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workspace_role\": \"normal\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/workspaces/{{workspace_id}}/members/{{member_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "workspaces",
+                "{{workspace_id}}",
+                "members",
+                "{{member_id}}"
+              ]
+            },
+            "description": "Explicitly replace the existing RBAC bindings with this built-in role. Use the ownership transfer endpoint to change the workspace owner."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Workspace Member",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/workspaces/{{workspace_id}}/members/{{member_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "workspaces",
+                "{{workspace_id}}",
+                "members",
+                "{{member_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add a Workspace Member with a Custom Role",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/workspaces/{{workspace_id}}/members",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "workspaces",
+                "{{workspace_id}}",
+                "members"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"member_id\": \"{{member_id}}\",\n  \"rbac_role_name\": \"{{workspace_rbac_role_name}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "The target workspace must already contain this custom role. The response identifies the assigned role."
+          },
+          "response": []
+        },
+        {
+          "name": "Update a Workspace Member with a Custom Role",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/workspaces/{{workspace_id}}/members/{{member_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "workspaces",
+                "{{workspace_id}}",
+                "members",
+                "{{member_id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rbac_role_name\": \"{{workspace_rbac_role_name}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Set workspace_rbac_role_name to the exact name of a custom role in this workspace. The member must already belong to the workspace. This replaces all current role bindings and sets the base role to normal. Omit workspace_role. Owners require an ownership transfer."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Group",
+      "item": [
+        {
+          "name": "Get a Group",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/groups/{{group_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "groups",
+                "{{group_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Group",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/groups?name=<string>&page=1&limit=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "groups"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "<string>",
+                  "description": "Optional"
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Default 1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "description": "Default 10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create a Group",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"<The name of group>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/groups",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "groups"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update a Group",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"<The name of member>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/groups/{{group_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "groups",
+                "{{group_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a Group",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/groups/{{group_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "groups",
+                "{{group_id}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Group Member",
+      "item": [
+        {
+          "name": "List Group Members",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/groups/{{group_id}}/members?page=1&limit=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "groups",
+                "{{group_id}}",
+                "members"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Default 1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "description": "Default 10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Group Member",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"member_id\": \"xxxxxxx\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/groups/{{group_id}}/members",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "groups",
+                "{{group_id}}",
+                "members"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Group Member",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/groups/{{group_id}}/members/{{member_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "groups",
+                "{{group_id}}",
+                "members",
+                "{{member_id}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Apps",
+      "item": [
+        {
+          "name": "{app_id}",
+          "item": [
+            {
+              "name": "dsl",
+              "item": [
+                {
+                  "name": "Export DSL",
+                  "request": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{base_url}}/admin-api/v1/apps/:app_id/dsl?include_secret=false",
+                      "host": [
+                        "{{base_url}}"
+                      ],
+                      "path": [
+                        "admin-api",
+                        "v1",
+                        "apps",
+                        ":app_id",
+                        "dsl"
+                      ],
+                      "query": [
+                        {
+                          "key": "include_secret",
+                          "value": "false",
+                          "description": "When \"true\", the actual values of secret-type environment variables are preserved in the exported DSL. When \"false\" (default), their values are redacted to empty strings."
+                        }
+                      ],
+                      "variable": [
+                        {
+                          "key": "app_id",
+                          "value": "",
+                          "description": "UUID of the app to export"
+                        }
+                      ]
+                    },
+                    "description": "Export a single app's configuration as a YAML DSL file"
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Workspace App",
+      "item": [
+        {
+          "name": "{workspace_id}",
+          "item": [
+            {
+              "name": "dsl",
+              "item": [
+                {
+                  "name": "Import DSL",
+                  "request": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "file",
+                          "description": "YAML DSL file to import (max 10 MB)",
+                          "type": "file",
+                          "uuid": "00e16407-af50-48c3-8e23-26c182b89b02",
+                          "value": ""
+                        },
+                        {
+                          "key": "creator_email",
+                          "value": "hi@dify.ai",
+                          "description": "Email of the workspace member who will create the imported app",
+                          "type": "text",
+                          "uuid": "9ce3af7e-2b64-465b-b3c8-d64a475531d9"
+                        },
+                        {
+                          "key": "name",
+                          "value": "",
+                          "description": "Optional. Override the app name defined in DSL",
+                          "type": "text",
+                          "uuid": "cef377b0-5743-4002-a11d-aba975668181",
+                          "disabled": true
+                        },
+                        {
+                          "key": "description",
+                          "value": "",
+                          "description": "Optional. Override the app description defined in DSL",
+                          "type": "text",
+                          "uuid": "1b812449-6a37-4194-a466-baea8b36e313",
+                          "disabled": true
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{base_url}}/admin-api/v1/workspaces/:workspaceId/dsl/import",
+                      "host": [
+                        "{{base_url}}"
+                      ],
+                      "path": [
+                        "admin-api",
+                        "v1",
+                        "workspaces",
+                        ":workspaceId",
+                        "dsl",
+                        "import"
+                      ],
+                      "variable": [
+                        {
+                          "key": "workspaceId",
+                          "value": "",
+                          "description": "UUID of the target workspace"
+                        }
+                      ]
+                    },
+                    "description": "Import a YAML DSL file into a workspace to create a new app"
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Credential Directory",
+      "item": [
+        {
+          "name": "List Enterprise Credentials",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/credentials?limit=50",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "credentials"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "50",
+                  "description": "Page size up to 100."
+                },
+                {
+                  "key": "type",
+                  "value": "model",
+                  "description": "Optional. Use model or tool. Disable to see both.",
+                  "disabled": true
+                },
+                {
+                  "key": "plugin_id",
+                  "value": "{{model_plugin_id}}",
+                  "description": "Optional exact plugin ID. Use the matching tool plugin ID for tool credentials.",
+                  "disabled": true
+                },
+                {
+                  "key": "keyword",
+                  "value": "{{credential_name_keyword}}",
+                  "description": "Optional case-insensitive substring of the credential name.",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "{{credential_next_cursor}}",
+                  "description": "Optional. Use next_cursor from the previous page and keep the filters unchanged.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Browse model and tool credential metadata across the enterprise, including unassigned credentials. Results are paged by enterprise credential ID and contain no secret values. Use credential_id, plugin_id and plugin_version for assign_existing. Use the workspace model allocation list to check whether a model credential is active."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Model Credentials",
+      "item": [
+        {
+          "name": "Discover Installed Model Plugin Schemas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/model-plugins?plugin_id={{model_plugin_id}}&plugin_version={{model_plugin_version}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "model-plugins"
+              ],
+              "query": [
+                {
+                  "key": "plugin_id",
+                  "value": "{{model_plugin_id}}"
+                },
+                {
+                  "key": "plugin_version",
+                  "value": "{{model_plugin_version}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create and Assign Model Credentials",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{model_credentials_create_request_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/model-credential-jobs",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "model-credential-jobs"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operation\": \"create_and_assign\",\n  \"plugin_id\": \"{{model_plugin_id}}\",\n  \"plugin_version\": \"{{model_plugin_version}}\",\n  \"items\": [\n    {\n      \"item_ref\": \"student-001\",\n      \"workspace_id\": \"{{workspace_id}}\",\n      \"credential_scope\": \"provider\",\n      \"credentials\": {\n        \"api_key\": \"{{model_provider_api_key}}\"\n      },\n      \"activate\": true\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Submits an asynchronous job and returns HTTP 202 with a job ID. Use credentials fields from the selected plugin schema. For model scope supply model_type and model_name. Use a new request key for a new batch, and preserve item_ref when retrying a failed item."
+          },
+          "response": []
+        },
+        {
+          "name": "Assign Existing Model Credentials",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{model_credentials_assign_request_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/model-credential-jobs",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "model-credential-jobs"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operation\": \"assign_existing\",\n  \"plugin_id\": \"{{model_plugin_id}}\",\n  \"plugin_version\": \"{{model_plugin_version}}\",\n  \"items\": [\n    {\n      \"item_ref\": \"student-001\",\n      \"workspace_id\": \"{{workspace_id}}\",\n      \"credential_id\": \"{{model_credential_id}}\",\n      \"activate\": true\n    },\n    {\n      \"item_ref\": \"student-002\",\n      \"workspace_id\": \"{{second_workspace_id}}\",\n      \"credential_id\": \"{{model_credential_id}}\",\n      \"activate\": true\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Reuse an existing enterprise model credential by ID across two workspaces. Use List Enterprise Credentials to find the credential ID, plugin ID and version. Omit secrets. Set activate to select this credential for the provider or model in each target workspace. Submit up to 500 items and 1 MiB per request. Use a new Idempotency-Key for each batch and reuse it for an identical retry. HTTP 202 indicates acceptance. Poll the returned job ID for individual results."
+          },
+          "response": []
+        },
+        {
+          "name": "Rotate Assigned Model Credentials",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{model_credentials_rotate_request_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/model-credential-jobs",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "model-credential-jobs"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operation\": \"rotate\",\n  \"plugin_id\": \"{{model_plugin_id}}\",\n  \"plugin_version\": \"{{model_plugin_version}}\",\n  \"items\": [\n    {\n      \"item_ref\": \"rotation-001\",\n      \"workspace_id\": \"{{workspace_id}}\",\n      \"credential_id\": \"{{model_credential_id}}\",\n      \"expected_revision\": \"{{model_credential_revision}}\",\n      \"credentials\": {\n        \"api_key\": \"{{model_provider_api_key}}\"\n      }\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Use credential_id and revision from the allocation list. Only credentials assigned to a single workspace and not marked for all workspaces can be rotated. On success the workspace keeps the same credential ID and binding."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Model Credential Job and Item Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/model-credential-jobs/{{model_credential_job_id}}?limit=50",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "model-credential-jobs",
+                "{{model_credential_job_id}}"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "50"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Workspace Model Credential Allocations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/model-credentials?workspace_id={{workspace_id}}&plugin_id={{model_plugin_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "model-credentials"
+              ],
+              "query": [
+                {
+                  "key": "workspace_id",
+                  "value": "{{workspace_id}}"
+                },
+                {
+                  "key": "plugin_id",
+                  "value": "{{model_plugin_id}}"
+                }
+              ]
+            },
+            "description": "Inspect synchronized and active for this workspace. is_shared is true when is_all_tenant is set or the credential has multiple workspace allocations. workspace_count counts distinct workspaces with a stored allocation."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Tool Credentials",
+      "item": [
+        {
+          "name": "Assign Existing Tool Credentials",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{tool_credentials_assign_request_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tool-credential-jobs",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tool-credential-jobs"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operation\": \"assign_existing\",\n  \"plugin_id\": \"{{tool_plugin_id}}\",\n  \"plugin_version\": \"{{tool_plugin_version}}\",\n  \"items\": [\n    {\n      \"item_ref\": \"student-001\",\n      \"workspace_id\": \"{{workspace_id}}\",\n      \"credential_id\": \"{{tool_credential_id}}\",\n      \"activate\": true\n    },\n    {\n      \"item_ref\": \"student-002\",\n      \"workspace_id\": \"{{second_workspace_id}}\",\n      \"credential_id\": \"{{tool_credential_id}}\",\n      \"activate\": true\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Reuse an existing enterprise tool API key by credential ID. Use List Enterprise Credentials to find the credential ID, plugin ID and version. Omit secrets. OAuth credentials are unsupported. Set activate to select the workspace default without changing explicit workflow selections. Submit up to 500 items and 1 MiB per request. Use a new Idempotency-Key for each batch and reuse it for an identical retry. HTTP 202 indicates acceptance. Poll the returned job ID for individual results."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Tool Credential Job and Item Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tool-credential-jobs/{{tool_credential_job_id}}?limit=50",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tool-credential-jobs",
+                "{{tool_credential_job_id}}"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "50"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{secret_key}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://enterprise.dify.local/admin-api/v1",
+      "type": "string"
+    },
+    {
+      "key": "secret_key",
+      "value": "xxxxxxxxxxxxxxx",
+      "type": "string"
+    }
+  ]
+}

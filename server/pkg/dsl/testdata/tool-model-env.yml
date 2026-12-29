@@ -1,0 +1,30 @@
+app:
+  name: tool-model-env-sample
+kind: app
+version: "0.3.1"
+dependencies:
+  - type: marketplace
+    value:
+      marketplace_plugin_unique_identifier: langgenius/openai:0.3.8@abcdef0123456789
+workflow:
+  environment_variables:
+    - name: env1
+      value: env1-value
+      value_type: string
+    - name: env2
+      value: env2-value
+      value_type: secret
+  graph:
+    nodes:
+      - id: llm-node-1
+        data:
+          type: llm
+          model:
+            provider: langgenius/openai/openai
+            name: gpt-5.4-nano
+      - id: tool-node-1
+        data:
+          type: tool
+          provider_id: langgenius/tavily/tavily
+          provider_name: langgenius/tavily/tavily
+          is_team_authorization: false

@@ -1,0 +1,174 @@
+server:
+  http:
+    addr: ${SERVICE_HOST:0.0.0.0}
+    port: ${SERVICE_PORT:8082}
+    timeout: ${SERVER_TIMEOUT:60s}
+  grpc:
+    addr: ${GRPC_SERVICE_HOST:0.0.0.0}
+    port: ${GRPC_SERVICE_PORT:9000}
+    timeout: ${GRPC_SERVER_TIMEOUT:60s}
+  dify:
+    endpoint: ${DIFY_ENDPOINT:http://localhost:5001}
+    apiKey: ${DIFY_INNER_API_KEY:bMvX42VuiUvEag4VRLlWgV9hfQBJ6CYnCD3RdmUcsvM=}
+    timeout: ${DIFY_CLIENT_TIMEOUT:5s}
+    secretKey: ${DIFY_SECRET_KEY:uvsXOH/fNyQ4uU/qCMvxx6b1C5dTj6QznvgEAvXfr9zUvmOrwWeOhJYT}
+    consoleWebUrl: ${DIFY_CONSOLE_WEB_URL:http://localhost:3001}
+    consoleApiUrl: ${DIFY_CONSOLE_API_URL:http://localhost:5001}
+    webappUrl: ${DIFY_WEBAPP_URL:http://localhost:3001}
+    webappApiUrl: ${DIFY_WEBAPP_API_URL:http://localhost:5001}
+    serviceApiUrl: ${DIFY_API_URL:http://localhost:5001}
+  enterprise:
+    cleanupWorkspaceResources: ${ENTERPRISE_CLEANUP_WORKSPACE_RESOURCES:true}
+    jwtToken: ${DASHBOARD_JWT_SECRET_KEY:YxCMgzchW6pO4xxyPojcceGpTcXif4RYj9MFqECBPHQ=}
+    tokenPeriod: ${ACCESS_TOKEN_EXPIRE_MINUTES:60}
+    enterpriseUrl: ${ENTERPRISE_URL:http://enterprise.dify.local}
+    enterpriseVerifyLib: ${ENTERPRISE_VERIFY_LIB:/usr/lib/libdify_verify.wasm}
+    enterpriseLicenseMode: ${ENTERPRISE_LICENSE_MODE:online}
+    enterpriseLicenseServer: ${ENTERPRISE_LICENSE_SERVER:https://licenses.dify.ai/server}
+    apiSecretKey: ${ENTERPRISE_API_SECRET_KEY:bYZH2sJCzcFxCtroRLUhzbmnTLSrNb9GLr5dHq8rCdc=}
+    corsOrigins: ${CORS_ORIGINS:"http://localhost:3000,http://localhost:3001,http://localhost:5001,http://localhost:3002"}
+    enterpriseSecretKeySalt: ${ENTERPRISE_SECRET_KEY_SALT:5f6a04d1b8a2b3c7d57dbe3c41a1c023}
+    consoleSsoSkipCertVerify: ${CONSOLE_SSO_SKIP_CERT_VERIFY:false}
+    webSsoSkipCertVerify: ${WEB_SSO_SKIP_CERT_VERIFY:false}
+    dashboardSsoSkipCertVerify: ${DASHBOARD_SSO_SKIP_CERT_VERIFY:false}
+    ssoHttpTimeout: ${SSO_HTTP_TIMEOUT:30s}
+    dashboard_default_email: ${DASHBOARD_EMAIL:"dashboard@dify.ai"}
+    dashboard_default_password: ${DASHBOARD_PASSWORD:"difyai123456"}
+    # MQ broker shares the main data.redis instance — no separate broker
+    # connection is configured. Producer/consumer shard count stays here
+    # because it is a wire-protocol parameter, not a broker property.
+    auditMqShardCount: ${MQ_SHARD_COUNT:1}
+    plugin_manager_http_addr: ${PLUGIN_MANAGER_HTTP_ADDR:http://localhost:8084}
+    plugin_manager_inner_api_secret_key: ${PLUGIN_MANAGER_INNER_API_SECRET_KEY:difyai123456}
+    plugin_manager_client_timeout: ${PLUGIN_MANAGER_CLIENT_TIMEOUT:60s}
+    resourceGroupStateSamplingInterval: ${RESOURCE_GROUP_STATE_SAMPLING_INTERVAL:20s}
+    resourceGroupMetadataSamplingInterval: ${RESOURCE_GROUP_METADATA_SAMPLING_INTERVAL:600s}
+    resourceGroupEnabled: ${RESOURCE_GROUP_ENABLED:false}
+    workspace_sync_cron: ${WORKSPACE_SYNC_CRON:"*/5 * * * *"}
+    workspace_sync_timeout: ${WORKSPACE_SYNC_TIMEOUT:30s}
+    # Rate limit for failed email/password login attempts per 24 hours
+    failed_email_password_login_rate_limit: ${FAILED_EMAIL_PASSWORD_LOGIN_RATE_LIMIT:6}
+    # Base64 encoded 32-byte AES-256 key for encrypting password_strength_cipher and password_policy (openssl rand -base64 32)
+    password_encryption_key: ${PASSWORD_ENCRYPTION_KEY:xHBzZKP288fiIUdCkYJW5Px/16kCqkJucXue6x/97eo=}
+    oss_max_object_size_mb: ${OSS_MAX_OBJECT_SIZE_MB:10}
+    oss_max_concurrent_requests: ${OSS_MAX_CONCURRENT_REQUESTS:32}
+  app_runner:
+    image: ${APP_RUNNER_IMAGE:}
+    control_signing_key: ${APP_RUNNER_CONTROL_SIGNING_KEY:}
+    control_endpoint: ${APP_RUNNER_CONTROL_ENDPOINT:}
+    worker_pool_size: ${APP_RUNNER_WORKER_POOL_SIZE:0}
+    reconcile_interval_sec: ${APP_RUNNER_RECONCILE_INTERVAL_SEC:10}
+    image_pull_secrets: ${APP_RUNNER_IMAGE_PULL_SECRETS:}
+    code_execution_endpoint: ${APP_RUNNER_CODE_EXECUTION_ENDPOINT:}
+    code_execution_api_key: ${APP_RUNNER_CODE_EXECUTION_API_KEY:}
+    plugin_daemon_endpoint: ${APP_RUNNER_PLUGIN_DAEMON_ENDPOINT:}
+    multimodal_send_format: ${MULTIMODAL_SEND_FORMAT:}
+    ssrf_proxy:
+      all_url: ${SSRF_PROXY_ALL_URL:}
+      http_url: ${SSRF_PROXY_HTTP_URL:}
+      https_url: ${SSRF_PROXY_HTTPS_URL:}
+    observability:
+      otlp_endpoint: ${APP_RUNNER_OTEL_ENDPOINT:}
+      otlp_protocol: ${APP_RUNNER_OTEL_PROTOCOL:grpc}
+      traces_sampler_ratio: ${APP_RUNNER_OTEL_TRACES_SAMPLER_RATIO:1.0}
+      otlp_auth_header: ${APP_RUNNER_OTLP_AUTH:}
+      include_content: ${APP_RUNNER_OTEL_INCLUDE_CONTENT:false}
+      runtime_signals_enabled: ${APP_RUNNER_OTEL_RUNTIME_SIGNALS_ENABLED:false}
+      telemetry_logs_stdout_enabled: ${APP_RUNNER_TELEMETRY_LOGS_STDOUT_ENABLED:true}
+  app_runner_log:
+    retention_days: ${APP_RUNNER_LOG_RETENTION_DAYS:30}
+    cleanup_cron: ${APP_RUNNER_LOG_CLEANUP_CRON:0 0 * * *}
+    cleanup_timeout: ${APP_RUNNER_LOG_CLEANUP_TIMEOUT:600s}
+  app_deploy:
+    webapp_passport_signing_key: ${WEBAPP_PASSPORT_SIGNING_KEY:}
+    webapp_passport_ttl: ${WEBAPP_PASSPORT_TTL:3600s}
+    cluster_role_enabled: ${APP_DEPLOY_CLUSTER_ROLE_ENABLED:false}
+    workflow_max_execution_time_sec: ${WORKFLOW_MAX_EXECUTION_TIME:1200}
+    workflow_max_execution_steps: ${WORKFLOW_MAX_EXECUTION_STEPS:500}
+    instance_stale_threshold: ${APP_DEPLOY_INSTANCE_STALE_THRESHOLD:150s}
+    instance_ack_grace: ${APP_DEPLOY_INSTANCE_ACK_GRACE:120s}
+    instance_reload_grace: ${APP_DEPLOY_INSTANCE_RELOAD_GRACE:120s}
+
+data:
+  auto_migrate: ${DB_AUTO_MIGRATE:true}
+  db_instance:
+    engine: ${DB_ENGINE:postgres}
+    host: ${DB_HOST:localhost}
+    port: ${DB_PORT:5432}
+    timezone: ${DB_TZ:UTC}
+
+    dialect_options:
+      postgres:
+        ssl_mode: ${DB_SSL_MODE:disable}
+        uri_scheme: ${DB_URI_SCHEME:postgresql}
+        extras: ${DB_EXTRAS:""}
+      mysql:
+        params: ${DB_PARAMS:"charset=utf8mb4&parseTime=true&loc=UTC"}
+        tls: ${DB_TLS:false}
+  dify_db:
+    name: ${DIFY_DB_NAME:dify}
+    user: ${DIFY_DB_USER:}
+    password: ${DIFY_DB_PASS:}
+  enterprise_db:
+    name: ${ENTERPRISE_DB_NAME:enterprise}
+    user: ${ENTERPRISE_DB_USER:}
+    password: ${ENTERPRISE_DB_PASS:}
+  redis:
+    # REDIS_MODE picks the active block. Allowed: "standalone" | "sentinel".
+    # Required — an empty mode is a hard startup error.
+    mode: ${REDIS_MODE:standalone}
+    standalone:
+      addr: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+    sentinel:
+      addrs: ${REDIS_SENTINEL_ADDRS:}
+      service_name: ${REDIS_SENTINEL_SERVICE_NAME:}
+      sentinel_username: ${REDIS_SENTINEL_USERNAME:}
+      sentinel_password: ${REDIS_SENTINEL_PASSWORD:}
+    common:
+      username: ${REDIS_USERNAME:}
+      password: ${REDIS_PASSWORD:difyai123456}
+      db: ${REDIS_DB:0}
+      use_ssl: ${REDIS_USE_SSL:false}
+      read_timeout: ${REDIS_READ_TIMEOUT:1s}
+      write_timeout: ${REDIS_WRITE_TIMEOUT:1s}
+      dial_timeout: ${REDIS_DIAL_TIMEOUT:10s}
+      max_retries: ${REDIS_MAX_RETRIES:3}
+      use_azure_managed_identity: ${REDIS_USE_AZURE_MANAGED_IDENTITY:false}
+  oss:
+    storage_type: ${STORAGE_TYPE:local}
+    storage_bucket_name: ${STORAGE_BUCKET_NAME:}
+    storage_local_path: ${STORAGE_LOCAL_PATH:./data}
+    s3_use_aws_managed_iam: ${S3_USE_AWS_MANAGED_IAM:false}
+    s3_endpoint: ${S3_ENDPOINT:}
+    s3_region: ${S3_REGION:}
+    s3_access_key: ${S3_ACCESS_KEY:}
+    s3_secret_key: ${S3_SECRET_KEY:}
+    s3_use_path_style: ${S3_USE_PATH_STYLE:false}
+    use_aws_s3: ${USE_AWS_S3:false}
+    azure_blob_account_name: ${AZURE_BLOB_ACCOUNT_NAME:}
+    azure_blob_account_key: ${AZURE_BLOB_ACCOUNT_KEY:}
+    azure_blob_container_name: ${AZURE_BLOB_CONTAINER_NAME:}
+    azure_blob_account_url: ${AZURE_BLOB_ACCOUNT_URL:}
+    azure_blob_storage_container_name: ${AZURE_BLOB_STORAGE_CONTAINER_NAME:}
+    azure_blob_storage_connection_string: ${AZURE_BLOB_STORAGE_CONNECTION_STRING:}
+    azure_blob_storage_use_managed_identity: ${AZURE_BLOB_STORAGE_USE_MANAGED_IDENTITY:false}
+    aliyun_oss_access_key: ${ALIYUN_OSS_ACCESS_KEY:}
+    aliyun_oss_secret_key: ${ALIYUN_OSS_SECRET_KEY:}
+    aliyun_oss_endpoint: ${ALIYUN_OSS_ENDPOINT:}
+    aliyun_oss_region: ${ALIYUN_OSS_REGION:}
+    aliyun_oss_auth_version: ${ALIYUN_OSS_AUTH_VERSION:}
+    aliyun_oss_path: ${ALIYUN_OSS_PATH:}
+    google_storage_service_account_json_base64: ${GOOGLE_STORAGE_SERVICE_ACCOUNT_JSON_BASE64:}
+    gcs_credentials: ${GCS_CREDENTIALS:}
+    tencent_cos_secret_id: ${TENCENT_COS_SECRET_ID:}
+    tencent_cos_secret_key: ${TENCENT_COS_SECRET_KEY:}
+    tencent_cos_region: ${TENCENT_COS_REGION:}
+    tencent_cos_scheme: ${TENCENT_COS_SCHEME:http}
+    huawei_obs_access_key: ${HUAWEI_OBS_ACCESS_KEY:}
+    huawei_obs_secret_key: ${HUAWEI_OBS_SECRET_KEY:}
+    huawei_obs_server: ${HUAWEI_OBS_SERVER:}
+    volcengine_tos_secret_key: ${VOLCENGINE_TOS_SECRET_KEY:}
+    volcengine_tos_access_key: ${VOLCENGINE_TOS_ACCESS_KEY:}
+    volcengine_tos_endpoint: ${VOLCENGINE_TOS_ENDPOINT:}
+    volcengine_tos_region: ${VOLCENGINE_TOS_REGION:}

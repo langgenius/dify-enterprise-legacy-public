@@ -1,0 +1,143 @@
+syntax = "proto3";
+package dify.enterprise.api.appdeploy.v1;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/appdeploy/v1;v1";
+
+import "google/api/annotations.proto";
+import "google/api/field_behavior.proto";
+import "google/protobuf/timestamp.proto";
+import "pagination/pagination.proto";
+import "validate/validate.proto";
+import "v1/appdeploy_common.proto";
+
+service DashboardDeploymentOperationService {
+  rpc ListDeploymentOperations(ListDeploymentOperationsRequest)
+      returns (ListDeploymentOperationsResponse) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/app-deploy/deployment-operations"
+    };
+  }
+
+  rpc ListOperationApps(ListOperationAppsRequest)
+      returns (ListOperationAppsResponse) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/app-deploy/deployment-operations/apps"
+    };
+  }
+}
+
+enum DeploymentOperationType {
+  DEPLOYMENT_OPERATION_TYPE_UNSPECIFIED = 0;
+  DEPLOYMENT_OPERATION_TYPE_DEPLOY = 1;
+  DEPLOYMENT_OPERATION_TYPE_UNDEPLOY = 2;
+}
+
+enum DeploymentOperationStatus {
+  DEPLOYMENT_OPERATION_STATUS_UNSPECIFIED = 0;
+  DEPLOYMENT_OPERATION_STATUS_IN_PROGRESS = 1;
+  DEPLOYMENT_OPERATION_STATUS_SUCCEEDED = 2;
+  DEPLOYMENT_OPERATION_STATUS_FAILED = 3;
+}
+
+enum DeploymentOperationOutcome {
+  DEPLOYMENT_OPERATION_OUTCOME_UNSPECIFIED = 0;
+  DEPLOYMENT_OPERATION_OUTCOME_IN_PROGRESS = 1;
+  DEPLOYMENT_OPERATION_OUTCOME_SUCCEEDED = 2;
+  DEPLOYMENT_OPERATION_OUTCOME_FAILED = 3;
+}
+
+enum DeploymentOperationFailureCode {
+  DEPLOYMENT_OPERATION_FAILURE_CODE_UNSPECIFIED = 0;
+  DEPLOYMENT_OPERATION_FAILURE_CODE_DEPLOYMENT_IN_PROGRESS = 1;
+  DEPLOYMENT_OPERATION_FAILURE_CODE_NOTHING_TO_UNDEPLOY = 2;
+  DEPLOYMENT_OPERATION_FAILURE_CODE_DEPLOYMENT_STATE_CHANGED = 3;
+  DEPLOYMENT_OPERATION_FAILURE_CODE_APPLICATION_UNAVAILABLE = 4;
+  DEPLOYMENT_OPERATION_FAILURE_CODE_TARGET_ENVIRONMENT_UNAVAILABLE = 5;
+  DEPLOYMENT_OPERATION_FAILURE_CODE_TARGET_ENVIRONMENT_REMOVED = 6;
+  DEPLOYMENT_OPERATION_FAILURE_CODE_TARGET_ENVIRONMENT_INVALID = 7;
+  DEPLOYMENT_OPERATION_FAILURE_CODE_TARGET_ENVIRONMENT_ACCESS_DENIED = 8;
+  DEPLOYMENT_OPERATION_FAILURE_CODE_VERSION_UNAVAILABLE = 9;
+  DEPLOYMENT_OPERATION_FAILURE_CODE_VERSION_NOT_DEPLOYABLE = 10;
+  DEPLOYMENT_OPERATION_FAILURE_CODE_REQUIRED_CONFIGURATION_MISSING = 11;
+  DEPLOYMENT_OPERATION_FAILURE_CODE_DEPLOYMENT_CONFIGURATION_INVALID = 12;
+  DEPLOYMENT_OPERATION_FAILURE_CODE_CREDENTIAL_UNAVAILABLE = 13;
+  DEPLOYMENT_OPERATION_FAILURE_CODE_RUNTIME_UNAVAILABLE = 14;
+  DEPLOYMENT_OPERATION_FAILURE_CODE_DEPLOYMENT_TIMEOUT = 15;
+  DEPLOYMENT_OPERATION_FAILURE_CODE_DEPLOYMENT_INTERRUPTED = 16;
+  DEPLOYMENT_OPERATION_FAILURE_CODE_INTERNAL_ERROR = 17;
+  DEPLOYMENT_OPERATION_FAILURE_CODE_ENVIRONMENT_CPU_POOL_EXHAUSTED = 18;
+  DEPLOYMENT_OPERATION_FAILURE_CODE_APP_RUNNER_ENV_CPU_LIMIT_EXCEEDED = 19;
+}
+
+message WorkflowVersion {
+  string version = 1;
+  string marked_name = 2 [json_name = "marked_name"];
+  string id = 3 [(google.api.field_behavior) = REQUIRED];
+  string marked_comment = 4 [json_name = "marked_comment"];
+  optional int32 version_number = 5 [json_name = "version_number"];
+  double created_at = 6 [json_name = "created_at"];
+  SimpleAccount created_by = 7 [json_name = "created_by"];
+  // dsl_hash tells two versions apart when they share a name.
+  string dsl_hash = 8 [json_name = "dsl_hash"];
+}
+
+message DeploymentOperation {
+  string id = 1 [(google.api.field_behavior) = REQUIRED];
+  DeploymentOperationType type = 2 [(google.api.field_behavior) = REQUIRED];
+  DeploymentOperationOutcome outcome = 3
+      [(google.api.field_behavior) = REQUIRED];
+  NamedRef workspace = 4 [(google.api.field_behavior) = REQUIRED];
+  Operator operator = 5 [(google.api.field_behavior) = REQUIRED];
+  NamedRef app = 6 [(google.api.field_behavior) = REQUIRED];
+  NamedRef environment = 7 [(google.api.field_behavior) = REQUIRED];
+  WorkflowVersion version = 8 [(google.api.field_behavior) = REQUIRED];
+  DeploymentOperationFailureCode failure_code = 9;
+  string failure_message = 13;
+  google.protobuf.Timestamp requested_at = 10
+      [(google.api.field_behavior) = REQUIRED];
+  google.protobuf.Timestamp finalized_at = 11;
+  optional int64 duration_milliseconds = 12;
+}
+
+message ListDeploymentOperationsRequest {
+  optional google.protobuf.Timestamp since = 1;
+  optional google.protobuf.Timestamp until = 2;
+  repeated string workspace_ids = 3
+      [(validate.rules).repeated.items.string.uuid = true];
+  repeated string app_ids = 4
+      [(validate.rules).repeated.items.string.uuid = true];
+  repeated string environment_ids = 5
+      [(validate.rules).repeated.items.string.uuid = true];
+  repeated string operator_ids = 6
+      [(validate.rules).repeated.items.string.uuid = true];
+  repeated DeploymentOperationType operation_types = 7;
+  repeated DeploymentOperationOutcome outcomes = 8;
+  repeated DeploymentOperationFailureCode failure_codes = 9;
+  int32 page_number = 10 [(validate.rules).int32 = { gte: 1 }];
+  int32 results_per_page = 11 [(validate.rules).int32 = { gte: 1, lte: 100 }];
+}
+
+message ListDeploymentOperationsResponse {
+  repeated DeploymentOperation data = 1
+      [(google.api.field_behavior) = REQUIRED];
+  pagination.Pagination pagination = 2 [(google.api.field_behavior) = REQUIRED];
+}
+
+message ListOperationAppsRequest {
+  optional string environment_id = 1 [(validate.rules).string.uuid = true];
+  optional string workspace_id = 2 [(validate.rules).string.uuid = true];
+  optional string search = 3 [(validate.rules).string.max_len = 128];
+  int32 page_number = 4 [(validate.rules).int32 = { gte: 1 }];
+  int32 results_per_page = 5 [(validate.rules).int32 = { gte: 1, lte: 100 }];
+}
+
+message ListOperationAppsResponse {
+  repeated OperationApp data = 1 [(google.api.field_behavior) = REQUIRED];
+  pagination.Pagination pagination = 2 [(google.api.field_behavior) = REQUIRED];
+}
+
+message OperationApp {
+  string id = 1;
+  string workspace_id = 2;
+  string display_name = 3;
+}

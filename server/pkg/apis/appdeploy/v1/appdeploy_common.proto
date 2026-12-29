@@ -1,0 +1,164 @@
+syntax = "proto3";
+package dify.enterprise.api.appdeploy.v1;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/appdeploy/v1;v1";
+
+import "google/api/field_behavior.proto";
+import "google/protobuf/timestamp.proto";
+import "validate/validate.proto";
+import "v1/appdeploy_error.proto";
+
+enum PluginCategory {
+  PLUGIN_CATEGORY_UNSPECIFIED = 0;
+  PLUGIN_CATEGORY_MODEL = 1;
+  PLUGIN_CATEGORY_TOOL = 2;
+}
+
+enum EnvironmentStatus {
+  ENVIRONMENT_STATUS_UNSPECIFIED = 0;
+  ENVIRONMENT_STATUS_PENDING = 1;
+  ENVIRONMENT_STATUS_READY = 2;
+  ENVIRONMENT_STATUS_FAILED = 3;
+  ENVIRONMENT_STATUS_DELETING = 4;
+}
+
+enum EnvironmentMode {
+  ENVIRONMENT_MODE_UNSPECIFIED = 0;
+  ENVIRONMENT_MODE_SHARED = 1;
+  ENVIRONMENT_MODE_ISOLATED = 2;
+}
+
+enum EnvironmentBackend {
+  ENVIRONMENT_BACKEND_UNSPECIFIED = 0;
+  ENVIRONMENT_BACKEND_KUBERNETES = 1;
+  ENVIRONMENT_BACKEND_EXTERNAL = 2;
+}
+
+enum RuntimeState {
+  RUNTIME_STATE_UNSPECIFIED = 0;
+  RUNTIME_STATE_UNDEPLOYED = 1;
+  RUNTIME_STATE_RUNNING = 2;
+  RUNTIME_STATE_STARTING = 3;
+  RUNTIME_STATE_STOPPING = 4;
+  RUNTIME_STATE_ERROR = 5;
+  RUNTIME_STATE_UNKNOWN = 6;
+}
+
+enum EnvVarValueType {
+  ENV_VAR_VALUE_TYPE_UNSPECIFIED = 0;
+  ENV_VAR_VALUE_TYPE_STRING = 1;
+  ENV_VAR_VALUE_TYPE_NUMBER = 2;
+  ENV_VAR_VALUE_TYPE_SECRET = 3;
+  ENV_VAR_VALUE_TYPE_LLM = 4;
+}
+
+enum EnvVarValueSource {
+  ENV_VAR_VALUE_SOURCE_UNSPECIFIED = 0;
+  ENV_VAR_VALUE_SOURCE_CONFIGURED = 1;
+  ENV_VAR_VALUE_SOURCE_LAST_DEPLOYED = 2;
+  ENV_VAR_VALUE_SOURCE_CUSTOM = 3;
+}
+
+message Error {
+  ErrorReason reason = 1;
+  string message = 2;
+  string phase = 3;
+  google.protobuf.Timestamp occurred_at = 4;
+  string detail_code = 5;
+}
+
+enum OperatorType {
+  OPERATOR_TYPE_UNSPECIFIED = 0;
+  OPERATOR_TYPE_END_USER = 1;
+  OPERATOR_TYPE_ACCOUNT = 2;
+  OPERATOR_TYPE_SERVICE_ACCOUNT = 3;
+  OPERATOR_TYPE_SYSTEM = 4;
+  OPERATOR_TYPE_DASHBOARD_ACCOUNT = 5;
+}
+
+message Operator {
+  OperatorType type = 1 [(google.api.field_behavior) = REQUIRED];
+  string id = 2 [(google.api.field_behavior) = REQUIRED];
+  string display_name = 3
+      [json_name = "display_name", (google.api.field_behavior) = REQUIRED];
+}
+
+message NamedRef {
+  string id = 1 [(google.api.field_behavior) = REQUIRED];
+  string display_name = 2 [(google.api.field_behavior) = REQUIRED];
+}
+
+// SimpleAccount mirrors the account shape Dify's console API returns, so a
+// client can render an account the same way whichever API it came from.
+message SimpleAccount {
+  string id = 1 [(google.api.field_behavior) = REQUIRED];
+  string name = 2;
+  string email = 3;
+}
+
+message Environment {
+  string id = 1 [(google.api.field_behavior) = REQUIRED];
+  string display_name = 2 [(google.api.field_behavior) = REQUIRED];
+  string description = 3 [(google.api.field_behavior) = REQUIRED];
+  EnvironmentMode mode = 4 [(google.api.field_behavior) = REQUIRED];
+  EnvironmentBackend backend = 5 [(google.api.field_behavior) = REQUIRED];
+  EnvironmentStatus status = 6 [(google.api.field_behavior) = REQUIRED];
+  string status_message = 7 [(google.api.field_behavior) = REQUIRED];
+  Error last_error = 8;
+  string namespace = 9;
+  int32 cpu_pool_millicores = 10 [
+    (validate.rules).int32.gte = 100,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  google.protobuf.Timestamp created_at = 11
+      [(google.api.field_behavior) = REQUIRED];
+  google.protobuf.Timestamp updated_at = 12
+      [(google.api.field_behavior) = REQUIRED];
+  // memory is present only when this environment owns a runner to size, which
+  // is to say only in shared mode.
+  optional RunnerMemory memory = 13;
+  // usage is what the pool currently holds, counting only the apps that occupy
+  // it. Present only where a pool is divided, which is to say in isolated mode.
+  optional EnvironmentPoolUsage usage = 14;
+}
+
+message EnvironmentPoolUsage {
+  int32 occupied_cpu_millicores = 1
+      [(validate.rules).int32.gte = 0, (google.api.field_behavior) = REQUIRED];
+  int32 app_count = 2 [(google.api.field_behavior) = REQUIRED];
+}
+
+// EnvironmentPoolComposition names the largest few apps drawing on a pool and
+// sums the rest, because a bar with forty segments says less than one with five
+// and a remainder.
+message EnvironmentPoolComposition {
+  repeated EnvironmentPoolShare top_apps = 1;
+  int32 other_cpu_millicores = 2 [(validate.rules).int32.gte = 0];
+  int32 other_app_count = 3;
+}
+
+message EnvironmentPoolShare {
+  NamedRef app = 1 [(google.api.field_behavior) = REQUIRED];
+  int32 isolated_cpu_millicores = 2 [
+    (validate.rules).int32.gte = 100,
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+// RunnerMemory sizes one app-runner. max_mib is absent when the operator chose
+// nothing, in which case the runner gets effective_max_mib.
+message RunnerMemory {
+  optional int64 max_mib = 1;
+  int64 effective_max_mib = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
+  int64 min_mib = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
+}
+
+// RunnerSizing describes a runner an app owns outright, so it is present only
+// in an isolated environment; elsewhere the runner belongs to the environment.
+message RunnerSizing {
+  int32 isolated_cpu_millicores = 1 [
+    (validate.rules).int32.gte = 100,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  RunnerMemory memory = 2 [(google.api.field_behavior) = REQUIRED];
+}

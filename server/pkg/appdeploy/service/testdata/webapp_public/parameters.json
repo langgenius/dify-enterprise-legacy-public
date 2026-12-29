@@ -1,0 +1,65 @@
+{
+  "user_input_form": [
+    {
+      "text-input": {
+        "variable": "question",
+        "label": "Question",
+        "required": true,
+        "default": null,
+        "max_length": 120
+      }
+    },
+    {
+      "file": {
+        "variable": "attachment",
+        "label": "Attachment",
+        "required": false,
+        "allowed_file_types": [
+          "image"
+        ]
+      }
+    }
+  ],
+  "file_upload": {
+    "enabled": true,
+    "allowed_file_types": [
+      "image"
+    ],
+    "allowed_file_extensions": [
+      ".png"
+    ]
+  },
+  "system_parameters": {
+    "file_size_limit": 15,
+    "image_file_size_limit": 10,
+    "audio_file_size_limit": 50,
+    "video_file_size_limit": 100,
+    "workflow_file_upload_limit": 10
+  },
+  "text_to_speech": {
+    "enabled": false
+  },
+  "speech_to_text": {
+    "enabled": false
+  },
+  "more_like_this": {
+    "enabled": false
+  },
+  "sensitive_word_avoidance": {
+    "enabled": false
+  },
+  "opening_statement": "Ask me about the contract.",
+  "suggested_questions": [
+    "What is the term?",
+    "Who signs it?"
+  ],
+  "suggested_questions_after_answer": {
+    "enabled": false
+  },
+  "retriever_resource": {
+    "enabled": false
+  },
+  "annotation_reply": {
+    "enabled": false
+  }
+}

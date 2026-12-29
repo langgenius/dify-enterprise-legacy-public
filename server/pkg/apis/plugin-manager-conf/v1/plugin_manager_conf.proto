@@ -1,0 +1,117 @@
+syntax = "proto3";
+package dify.enterprise.api.plugin_manager_conf;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/plugin-manager-conf/v1;conf";
+import "google/protobuf/duration.proto";
+
+import "common/conf.proto";
+
+message Bootstrap {
+  Server server = 1;
+  Data data = 2;
+  dify.enterprise.common.conf.Environment environment = 3;
+}
+
+message Server {
+  message HTTP {
+    string network = 1;
+    string addr = 2;
+    google.protobuf.Duration timeout = 3;
+    int32 port = 4;
+  }
+  message GRPC {
+    string network = 1;
+    string addr = 2;
+    google.protobuf.Duration timeout = 3;
+    int32 port = 4;
+  }
+  message PluginManager {
+    string cors_origins = 1;
+    string enterprise_jwt_token = 2;
+    string enterprise_grpc_addr = 3;
+    string credential_sync_cron = 4;
+    google.protobuf.Duration credential_sync_timeout = 5;
+    string enterprise_http_addr = 6;
+    reserved 7;  // was enterprise_api_key
+    string inner_api_secret_key = 8;
+    string namespace = 9;
+
+    string plugin_cpu_request = 10;
+    string plugin_memory_request = 11;
+    int32 grpc_worker_limit = 12;
+    bool plugin_dr_enabled = 13;
+    google.protobuf.Duration all_workspace_plugin_timeout = 14;
+  }
+  message Enterprise {
+    string jwt_token = 1;
+    string enterprise_url = 2;
+  }
+  HTTP http = 1;
+  GRPC grpc = 2;
+  PluginManager plugin_manager = 3;
+  Enterprise enterprise = 4;
+}
+
+message Data {
+  message DifyInnerApi {
+    string endpoint = 1;
+    string api_key = 2;
+  }
+
+  message DaemonClient {
+    string endpoint = 1;
+    string server_key = 2;
+    google.protobuf.Duration timeout = 3;
+    int32 retry_count = 4;
+    string admin_api_key = 5;
+  }
+
+  // plugin-manager collects metrics from k8s nodes
+  message Metrics {
+    string tmp_dir = 1;
+    google.protobuf.Duration retain_period = 2;
+    int64 tsdb_block_size_limit_bytes = 3;
+    google.protobuf.Duration scrape_timeout = 4;
+    google.protobuf.Duration scrape_interval = 5;
+    // disabled, prometheus, cadvisor
+    string source = 6;
+  }
+
+  // use prometheus as the metrics source directly
+  // prometheus has higher priority than metrics
+  message Prometheus {
+    bool enabled = 1;
+    // required when enabled is true
+    optional string endpoint = 2;
+    optional google.protobuf.Duration timeout = 3;
+    optional string username = 4;
+    optional string password = 5;
+    bool insecure = 6;
+  }
+
+  message Marketplace {
+    string url = 1;
+    bool enabled = 2;
+  }
+
+  // Tag 6 was an unused `mq` field. plugin-manager has no MQ producer or
+  // consumer; the field shipped with no Go reader, so dropping it removes
+  // operator-facing dead config. Reintroduce as tag 6 if a real consumer
+  // lands.
+  reserved 6;
+  reserved "mq";
+
+  dify.enterprise.common.conf.DbInstance db_instance = 1;
+  dify.enterprise.common.conf.DatabaseRef enterprise_db = 2;
+  dify.enterprise.common.conf.DatabaseRef plugin_db = 3;
+  dify.enterprise.common.conf.DatabaseRef dify_db = 4;
+  dify.enterprise.common.conf.Redis redis = 5;
+  DaemonClient daemon_client = 7;
+  Metrics metrics = 8;
+  Prometheus prometheus = 9;
+  Marketplace marketplace = 10;
+  reserved 11;
+  reserved "enterprise_client";
+  dify.enterprise.common.conf.KeyProviderConfig key_provider = 12;
+  DifyInnerApi dify_inner_api = 13;
+}

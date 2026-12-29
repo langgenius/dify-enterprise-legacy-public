@@ -1,0 +1,331 @@
+syntax = "proto3";
+
+package dify.enterprise.api.enterprise;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/enterprise/v1;v1";
+
+import "google/api/annotations.proto";
+import "google/protobuf/field_mask.proto";
+import "google/protobuf/timestamp.proto";
+import "validate/validate.proto";
+
+// The deployment has at most one current IM Channel, shared by all workspaces.
+// Every method requires an authenticated EE enterprise administrator.
+// Error reasons refer to ErrorReason in enterprise_error.proto.
+service EnterpriseIMChannel {
+  // Available even when no Channel is configured.
+  rpc ListIMChannelProviders(ListIMChannelProvidersRequest)
+  returns (ListIMChannelProvidersResponse) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/integrations/im/channel-providers"
+    };
+  }
+
+  // An empty collection means unconfigured.
+  rpc ListIMChannels(ListIMChannelsRequest) returns (ListIMChannelsResponse) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/integrations/im/channels"
+    };
+  }
+
+  // A replaced or deleted ID returns HUMAN_INPUT_CHANNEL_NOT_FOUND.
+  rpc GetIMChannel(GetIMChannelRequest) returns (GetIMChannelResponse) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/integrations/im/channels/{channel_id}"
+    };
+  }
+
+  // Returns HUMAN_INPUT_CHANNEL_ALREADY_CONFIGURED if a Channel already exists.
+  // Success does not start contact sync.
+  rpc CreateIMChannel(CreateIMChannelRequest) returns (IMChannel) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/integrations/im/channels"
+      body: "*"
+    };
+  }
+
+  // Preserves the Channel ID and bindings. Provider or provider-tenant changes
+  // return HUMAN_INPUT_REPLACEMENT_REQUIRED; use ReplaceIMChannel.
+  // A stale revision returns HUMAN_INPUT_PROVIDER_CONFIGURATION_UPDATED without
+  // changes; reload configuration before reapplying edits.
+  rpc UpdateIMChannel(UpdateIMChannelRequest) returns (IMChannel) {
+    option (google.api.http) = {
+      patch: "/v1/dashboard/api/integrations/im/channels/{channel_id}"
+      body : "*"
+    };
+  }
+
+  // The old Channel's identities, bindings and sync runs become unavailable.
+  // A missing ID returns HUMAN_INPUT_CHANNEL_NOT_FOUND. A stale revision
+  // returns HUMAN_INPUT_PROVIDER_CONFIGURATION_UPDATED without changes.
+  rpc DeleteIMChannel(DeleteIMChannelRequest)
+  returns (DeleteIMChannelResponse) {
+    option (google.api.http) = {
+      delete: "/v1/dashboard/api/integrations/im/channels/{channel_id}"
+    };
+  }
+
+  // Returns a new Channel ID and invalidates the old Channel's identities,
+  // default bindings. Requires complete new credentials
+  // and the old Channel's revision. If it fails, the old Channel is unchanged.
+  // Success does not start contact sync.
+  rpc ReplaceIMChannel(ReplaceIMChannelRequest) returns (IMChannel) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/integrations/im/channels/{channel_id}:replace"
+      body: "*"
+    };
+  }
+
+  // Uses only submitted credentials. Configuration and saved connection status
+  // are unchanged; no contact sync starts.
+  rpc TestIMChannel(TestIMChannelRequest) returns (TestIMChannelResponse) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/integrations/im/channels:test"
+      body: "*"
+    };
+  }
+
+  // Leaves configuration, connection status and revision unchanged. A stale
+  // revision returns HUMAN_INPUT_PROVIDER_CONFIGURATION_UPDATED. A successful
+  // test does not prevent a later save from returning the same error.
+  rpc TestSavedIMChannel(TestSavedIMChannelRequest)
+  returns (TestIMChannelResponse) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/integrations/im/channels/{channel_id}:test"
+      body: "*"
+    };
+  }
+}
+
+enum IMProvider {
+  IM_PROVIDER_UNSPECIFIED = 0;
+  IM_PROVIDER_FEISHU      = 1;
+  IM_PROVIDER_LARK        = 2;
+  IM_PROVIDER_SLACK       = 3;
+  IM_PROVIDER_DING_TALK   = 4;
+  IM_PROVIDER_MS_TEAMS    = 5;
+  IM_PROVIDER_WE_COM      = 6;
+}
+
+// Last known connection state. Reading a Channel does not refresh this state.
+enum IMChannelStatus {
+  IM_CHANNEL_STATUS_UNSPECIFIED         = 0;
+  IM_CHANNEL_STATUS_CONNECTED           = 1;
+  IM_CHANNEL_STATUS_INVALID_CREDENTIALS = 2;
+  IM_CHANNEL_STATUS_CONNECTION_FAILURE  = 3;
+}
+
+enum IMConnectionTestStatus {
+  IM_CONNECTION_TEST_STATUS_UNSPECIFIED         = 0;
+  IM_CONNECTION_TEST_STATUS_CONNECTED           = 1;
+  IM_CONNECTION_TEST_STATUS_INVALID_CREDENTIALS = 2;
+  IM_CONNECTION_TEST_STATUS_CONNECTION_FAILURE  = 3;
+}
+
+// Create, replace and TestIMChannel require complete credentials.
+// Required secrets must be nonempty and must not consist only of whitespace.
+message IMChannelCredentials {
+  oneof provider_credentials {
+    option (validate.required) = true;
+    FeishuLarkIMCredentials feishu    = 1;
+    FeishuLarkIMCredentials lark      = 2;
+    SlackIMCredentials      slack     = 3;
+    DingTalkIMCredentials   ding_talk = 4;
+    MSTeamsIMCredentials    ms_teams  = 5;
+    WeComIMCredentials      we_com    = 6;
+  }
+}
+
+// For complete configurations, app_id and app_secret are required.
+message FeishuLarkIMCredentials {
+  string app_id     = 1;
+  string app_secret = 2;
+  // Empty means unconfigured; an empty edit clears the saved value only when
+  // this field is selected by update_mask. Nonempty whitespace-only values
+  // are invalid.
+  string verification_token = 3;
+  // Empty means unconfigured; an empty edit clears the saved value only when
+  // this field is selected by update_mask. Nonempty whitespace-only values
+  // are invalid.
+  string encrypt_key = 4;
+}
+
+// For complete configurations, all fields except app_token are required.
+message SlackIMCredentials {
+  string client_id      = 1;
+  string client_secret  = 2;
+  string signing_secret = 3;
+  // Must use the xoxb- token prefix.
+  string bot_token = 4;
+  // Empty means unconfigured; an empty edit clears the saved value only when
+  // this field is selected by update_mask. Nonempty values must start with
+  // xapp-. Cannot be empty when required by the deployment transport.
+  string app_token = 5;
+}
+
+// All fields are required for complete configurations.
+message DingTalkIMCredentials {
+  string corp_id       = 1;
+  string client_id     = 2;
+  string client_secret = 3;
+}
+
+// All fields are required for complete configurations.
+message MSTeamsIMCredentials {
+  // Microsoft Entra tenant UUID.
+  string tenant_id = 1;
+  // Microsoft application client UUID.
+  string client_id     = 2;
+  string client_secret = 3;
+}
+
+// All fields are required for complete configurations.
+message WeComIMCredentials {
+  string corp_id  = 1;
+  string agent_id = 2;
+  string secret   = 3;
+}
+
+// The has_* flags indicate configured values, not whether credentials are
+// valid.
+message IMChannelConfiguration {
+  oneof provider_configuration {
+    FeishuLarkIMConfiguration feishu    = 1;
+    FeishuLarkIMConfiguration lark      = 2;
+    SlackIMConfiguration      slack     = 3;
+    DingTalkIMConfiguration   ding_talk = 4;
+    MSTeamsIMConfiguration    ms_teams  = 5;
+    WeComIMConfiguration      we_com    = 6;
+  }
+}
+
+message FeishuLarkIMConfiguration {
+  string app_id                 = 1;
+  bool   has_verification_token = 2;
+  bool   has_encrypt_key        = 3;
+}
+
+message SlackIMConfiguration {
+  // Slack OAuth application ID.
+  string client_id     = 1;
+  bool   has_app_token = 2;
+}
+
+message DingTalkIMConfiguration {
+  string corp_id   = 1;
+  string client_id = 2;
+}
+
+message MSTeamsIMConfiguration {
+  // Microsoft Entra tenant ID.
+  string tenant_id = 1;
+  string client_id = 2;
+}
+
+message WeComIMConfiguration {
+  string corp_id  = 1;
+  string agent_id = 2;
+}
+
+message IMChannel {
+  string     id       = 1;
+  IMProvider provider = 2;
+  // Application/client identifier intended for display.
+  string          display_identifier = 3;
+  IMChannelStatus status             = 4;
+  // Empty for CONNECTED.
+  string status_description = 5;
+  // Opaque revision token for this exact Channel ID. Return it unchanged as
+  // expected_config_version; clients must not parse or increment it.
+  string config_version = 6;
+  // Present only when the deployment mode and provider require a webhook.
+  // empty webhook_url means that webhook_url is
+  // absent.
+  string                    webhook_url = 7;
+  google.protobuf.Timestamp created_at  = 8;
+  google.protobuf.Timestamp updated_at  = 9;
+}
+
+message ListIMChannelProvidersRequest {}
+
+message ListIMChannelProvidersResponse {
+  repeated IMProvider providers = 1;
+}
+
+message ListIMChannelsRequest {}
+
+message ListIMChannelsResponse {
+  // Empty when unconfigured; otherwise contains exactly one Channel.
+  repeated IMChannel channels = 1;
+}
+
+message GetIMChannelRequest {
+  string channel_id = 1 [(validate.rules).string.min_len = 1];
+}
+
+message GetIMChannelResponse {
+  IMChannel summary = 1;
+  // Safe saved configuration. Secret values are never returned.
+  IMChannelConfiguration credentials = 2;
+}
+
+message CreateIMChannelRequest {
+  IMChannelCredentials credentials = 1
+  [(validate.rules).message.required = true];
+}
+
+message UpdateIMChannelRequest {
+  string channel_id = 1 [(validate.rules).string.min_len = 1];
+  // Copy IMChannel.config_version from the addressed Channel.
+  string               expected_config_version = 2 [(validate.rules).string.min_len = 1];
+  IMChannelCredentials credentials             = 3
+  [(validate.rules).message.required = true];
+  // Fields to update, relative to credentials (e.g. "slack.client_secret").
+  // Only the listed fields are updated. Other saved values are retained, even
+  // if different values are supplied in credentials.
+  // Each path must name an existing field of the selected provider.
+  // Empty paths, wildcards, and provider-only paths (e.g. "slack") are invalid.
+  google.protobuf.FieldMask update_mask = 4
+  [(validate.rules).message.required = true];
+}
+
+message DeleteIMChannelRequest {
+  string channel_id              = 1 [(validate.rules).string.min_len = 1];
+  string expected_config_version = 2 [(validate.rules).string.min_len = 1];
+}
+
+message DeleteIMChannelResponse {
+  string channel_id = 1;
+}
+
+message ReplaceIMChannelRequest {
+  string               channel_id              = 1 [(validate.rules).string.min_len = 1];
+  string               expected_config_version = 2 [(validate.rules).string.min_len = 1];
+  IMChannelCredentials credentials             = 3
+  [(validate.rules).message.required = true];
+}
+
+message TestIMChannelRequest {
+  IMChannelCredentials credentials = 1
+  [(validate.rules).message.required = true];
+}
+
+message TestSavedIMChannelRequest {
+  string channel_id              = 1 [(validate.rules).string.min_len = 1];
+  string expected_config_version = 2 [(validate.rules).string.min_len = 1];
+  // Required. Select the provider configured on the saved Channel. With no
+  // update_mask, the provider's field values are ignored.
+  IMChannelCredentials credentials = 3
+  [(validate.rules).message.required = true];
+  // Omit to test saved values. Otherwise, must be nonempty and follow
+  // UpdateIMChannelRequest rules.
+  google.protobuf.FieldMask update_mask = 4;
+}
+
+message TestIMChannelResponse {
+  // Expected connection failures use this status with HTTP 200.
+  // Other failures use the unified ErrorReason definitions.
+  IMConnectionTestStatus status = 1;
+  // Empty on success.
+  string status_description = 2;
+}

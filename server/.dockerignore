@@ -1,0 +1,3 @@
+# Benchmark: local configs carry app tokens; outputs are run artifacts.
+test/benchmark/capacity/config.json
+test/benchmark/capacity/outputs/

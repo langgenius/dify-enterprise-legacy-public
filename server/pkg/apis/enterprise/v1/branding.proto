@@ -1,0 +1,38 @@
+syntax = "proto3";
+package dify.enterprise.api.enterprise;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/enterprise/v1;v1";
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+
+service EnterpriseBranding {
+  rpc GetBrandingInfo(google.protobuf.Empty) returns (BrandingInfo) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/branding/info",
+    };
+  }
+
+  rpc UpdateBrandingInfo(UpdateBrandingInfoReq) returns (BrandingInfo) {
+    option (google.api.http) = {
+      patch: "/v1/dashboard/api/branding/info",
+      body: "*",
+    };
+  }
+}
+
+message UpdateBrandingInfoReq {
+  optional bool enabled = 1;
+  optional string application_title = 2;
+  optional string login_page_logo = 3;
+  optional string workspace_logo = 4;
+  optional string favicon = 5;
+}
+
+message BrandingInfo {
+  bool enabled = 1;
+  string application_title = 2;
+  string login_page_logo = 3;
+  string workspace_logo = 4;
+  string favicon = 5;
+}

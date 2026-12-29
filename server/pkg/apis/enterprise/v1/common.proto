@@ -1,0 +1,78 @@
+syntax = "proto3";
+package dify.enterprise.api.enterprise;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/enterprise/v1;v1";
+
+import "google/protobuf/timestamp.proto";
+
+// Account represents a basic user account
+message Account {
+  string id = 1;
+  string email = 2;
+  string name = 3;
+}
+
+// AccountInWorkspace represents a member's workspace membership summary in list views.
+message AccountInWorkspace {
+  string workspace_id = 1;
+  string workspace_name = 2;
+  reserved 3;
+  reserved "role";
+}
+
+// AccountDetail contains detailed account information
+message AccountDetail {
+  Account account = 1;
+  string status = 2;
+  google.protobuf.Timestamp created_at = 3;
+  google.protobuf.Timestamp last_active_at = 4;
+  repeated AccountInWorkspace workspaces = 5;
+
+  message Group {
+    string id = 1;
+    string name = 2;
+  }
+  repeated Group groups = 6;
+  // Derived from core DB tenant_account_joins.role == "owner" across all tenant statuses,
+  // matching IsMemberDeletable for DeleteMemberModal pre-check; populated in the stacked
+  // implementation PR without extra fan-out.
+  bool owns_any_workspace = 7;
+}
+
+// Workspace represents a workspace entity
+message Workspace {
+  string id = 1;
+  string name = 2;
+  string status = 3;
+  google.protobuf.Timestamp created_at = 4;
+  Account owner = 5;
+}
+
+// ResourceQuota represents usage quota for a resource
+message ResourceQuota {
+  int32 used = 1;
+  int32 limit = 2;
+  bool enabled = 3;
+}
+
+// Subject represents a subject (user or group) in access control
+message Subject {
+  string subject_id = 1;
+  string subject_type = 2;
+
+  message AccountData {
+    string id = 1;
+    string name = 2;
+    string email = 3;
+    string avatar = 4;
+  }
+
+  message GroupData {
+    string id = 1;
+    string name = 2;
+    int32 group_size = 3;
+  }
+
+  optional AccountData account_data = 3;
+  optional GroupData group_data = 4;
+}

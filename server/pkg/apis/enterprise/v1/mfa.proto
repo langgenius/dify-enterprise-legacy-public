@@ -1,0 +1,131 @@
+syntax = "proto3";
+package dify.enterprise.api.enterprise;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/enterprise/v1;v1";
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+
+service EnterpriseMFA {
+  rpc GetMFAInfo(google.protobuf.Empty) returns (GetMFAInfoReply) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/mfa/info"
+    };
+  }
+
+  rpc GetMFAEnrollInfo(google.protobuf.Empty) returns (MFAGetEnrollInfoRes) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/mfa/enroll"
+    };
+  }
+
+  rpc MFAEnroll(MFAEnrollReq) returns (MFAEnrollRes) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/mfa/enroll"
+      body: "*"
+    };
+  }
+
+  rpc MFAModify(MFAEnrollReq) returns (MFAModifyRes) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/mfa"
+      body: "*"
+    };
+  }
+
+  rpc MFAUnenroll(google.protobuf.Empty) returns (MFADeleteRes) {
+    option (google.api.http) = {
+      delete: "/v1/dashboard/api/mfa"
+    };
+  }
+
+  rpc MFAGetBackupCodes(google.protobuf.Empty) returns (MFABackupCodesRes) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/mfa/backup-codes"
+    };
+  }
+
+  rpc MFAGetNewBackupCodes(google.protobuf.Empty) returns (MFABackupCodesRes) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/mfa/backup-codes/refresh"
+    };
+  }
+
+  rpc MFADeleteBackupCodes(google.protobuf.Empty)
+      returns (MFADeleteBackupCodesRes) {
+    option (google.api.http) = {
+      delete: "/v1/dashboard/api/mfa/backup-codes"
+    };
+  }
+
+  rpc MFADownloadBackupCodesSummary(google.protobuf.Empty)
+      returns (MFADownloadBackupCodesSummaryRes) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/mfa/backup-codes/summary"
+    };
+  }
+
+  rpc UpdateMFAStatusGlobal(UpdateMFAStatusReq) returns (UpdateMFAStatusRes) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/mfa/enable/global"
+      body: "*"
+    };
+  }
+
+  rpc UpdateMFAStatusUser(UpdateMFAStatusReq) returns (UpdateMFAStatusRes) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/mfa/enable/individual"
+      body: "*"
+    };
+  }
+}
+
+message GetMFAInfoReply {
+  bool user_enabled = 1;
+  bool user_setup = 2;
+  bool global_enabled = 3;
+}
+
+message MFAEnrollReq {
+  string code = 1;
+}
+
+message MFAEnrollRes {
+  string token = 1;
+}
+
+message MFADeleteRes {
+  string token = 1;
+}
+
+message MFAGetEnrollInfoRes {
+  string qr_code = 1;
+  string secret = 2;
+}
+
+message MFABackupCodesRes {
+  repeated string codes = 1;
+  int32 valid_counts = 2;
+  google.protobuf.Timestamp created_at = 3;
+}
+
+message UpdateMFAStatusReq {
+  bool enabled = 1;
+}
+
+message UpdateMFAStatusRes {
+  string message = 1;
+}
+
+message MFAModifyRes {
+  string message = 1;
+}
+
+message MFADeleteBackupCodesRes {
+  string message = 1;
+}
+
+message MFADownloadBackupCodesSummaryRes {
+  string content = 1;
+}

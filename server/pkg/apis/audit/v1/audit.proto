@@ -1,0 +1,200 @@
+syntax = "proto3";
+package dify.enterprise.api.audit;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/audit/v1;v1";
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+import "validate/validate.proto";
+import "google/protobuf/empty.proto";
+import "pagination/pagination.proto";
+
+/**
+ * Global types for audit logs
+ */
+
+enum AuditLogOperatorType {
+  OPERATOR_TYPE_UNKNOWN = 0;
+  OPERATOR_TYPE_MEMBER = 1;         // 成员
+  OPERATOR_TYPE_SYSTEM_USER = 2;    // 系统用户
+  OPERATOR_TYPE_API_KEY = 3;        // API
+  OPERATOR_TYPE_SCIM2 = 4;          // SCIM 2.0
+  OPERATOR_TYPE_SYSTEM = 5;         // 系统后台
+  OPERATOR_TYPE_EXTERNAL_USER = 6;  // 外部用户
+}
+
+enum AuditOperationType {
+  OPERATION_TYPE_UNKNOWN = 0;
+
+  // Basic operations
+  OPERATION_TYPE_CREATE = 1;
+  OPERATION_TYPE_UPDATE = 2;
+  OPERATION_TYPE_DELETE = 3;
+  OPERATION_TYPE_ENABLE = 4;
+  OPERATION_TYPE_DISABLE = 5;
+  OPERATION_TYPE_LOGIN = 6;
+  OPERATION_TYPE_LOGOUT = 7;
+  OPERATION_TYPE_EXPORT = 8;
+  OPERATION_TYPE_UPLOAD = 9;
+
+  // App operations
+  OPERATION_TYPE_APP_IMPORT_DSL = 10;
+  OPERATION_TYPE_APP_EXPORT_DSL = 11;
+  OPERATION_TYPE_APP_PUBLISH = 12;
+  OPERATION_TYPE_APP_ENABLE_WEB_APP = 13;
+  OPERATION_TYPE_APP_DISABLE_WEB_APP = 14;
+  OPERATION_TYPE_APP_MODIFY_WEB_APP_ACCESS_MODE_PERMISSIONS = 15;
+  OPERATION_TYPE_APP_ENABLE_API = 16;
+  OPERATION_TYPE_APP_DISABLE_API = 17;
+
+  // Knowledge base operations
+  OPERATION_TYPE_KNOWLEDGE_BASE_MODIFY_ACCESS_PERMISSIONS = 18;
+
+  // Member operations
+  OPERATION_TYPE_MEMBER_INVITE = 19;
+
+  // System user operations
+  OPERATION_TYPE_SYSTEM_USER_BIND_2FA = 20;
+  OPERATION_TYPE_SYSTEM_USER_UNBIND_2FA = 21;
+  OPERATION_TYPE_SYSTEM_USER_ENABLE_2FA_AUTH = 22;
+  OPERATION_TYPE_SYSTEM_USER_DISABLE_2FA_AUTH = 23;
+  OPERATION_TYPE_SYSTEM_USER_GENERATE_BACKUP_CODE = 24;
+
+  // Other operations
+  OPERATION_TYPE_CHANGE_PASSWORD = 25;
+}
+
+enum AuditResourceType {
+  RESOURCE_TYPE_APP = 0;
+  RESOURCE_TYPE_API_KEY = 1;
+  RESOURCE_TYPE_KNOWLEDGE_BASE = 2;
+  RESOURCE_TYPE_KNOWLEDGE_BASE_DOC = 3;
+  RESOURCE_TYPE_MEMBER = 4;
+  RESOURCE_TYPE_WORKSPACE = 5;
+  RESOURCE_TYPE_WORKSPACE_AUTH_CONFIG = 6;
+  RESOURCE_TYPE_WEB_APP_AUTH_CONFIG = 7;
+  RESOURCE_TYPE_GROUP = 8;
+  RESOURCE_TYPE_MEMBER_GROUP_SYNC = 9;
+  RESOURCE_TYPE_SYSTEM_USER = 10;
+  RESOURCE_TYPE_WEB_APP = 11;
+  RESOURCE_TYPE_EXTERNAL_USER = 12;
+  RESOURCE_TYPE_DASHBOARD_AUTH_CONFIG = 13;
+  RESOURCE_TYPE_MODEL_CREDENTIAL_JOB = 14;
+  RESOURCE_TYPE_TOOL_CREDENTIAL_JOB = 15;
+}
+
+enum CursorDirection {
+  CURSOR_DIRECTION_NEXT = 0;
+  CURSOR_DIRECTION_PREV = 1;
+}
+
+message Operator {
+  AuditLogOperatorType operator_type = 1
+      [(validate.rules).enum.defined_only =
+           true];  // The type of operation performed.
+  string operator_name = 2 [
+    (validate.rules).string.min_len = 1
+  ];  // Name of the operator (e.g., member name, system user name, API key).
+  string operator_avatar_url = 3;
+  string operator_id = 4 [(validate.rules).string.min_len =
+                              1];  // Unique ID of the operator (e.g., member
+                                   // ID, system user ID, API key ID).
+  string ip_address = 5;           // IP address
+}
+
+message Resource {
+  string resource_id = 1
+      [(validate.rules).string.uuid =
+           true];  // Unique ID of the resource affected by the operation.
+  string resource_name = 2
+      [(validate.rules).string.min_len =
+           1];  // Name of the resource affected by the operation.
+                //  optional AuditResourceType resource_type = 3
+  //  [(validate.rules).enum.defined_only = true]; // The type of resource
+  //  (e.g., app, API key, knowledge base).
+  optional Resource parent_resource =
+      3;  // Optional parent resource, if applicable (e.g., parent workspace for
+          // an app).
+}
+
+message Workspace {
+  string workspace_id = 1
+      [(validate.rules).string.uuid = true];  // Unique ID of the workspace.
+  string workspace_name = 2
+      [(validate.rules).string.min_len = 1];  // Name of the workspace.
+}
+
+// An allowlisted view of a credential job. Credential inputs are excluded.
+message ModelCredentialJobDetails {
+  // create_and_assign, rotate, or assign_existing. Tool jobs use assign_existing.
+  string operation = 1;
+  string plugin_id = 2;
+  string plugin_version = 3;
+  repeated string workspace_ids = 4;
+  int32 item_count = 5;
+  // queued, running, succeeded, failed, or partially_succeeded when known.
+  string job_status = 6;
+  int32 succeeded = 7;
+  int32 failed = 8;
+}
+
+message AuditEvent {
+  string event_id = 1
+      [(validate.rules).string.uuid = true];  // Unique ID for this audit event.
+  google.protobuf.Timestamp event_time = 2
+      [(validate.rules).timestamp.required =
+           true];  // Timestamp when the event occurred (or was recorded).
+  Workspace workspace = 3;  // Name of the workspace where the event occurred.
+  Operator operator = 4
+      [(validate.rules).message.required =
+           true];  // Information about the operator who performed the action.
+  AuditOperationType operation = 5
+      [(validate.rules).enum.defined_only =
+           true];  // The type of operation performed.
+  AuditResourceType resource_type = 6
+      [(validate.rules).enum.defined_only =
+           true];  // The type of resource affected by the operation.
+  Resource resource = 7;
+  ModelCredentialJobDetails model_credential_job = 8;
+  ModelCredentialJobDetails tool_credential_job = 9;
+}
+
+service EnterpriseTelemetry {
+  rpc Healthz(google.protobuf.Empty) returns (HealthzReply) {
+    option (google.api.http) = {
+      get: "/v1/healthz",
+    };
+  }
+}
+
+message HealthzReply {
+  string message = 1;
+  string status = 2;
+}
+
+service AuditLog {
+  rpc ListEvents(ListEventsRequest) returns (ListEventsResponse) {
+    option (google.api.http) = {
+      get: "/v1/audit/logs"
+    };
+  }
+}
+
+message ListEventsRequest {
+  google.protobuf.Timestamp start_time = 1;
+  google.protobuf.Timestamp end_time = 2;
+  optional string workspace_id = 3 [(validate.rules).string.uuid = true];
+  optional AuditResourceType resource_type = 4;
+  optional string resource_id = 5
+      [(validate.rules).string.uuid =
+           true];  // Optional, filter by specific resource ID.
+  optional AuditOperationType operation_type = 6;
+  int32 page_size = 7 [(validate.rules).int32 = { gte: 1, lte: 100 }];
+  optional string cursor = 8;
+  CursorDirection cursor_direction = 9;
+}
+
+message ListEventsResponse {
+  repeated AuditEvent events = 1;
+  pagination.CursorPagination pagination = 2;
+}

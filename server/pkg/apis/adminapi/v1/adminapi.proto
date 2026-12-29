@@ -1,0 +1,461 @@
+syntax = "proto3";
+
+package dify.enterprise.api.adminapi;
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+import "validate/validate.proto";
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/adminapi/v1;v1";
+
+message Owner {
+  string id = 1;
+  string email = 2;
+  string name = 3;
+}
+
+message Workspace {
+  string id = 1;
+  string name = 2;
+  string status = 3 [(validate.rules).string = { in: [ "normal", "archive" ] }];
+  google.protobuf.Timestamp created_at = 4 [json_name = "created_at"];
+  google.protobuf.Timestamp updated_at = 5 [json_name = "updated_at"];
+  Owner owner = 6;
+}
+
+message Member {
+  string id = 1;
+  string name = 2;
+  string email = 3;
+  string status = 4 [(validate.rules).string = { in: [ "active", "banned" ] }];
+  string interface_language = 5 [json_name = "interface_language"];
+  string timezone = 6;
+  google.protobuf.Timestamp last_login_at = 7 [json_name = "last_login_at"];
+  string last_login_ip = 8 [json_name = "last_login_ip"];
+  google.protobuf.Timestamp last_active_at = 9 [json_name = "last_active_at"];
+  google.protobuf.Timestamp initialized_at = 10 [json_name = "initialized_at"];
+  google.protobuf.Timestamp created_at = 11 [json_name = "created_at"];
+  google.protobuf.Timestamp updated_at = 12 [json_name = "updated_at"];
+}
+
+message WorkspaceMember {
+  string workspace_id = 1 [json_name = "workspace_id"];
+  string member_id = 2 [json_name = "member_id"];
+  string workspace_role = 3 [
+    (validate.rules).string = { in: [ "owner", "admin", "editor", "normal" ] },
+    json_name = "workspace_role"
+  ];
+  optional string rbac_role_id = 4 [json_name = "rbac_role_id"];
+  optional string rbac_role_name = 5 [json_name = "rbac_role_name"];
+}
+
+message ListWorkspacesReq {
+  string name = 1;
+  string status = 2;
+  int32 page = 3;
+  int32 limit = 4;
+}
+
+message ListWorkspacesReply {
+  repeated Workspace data = 1;
+  bool has_more = 2 [json_name = "has_more"];
+  int32 limit = 3;
+  int32 total = 4;
+  int32 page = 5;
+}
+
+message ListMembersReq {
+  string name = 1;
+  string email = 2;
+  string status = 3;
+  int32 page = 4;
+  int32 limit = 5;
+}
+
+message ListMembersReply {
+  repeated Member data = 1;
+  bool has_more = 2 [json_name = "has_more"];
+  int32 limit = 3;
+  int32 total = 4;
+  int32 page = 5;
+}
+
+message ListWorkspaceMembersReq {
+  string workspace_id = 1 [json_name = "workspace_id"];
+  string workspace_role = 2 [json_name = "workspace_role"];
+  int32 page = 3;
+  int32 limit = 4;
+}
+
+message ListWorkspaceMembersReply {
+  repeated WorkspaceMember data = 1;
+  bool has_more = 2 [json_name = "has_more"];
+  int32 limit = 3;
+  int32 total = 4;
+  int32 page = 5;
+}
+
+message GetWorkspaceReq {
+  string workspace_id = 1
+      [(validate.rules).string = { min_len: 1 }, json_name = "workspace_id"];
+}
+
+message CreateWorkspaceReq {
+  string name = 1 [(validate.rules).string = { min_len: 1 }];
+  string owner_email = 2
+      [(validate.rules).string = { email: true, min_len: 1 }];
+}
+
+message UpdateWorkspaceReq {
+  string workspace_id = 1
+      [(validate.rules).string = { min_len: 1 }, json_name = "workspace_id"];
+  string name = 2;
+  string status = 3;
+}
+
+message DeleteWorkspaceReq {
+  string workspace_id = 1
+      [(validate.rules).string = { min_len: 1 }, json_name = "workspace_id"];
+}
+
+service WorkspaceService {
+  rpc GetWorkspace(GetWorkspaceReq) returns (Workspace) {
+    option (google.api.http) = {
+      get: "/admin-api/v1/workspaces/{workspace_id}"
+    };
+  }
+  rpc ListWorkspaces(ListWorkspacesReq) returns (ListWorkspacesReply) {
+    option (google.api.http) = {
+      get: "/admin-api/v1/workspaces"
+    };
+  }
+  rpc CreateWorkspace(CreateWorkspaceReq) returns (Workspace) {
+    option (google.api.http) = {
+      post: "/admin-api/v1/workspaces"
+      body: "*"
+    };
+  }
+  rpc UpdateWorkspace(UpdateWorkspaceReq) returns (Workspace) {
+    option (google.api.http) = {
+      put: "/admin-api/v1/workspaces/{workspace_id}"
+      body: "*"
+    };
+  }
+  rpc DeleteWorkspace(DeleteWorkspaceReq) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      delete: "/admin-api/v1/workspaces/{workspace_id}"
+    };
+  }
+}
+
+message GetMemberReq {
+  string member_id = 1
+      [(validate.rules).string = { min_len: 1 }, json_name = "member_id"];
+}
+
+message CreateMemberReq {
+  string name = 1 [(validate.rules).string = { min_len: 1 }];
+  string email = 2 [(validate.rules).string = { email: true }];
+  string password = 3
+      [(validate.rules).string = { min_len: 8 ignore_empty: true }];
+  string interface_language = 4 [json_name = "interface_language"];
+  string timezone = 5;
+}
+
+message UpdateMemberReq {
+  string member_id = 1
+      [(validate.rules).string = { min_len: 1 }, json_name = "member_id"];
+  string name = 2 [(validate.rules).string = { min_len: 1 }];
+  string email = 3 [(validate.rules).string = { email: true }];
+  string status = 4;
+  string password = 5
+      [(validate.rules).string = { min_len: 8 ignore_empty: true }];
+  string interface_language = 6 [json_name = "interface_language"];
+  string timezone = 7;
+}
+
+message DeleteMemberReq {
+  string member_id = 1
+      [(validate.rules).string = { min_len: 1 }, json_name = "member_id"];
+}
+
+service MemberService {
+  rpc GetMember(GetMemberReq) returns (Member) {
+    option (google.api.http) = {
+      get: "/admin-api/v1/members/{member_id}"
+    };
+  }
+  rpc ListMembers(ListMembersReq) returns (ListMembersReply) {
+    option (google.api.http) = {
+      get: "/admin-api/v1/members"
+    };
+  }
+  rpc CreateMember(CreateMemberReq) returns (Member) {
+    option (google.api.http) = {
+      post: "/admin-api/v1/members"
+      body: "*"
+    };
+  }
+  rpc UpdateMember(UpdateMemberReq) returns (Member) {
+    option (google.api.http) = {
+      put: "/admin-api/v1/members/{member_id}"
+      body: "*"
+    };
+  }
+  rpc DeleteMember(DeleteMemberReq) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      delete: "/admin-api/v1/members/{member_id}"
+    };
+  }
+}
+
+message GetWorkspaceMemberReq {
+  string workspace_id = 1
+      [(validate.rules).string = { min_len: 1 }, json_name = "workspace_id"];
+  string member_id = 2
+      [(validate.rules).string = { min_len: 1 }, json_name = "member_id"];
+}
+
+message AddWorkspaceMemberReq {
+  string workspace_id = 1
+      [(validate.rules).string = { min_len: 1 }, json_name = "workspace_id"];
+  string member_id = 2
+      [(validate.rules).string = { min_len: 1 }, json_name = "member_id"];
+  // Built-in role: owner, admin, editor, or normal. Omit when setting rbac_role_name.
+  // Repeating the same base role preserves existing RBAC bindings. Use PUT to replace them.
+  string workspace_role = 3 [json_name = "workspace_role", (validate.rules).string = { in: ["", "owner", "admin", "editor", "normal"] }];
+  // Exact name of a custom role in the target workspace. Set this or workspace_role.
+  optional string rbac_role_name = 4
+      [(validate.rules).string = { min_len: 1, max_len: 255 }, json_name = "rbac_role_name"];
+}
+
+message UpdateWorkspaceMemberReq {
+  string workspace_id = 1
+      [(validate.rules).string = { min_len: 1 }, json_name = "workspace_id"];
+  string member_id = 2
+      [(validate.rules).string = { min_len: 1 }, json_name = "member_id"];
+  // Built-in role: owner, admin, editor, or normal. Omit when setting rbac_role_name.
+  // Set exactly one of workspace_role and rbac_role_name to replace the member's role.
+  // Use the ownership transfer API to move an existing ownership.
+  string workspace_role = 3 [json_name = "workspace_role", (validate.rules).string = { in: ["", "owner", "admin", "editor", "normal"] }];
+  // Exact name of a custom role in this workspace. Replaces all existing role bindings.
+  optional string rbac_role_name = 4
+      [(validate.rules).string = { min_len: 1, max_len: 255 }, json_name = "rbac_role_name"];
+}
+
+message TransferWorkspaceOwnershipReq {
+  string workspace_id = 1
+      [(validate.rules).string = { min_len: 1 }, json_name = "workspace_id"];
+  string from_member_id = 2
+      [(validate.rules).string = { min_len: 1 }, json_name = "from_member_id"];
+  string to_member_id = 3
+      [(validate.rules).string = { min_len: 1 }, json_name = "to_member_id"];
+  string from_new_role = 4 [
+    (validate.rules).string = {
+      in: [ "admin", "editor", "normal" ]
+      ignore_empty: true
+    },
+    json_name = "from_new_role"
+  ];
+}
+
+message TransferWorkspaceOwnershipReply {
+  WorkspaceMember previous_owner = 1 [json_name = "previous_owner"];
+  WorkspaceMember new_owner = 2 [json_name = "new_owner"];
+}
+
+message DeleteWorkspaceMemberReq {
+  string workspace_id = 1
+      [(validate.rules).string = { min_len: 1 }, json_name = "workspace_id"];
+  string member_id = 2
+      [(validate.rules).string = { min_len: 1 }, json_name = "member_id"];
+}
+
+service WorkspaceMemberService {
+  rpc GetWorkspaceMember(GetWorkspaceMemberReq) returns (WorkspaceMember) {
+    option (google.api.http) = {
+      get: "/admin-api/v1/workspaces/{workspace_id}/members/{member_id}"
+    };
+  }
+  rpc ListWorkspaceMembers(ListWorkspaceMembersReq)
+      returns (ListWorkspaceMembersReply) {
+    option (google.api.http) = {
+      get: "/admin-api/v1/workspaces/{workspace_id}/members"
+    };
+  }
+  rpc AddWorkspaceMember(AddWorkspaceMemberReq) returns (WorkspaceMember) {
+    option (google.api.http) = {
+      post: "/admin-api/v1/workspaces/{workspace_id}/members"
+      body: "*"
+    };
+  }
+  rpc UpdateWorkspaceMember(UpdateWorkspaceMemberReq)
+      returns (WorkspaceMember) {
+    option (google.api.http) = {
+      put: "/admin-api/v1/workspaces/{workspace_id}/members/{member_id}"
+      body: "*"
+    };
+  }
+  rpc TransferWorkspaceOwnership(TransferWorkspaceOwnershipReq)
+      returns (TransferWorkspaceOwnershipReply) {
+    option (google.api.http) = {
+      post: "/admin-api/v1/workspaces/{workspace_id}/ownership/transfer"
+      body: "*"
+    };
+  }
+  rpc DeleteWorkspaceMember(DeleteWorkspaceMemberReq)
+      returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      delete: "/admin-api/v1/workspaces/{workspace_id}/members/{member_id}"
+    };
+  }
+}
+
+service GroupService {
+  // List all Groups
+  rpc ListGroups(ListGroupsReq) returns (ListGroupsRes) {
+    option (google.api.http) = {
+      get: "/admin-api/v1/groups"
+    };
+  }
+
+  // Get a single Group by ID
+  rpc GetGroup(GetGroupReq) returns (Group) {
+    option (google.api.http) = {
+      get: "/admin-api/v1/groups/{group_id}"
+    };
+  }
+
+  // Create a new Group
+  rpc CreateGroup(CreateGroupReq) returns (Group) {
+    option (google.api.http) = {
+      post: "/admin-api/v1/groups"
+      body: "*"
+    };
+  }
+
+  // Update (replace) a Group's name
+  rpc UpdateGroup(UpdateGroupReq) returns (Group) {
+    option (google.api.http) = {
+      put: "/admin-api/v1/groups/{group_id}"
+      body: "*"
+    };
+  }
+
+  // Delete a Group
+  rpc DeleteGroup(DeleteGroupReq) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      delete: "/admin-api/v1/groups/{group_id}"
+    };
+  }
+}
+
+service GroupMemberService {
+  // List all members in a Group
+  rpc ListGroupMembers(ListGroupMembersReq) returns (ListGroupMembersRes) {
+    option (google.api.http) = {
+      get: "/admin-api/v1/groups/{group_id}/members"
+    };
+  }
+
+  // Add a member to a Group
+  rpc AddGroupMember(AddGroupMemberReq) returns (GroupMember) {
+    option (google.api.http) = {
+      post: "/admin-api/v1/groups/{group_id}/members"
+      body: "*"
+    };
+  }
+
+  // Remove a member from a Group
+  rpc DeleteGroupMember(DeleteGroupMemberReq) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      delete: "/admin-api/v1/groups/{group_id}/members/{member_id}"
+    };
+  }
+}
+
+message Group {
+  string id = 1;
+  string name = 2;
+  google.protobuf.Timestamp created_at = 3 [json_name = "created_at"];
+  google.protobuf.Timestamp updated_at = 4 [json_name = "updated_at"];
+}
+
+message GroupMember {
+  string group_id = 1 [json_name = "group_id"];
+  string member_id = 2 [json_name = "member_id"];
+}
+
+message ListGroupsReq {
+  string name = 1;
+  int32 page = 2;
+  int32 limit = 3;
+}
+
+message ListGroupsRes {
+  repeated Group data = 1;
+  bool has_more = 2 [json_name = "has_more"];
+  int32 limit = 3;
+  int32 total = 4;
+  int32 page = 5;
+}
+
+message GetGroupReq {
+  string group_id = 1;
+}
+message GetGroupRes {
+  Group group = 1;
+}
+
+message CreateGroupReq {
+  string name = 1;
+}
+message CreateGroupRes {
+  Group group = 1;
+}
+
+message UpdateGroupReq {
+  string group_id = 1;
+  string name = 2;
+}
+message UpdateGroupRes {
+  Group group = 1;
+}
+
+message DeleteGroupReq {
+  string group_id = 1;
+}
+
+message ListGroupMembersReq {
+  string group_id = 1;
+  int32 page = 2;
+  int32 limit = 3;
+}
+
+message ListGroupMembersRes {
+  repeated GroupMember data = 1;
+  bool has_more = 2 [json_name = "has_more"];
+  int32 limit = 3;
+  int32 total = 4;
+  int32 page = 5;
+}
+
+message GetGroupMemberReq {
+  string group_id = 1;
+  string member_id = 2;
+}
+message GetGroupMemberRes {
+  Member member = 1;
+}
+
+message AddGroupMemberReq {
+  string group_id = 1;
+  string member_id = 2;
+}
+
+message DeleteGroupMemberReq {
+  string group_id = 1;
+  string member_id = 2;
+}
+

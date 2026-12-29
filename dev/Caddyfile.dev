@@ -1,0 +1,61 @@
+{
+	order dify_audit before reverse_proxy
+	order dify_credential_patcher before reverse_proxy
+
+	log default {
+		output stdout
+		format schema {
+			service gateway
+		}
+		level INFO
+	}
+}
+
+:8082 {
+	header {
+		-Server
+		-X-Powered-By
+		Strict-Transport-Security "max-age=31536000;"
+	}
+
+	route {
+		dify_audit "{$GATEWAY_REDIS_DSN}" 4
+
+		handle /v1/audit/* {
+			reverse_proxy http://dify-audit:8083
+		}
+
+		handle /v1/plugin-manager/* {
+			reverse_proxy http://dify-plugin-manager:8084
+		}
+
+		handle /admin-api/* {
+			reverse_proxy http://dify-enterprise:8082
+		}
+
+		handle /scim/* {
+			reverse_proxy http://dify-enterprise:8082
+		}
+
+		handle /v1/* {
+			reverse_proxy http://dify-enterprise:8082
+		}
+
+		handle * {
+			reverse_proxy {$ENTERPRISE_FRONTEND_URL}
+		}
+	}
+
+	encode zstd gzip
+
+	respond /test 200 {
+		body "OK"
+	}
+	reverse_proxy {
+		transport http {
+			dial_timeout 10s
+			keepalive 30s
+			keepalive_interval 30s
+		}
+	}
+}

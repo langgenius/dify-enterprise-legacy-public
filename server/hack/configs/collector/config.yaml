@@ -1,0 +1,5 @@
+exporters:
+  difyeetokenquota:
+    enabled: ${env:RESOURCE_GROUP_ENABLED}
+    runtime_redis_dsn: ${env:REDIS_DSN}
+    flush_interval_sec: ${env:TOKEN_FLUSH_INTERVAL_SEC}

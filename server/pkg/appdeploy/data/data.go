@@ -1,0 +1,56 @@
+package data
+
+import (
+	"github.com/google/wire"
+
+	"github.com/langgenius/dify-enterprise/pkg/appdeploy/biz"
+)
+
+var ProviderSet = wire.NewSet(
+	NewDeploymentOperationRepo,
+	NewDeploymentRepo,
+	NewConversationRepo,
+	wire.Bind(new(biz.ConversationRepo), new(*conversationRepo)),
+	NewConversationPinRepo,
+	wire.Bind(new(biz.ConversationPinRepo), new(*conversationPinRepo)),
+	NewChatMessageRepo,
+	wire.Bind(new(biz.ChatMessageRepo), new(*chatMessageRepo)),
+	NewConversationVariableRepo,
+	wire.Bind(new(biz.ConversationVariableRepo), new(*conversationVariableRepo)),
+	NewDeploymentRevisionRepo,
+	NewRevisionRetirementRepo,
+	NewRunnerRepo,
+	NewArtifactRepo,
+	NewEnvironmentRepo,
+	NewEnvironmentDeletionRepo,
+	NewAppRunnerLogRepo,
+	NewAppRunnerLogRetentionRepo,
+	NewBuiltInAppRunnerLogRepo,
+	NewSourceVersionBacklogRepo,
+	NewAppRunnerLogNameStore,
+	NewEnvironmentWebAppSettingRepo,
+	NewWebAppEndUserRepo,
+	NewDifyAppSiteRepo,
+	NewDifyWorkflowAppRepo,
+	NewDifyWorkflowToolProviderRepo,
+	NewDifyAppCatalog,
+	NewDifyFileGrants,
+	wire.Bind(new(biz.DifyFileGrantRepo), new(*difyFileGrants)),
+	NewEnvironmentAPISettingRepo,
+	NewAPIKeyRepo,
+	NewSubjectRepo,
+	wire.Bind(new(biz.SubjectRepo), new(*subjectRepo)),
+	NewWebAppMembershipReader,
+	NewRouteCache,
+	wire.Bind(new(biz.RouteCache), new(*routeCache)),
+	NewDeletionCleanupRepo,
+	NewRedisLeaseProvider,
+	NewPluginManagerClient,
+	NewPluginDeclarations,
+	NewCipher,
+	NewCredentialCatalogReader,
+	wire.Bind(new(biz.CredentialCatalogRepo), new(*credentialCatalogReader)),
+	NewDifyRuntimeCredentials,
+	NewRuntimeCredentialMaterializer,
+	wire.Bind(new(biz.RuntimeCredentialMaterializer), new(*runtimeCredentialMaterializer)),
+)

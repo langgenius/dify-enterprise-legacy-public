@@ -1,0 +1,179 @@
+syntax = "proto3";
+package dify.enterprise.api.sandbox_gateway;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/sandbox-gateway/v1;v1";
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "validate/validate.proto";
+
+// SandboxService provides the control-plane API for sandbox lifecycle.
+// Called by dify-api to create/delete sandboxes.
+service SandboxService {
+  // CreateSandbox provisions a new sandbox from the warm pool.
+  rpc CreateSandbox(CreateSandboxRequest) returns (CreateSandboxReply) {
+    option (google.api.http) = {
+      post: "/v1/sandboxes",
+      body: "*"
+    };
+  }
+
+  // DeleteSandbox removes the Claim and all cold archive objects for the
+  // sandbox ID. Repeating a deletion succeeds when both are already absent.
+  rpc DeleteSandbox(DeleteSandboxRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      delete: "/v1/sandboxes/{sandbox_id}",
+    };
+  }
+
+  // GetSandbox returns the status of a hot or suspended sandbox.
+  rpc GetSandbox(GetSandboxRequest) returns (GetSandboxReply) {
+    option (google.api.http) = {
+      get: "/v1/sandboxes/{sandbox_id}",
+    };
+  }
+
+  // ListSandboxes lists published hot Claims in the managed namespace and,
+  // when include_suspended is true, merges unexpired suspended sandboxes.
+  rpc ListSandboxes(ListSandboxesRequest) returns (ListSandboxesReply) {
+    option (google.api.http) = {
+      get: "/v1/sandboxes",
+    };
+  }
+
+  // CreateHomeSnapshot wakes a suspended sandbox before saving its Home as
+  // an immutable snapshot.
+  rpc CreateHomeSnapshot(CreateHomeSnapshotRequest)
+      returns (CreateHomeSnapshotReply) {
+    option (google.api.http) = {
+      post: "/v1/sandboxes/{sandbox_id}/home-snapshots",
+      body: "*"
+    };
+  }
+
+  // DeleteHomeSnapshot removes a snapshot's stored artifacts. Idempotent.
+  rpc DeleteHomeSnapshot(DeleteHomeSnapshotRequest)
+      returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      delete: "/v1/home-snapshots/{snapshot_ref=**}",
+    };
+  }
+}
+
+// SandboxHealthService provides health check.
+service SandboxHealthService {
+  rpc Healthz(google.protobuf.Empty) returns (HealthzReply) {
+    option (google.api.http) = {
+      get: "/v1/healthz",
+    };
+  }
+}
+
+// ---------- Messages ----------
+
+message CreateSandboxRequest {
+  // Optional: identifier for the caller (tenant/agent)
+  string tenant_id = 1;
+  // Optional: template to provision from. If empty, the gateway's default
+  // template is used. The template is mapped to a warm pool internally.
+  string template = 2;
+  // Optional: initialize the sandbox Home from this exact immutable snapshot.
+  // Fails (never falls back) when the snapshot is unavailable.
+  string home_snapshot_ref = 3 [(validate.rules).string = { max_len: 255 }];
+}
+
+message CreateSandboxReply {
+  string sandbox_id = 1;
+  string status = 2;
+}
+
+message CreateHomeSnapshotRequest {
+  string sandbox_id = 1 [(validate.rules).string = { min_len: 1 }];
+  string tenant_id = 2 [(validate.rules).string = { min_len: 1, max_len: 64 }];
+  string agent_id = 3 [(validate.rules).string = { min_len: 1, max_len: 64 }];
+  string home_snapshot_id = 4
+      [(validate.rules).string = { min_len: 1, max_len: 64 }];
+}
+
+message CreateHomeSnapshotReply {
+  string snapshot_ref = 1;
+}
+
+message DeleteHomeSnapshotRequest {
+  string snapshot_ref = 1
+      [(validate.rules).string = { min_len: 1, max_len: 255 }];
+}
+
+message DeleteSandboxRequest {
+  string sandbox_id = 1 [(validate.rules).string = { min_len: 1 }];
+}
+
+message GetSandboxRequest {
+  string sandbox_id = 1 [(validate.rules).string = { min_len: 1 }];
+}
+
+// SandboxInfo describes a logical sandbox and its backing runtime, when
+// present.
+message SandboxInfo {
+  // Stable sandbox ID across suspension and resume. Legacy IDs use the
+  // original SandboxClaim name.
+  string sandbox_id = 1;
+  // Pending, Running, Terminated, or Suspended.
+  string status = 2;
+  // sandbox_name is the underlying Sandbox resource name (may differ from id).
+  string sandbox_name = 3;
+  // warm_pool is the warm pool the claim was checked out from.
+  string warm_pool = 4;
+  // pod_ips are the IPs of the backing pod.
+  repeated string pod_ips = 5;
+  // tenant_id is the owning tenant identifier recorded on the sandbox.
+  string tenant_id = 6;
+  // template is the resolved sandbox template name.
+  string template = 7;
+}
+
+message GetSandboxReply {
+  SandboxInfo sandbox = 1;
+}
+
+message ListSandboxesRequest {
+  // When true, merges unexpired Suspended sandboxes from the cold index with
+  // published hot Claims. Defaults to false (hot Claims only).
+  bool include_suspended = 1;
+  // Optional filter matching sandboxes belonging to this tenant_id.
+  string tenant_id = 2;
+}
+
+message ListSandboxesReply {
+  repeated SandboxInfo sandboxes = 1;
+}
+
+message ExecRequest {
+  string sandbox_id = 1 [(validate.rules).string = { min_len: 1 }];
+  string command = 2 [(validate.rules).string = { min_len: 1 }];
+}
+
+message ExecReply {
+  string stdout = 1;
+  string stderr = 2;
+  int32 exit_code = 3;
+}
+
+message WriteFileRequest {
+  string sandbox_id = 1 [(validate.rules).string = { min_len: 1 }];
+  string filename = 2 [(validate.rules).string = { min_len: 1 }];
+  bytes content = 3;
+}
+
+message ReadFileRequest {
+  string sandbox_id = 1 [(validate.rules).string = { min_len: 1 }];
+  string filename = 2 [(validate.rules).string = { min_len: 1 }];
+}
+
+message ReadFileReply {
+  bytes content = 1;
+}
+
+message HealthzReply {
+  string status = 1;
+}

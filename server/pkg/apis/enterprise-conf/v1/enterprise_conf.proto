@@ -1,0 +1,206 @@
+syntax = "proto3";
+package dify.enterprise.api.conf;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/enterprise-conf/v1;conf";
+
+import "google/protobuf/duration.proto";
+import "common/conf.proto";
+
+message Bootstrap {
+  Server server = 1;
+  Data data = 2;
+}
+
+message Server {
+  message HTTP {
+    string network = 1;
+    string addr = 2;
+    google.protobuf.Duration timeout = 3;
+    int32 port = 4;
+  }
+  message GRPC {
+    string network = 1;
+    string addr = 2;
+    google.protobuf.Duration timeout = 3;
+    int32 port = 4;
+    int32 max_message_size = 5;  // 最大消息大小（字节），默认4MB
+  }
+  message Dify {
+    string endpoint = 1;
+    string api_key = 2;
+    string secret_key = 3;
+    string console_web_url = 4;
+    string console_api_url = 5;
+    string webapp_url = 6;
+    string webapp_api_url = 7;
+    google.protobuf.Duration timeout =
+        8;  // HTTP client timeout for Dify API calls, default 5s
+    string service_api_url = 9;
+  }
+
+  message Enterprise {
+    string jwt_token = 1;
+    int64 token_period = 2;
+    string enterprise_verify_lib = 3;
+    string enterprise_license_mode = 4;
+    string enterprise_license_server = 5;
+    string api_secret_key = 6;
+    string cors_origins = 7;
+    string enterprise_secret_key_salt = 8;
+    bool console_sso_skip_cert_verify = 9;
+    string dashboard_default_email = 10;
+    string dashboard_default_password = 11;
+    bool web_sso_skip_cert_verify = 12;
+    string enterprise_url = 13;
+    bool dashboard_sso_skip_cert_verify = 14;
+    // Must match audit consumer's mq_shard_count; producer/consumer contract.
+    int32 audit_mq_shard_count = 16;
+    string plugin_manager_http_addr = 17;
+    string plugin_manager_grpc_addr = 18;
+    string workspace_sync_cron = 19;
+    google.protobuf.Duration workspace_sync_timeout = 20;
+    int32 failed_email_password_login_rate_limit =
+        21;  // allows failed_email_password_login_rate_limit failed attempts
+             // per 24 hours
+    string password_encryption_key =
+        22;  // base64 encoded 32-byte AES-256 key (44 base64 characters) for
+             // encrypting password_strength_cipher and password_policy
+    google.protobuf.Duration plugin_manager_client_timeout =
+        23;  // timeout for HTTP calls to plugin-manager
+    int32 oss_max_object_size_mb = 24;
+    int32 oss_max_concurrent_requests = 25;
+    google.protobuf.Duration resource_group_state_sampling_interval =
+        26;  // default 20s; RPM+concurrency reached-at refresh cadence
+    google.protobuf.Duration resource_group_metadata_sampling_interval =
+        27;  // default 10m; app metadata cache refresh cadence
+    bool resource_group_enabled = 28;
+    reserved 29;
+    google.protobuf.Duration sso_http_timeout =
+        30;  // default 30s; timeout for outbound IdP calls
+    string plugin_manager_inner_api_secret_key = 31;
+    bool cleanup_workspace_resources = 32;  // Clean Dify resources when deleting a workspace.
+  }
+
+  message AppRunner {
+    message SsrfProxy {
+      string all_url = 1;
+      string http_url = 2;
+      string https_url = 3;
+    }
+
+    message Observability {
+      string otlp_endpoint = 1;
+      string otlp_protocol = 2;
+      double traces_sampler_ratio = 3;
+      string otlp_auth_header = 4;
+      bool include_content = 5;
+      bool runtime_signals_enabled = 6;
+      bool telemetry_logs_stdout_enabled = 7;
+    }
+
+    string image = 1;
+    // HMAC-SHA256 signing key for minting environment join tokens.
+    string control_signing_key = 2;
+    // Control plane endpoint; the scheme selects transport security (TLS by
+    // default).
+    string control_endpoint = 3;
+    // Overrides Graphon's CPU-derived worker pool size. 0 keeps the derived
+    // value: max(4, round(cores*8)).
+    int32 worker_pool_size = 4;
+    int32 reconcile_interval_sec = 5;
+    // Comma-separated image pull secret names used by provisioned Pods.
+    string image_pull_secrets = 6;
+    // Explicit Graphon sandbox endpoint and API key.
+    string code_execution_endpoint = 7;
+    string code_execution_api_key = 8;
+    string plugin_daemon_endpoint = 9;
+    string multimodal_send_format = 10;
+    SsrfProxy ssrf_proxy = 11;
+    Observability observability = 12;
+  }
+
+  message AppRunnerLog {
+    int32 retention_days = 1;
+    string cleanup_cron = 2;
+    google.protobuf.Duration cleanup_timeout = 3;
+  }
+
+  message AppDeploy {
+    string webapp_passport_signing_key = 1;
+    google.protobuf.Duration webapp_passport_ttl = 2;
+    bool cluster_role_enabled = 3;
+    int32 workflow_max_execution_time_sec = 4;
+    // Windows the console reads a deployment's instance state through. Unset
+    // keeps the defaults: 150s stale, 120s acknowledgement grace, and 120s
+    // reload grace.
+    google.protobuf.Duration instance_stale_threshold = 5;
+    google.protobuf.Duration instance_ack_grace = 6;
+    google.protobuf.Duration instance_reload_grace = 7;
+    int32 workflow_max_execution_steps = 8;
+  }
+
+  HTTP http = 1;
+  GRPC grpc = 2;
+  Dify dify = 3;
+  Enterprise enterprise = 4;
+  AppRunnerLog app_runner_log = 5;
+  AppRunner app_runner = 6;
+  AppDeploy app_deploy = 7;
+}
+
+message Data {
+  message OSS {
+    string storage_type = 1;
+    string storage_bucket_name = 2;
+
+    string storage_local_path = 3;
+
+    bool s3_use_aws_managed_iam = 4;
+    string s3_endpoint = 5;
+    string s3_region = 6;
+    string s3_access_key = 7;
+    string s3_secret_key = 8;
+    bool s3_use_path_style = 9;
+    bool use_aws_s3 = 10;
+
+    string azure_blob_account_name = 11;
+    string azure_blob_account_key = 12;
+    string azure_blob_container_name = 13;
+    string azure_blob_account_url = 14;
+    string azure_blob_storage_container_name = 15;
+    string azure_blob_storage_connection_string = 16;
+    bool azure_blob_storage_use_managed_identity = 17;
+
+    string aliyun_oss_access_key = 18;
+    string aliyun_oss_secret_key = 19;
+    string aliyun_oss_endpoint = 20;
+    string aliyun_oss_region = 21;
+    string aliyun_oss_auth_version = 22;
+    string aliyun_oss_path = 23;
+
+    string google_storage_service_account_json_base64 = 24;
+    string gcs_credentials = 25;
+
+    string tencent_cos_secret_id = 26;
+    string tencent_cos_secret_key = 27;
+    string tencent_cos_region = 28;
+    string tencent_cos_scheme = 29;
+
+    string huawei_obs_access_key = 30;
+    string huawei_obs_secret_key = 31;
+    string huawei_obs_server = 32;
+
+    string volcengine_tos_secret_key = 33;
+    string volcengine_tos_access_key = 34;
+    string volcengine_tos_endpoint = 35;
+    string volcengine_tos_region = 36;
+  }
+
+  dify.enterprise.common.conf.DbInstance db_instance = 1;
+  dify.enterprise.common.conf.DatabaseRef enterprise_db = 2;
+  dify.enterprise.common.conf.DatabaseRef dify_db = 3;
+  dify.enterprise.common.conf.Redis redis = 4;
+  OSS oss = 5;
+  // Defaults to true when omitted. Set false for check-only startup.
+  optional bool auto_migrate = 6;
+}

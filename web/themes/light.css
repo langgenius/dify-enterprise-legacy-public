@@ -1,0 +1,23 @@
+:root {
+
+  --components-progress-brand-progress: #296dff;
+  --components-progress-brand-border: #296dff;
+  --components-progress-brand-bg: rgb(21 90 239 / 0.04);
+
+  --components-progress-white-progress: #ffffff;
+  --components-progress-white-border: rgb(255 255 255 / 0.95);
+  --components-progress-white-bg: rgb(255 255 255 / 0.01);
+
+  --components-progress-gray-progress: #98a2b2;
+  --components-progress-gray-border: #98a2b2;
+  --components-progress-gray-bg: rgb(200 206 218 / 0.02);
+
+  --components-progress-warning-progress: #f79009;
+  --components-progress-warning-border: #f79009;
+  --components-progress-warning-bg: rgb(247 144 9 / 0.04);
+
+  --components-progress-error-progress: #f04438;
+  --components-progress-error-border: #f04438;
+  --components-progress-error-bg: rgb(240 68 56 / 0.04);
+
+}

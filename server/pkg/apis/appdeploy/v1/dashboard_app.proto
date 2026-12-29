@@ -1,0 +1,233 @@
+syntax = "proto3";
+package dify.enterprise.api.appdeploy.v1;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/appdeploy/v1;v1";
+
+import "google/api/annotations.proto";
+import "google/api/field_behavior.proto";
+import "google/protobuf/timestamp.proto";
+import "pagination/pagination.proto";
+import "validate/validate.proto";
+import "v1/appdeploy_common.proto";
+import "v1/deployment_operation.proto";
+
+service DashboardAppService {
+  rpc ListApps(ListAppsRequest) returns (ListAppsResponse) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/app-deploy/apps"
+    };
+  }
+
+  rpc GetApp(GetAppRequest) returns (GetAppResponse) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/app-deploy/apps/{app_id}"
+    };
+  }
+
+  rpc GetAppActivity(GetAppActivityRequest) returns (GetAppActivityResponse) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/app-deploy/apps/{app_id}/activity"
+    };
+  }
+}
+
+enum AppType {
+  APP_TYPE_UNSPECIFIED = 0;
+  APP_TYPE_CHAT = 1;
+  APP_TYPE_AGENT_CHAT = 2;
+  APP_TYPE_COMPLETION = 3;
+  APP_TYPE_ADVANCED_CHAT = 4;
+  APP_TYPE_WORKFLOW = 5;
+  // Dify's "agent" mode: the new Agent App, distinct from the legacy
+  // agent-chat.
+  APP_TYPE_AGENT = 6;
+}
+
+enum AppDeploymentStatus {
+  APP_DEPLOYMENT_STATUS_UNSPECIFIED = 0;
+  APP_DEPLOYMENT_STATUS_RUNNING = 1;
+  APP_DEPLOYMENT_STATUS_DEPLOYING = 2;
+  APP_DEPLOYMENT_STATUS_UNDEPLOYING = 3;
+  APP_DEPLOYMENT_STATUS_FAILED = 4;
+  APP_DEPLOYMENT_STATUS_ABNORMAL = 5;
+}
+
+enum DashboardAppStatusFilter {
+  DASHBOARD_APP_STATUS_FILTER_UNSPECIFIED = 0;
+  DASHBOARD_APP_STATUS_FILTER_RUNNING = 1;
+  DASHBOARD_APP_STATUS_FILTER_DEPLOYING = 2;
+  DASHBOARD_APP_STATUS_FILTER_UNDEPLOYING = 3;
+  DASHBOARD_APP_STATUS_FILTER_FAILED = 4;
+  DASHBOARD_APP_STATUS_FILTER_ABNORMAL = 5;
+  DASHBOARD_APP_STATUS_FILTER_NOT_DEPLOYED = 6;
+}
+
+enum DashboardAppSortBy {
+  DASHBOARD_APP_SORT_BY_UNSPECIFIED = 0;
+  DASHBOARD_APP_SORT_BY_NAME = 1;
+  DASHBOARD_APP_SORT_BY_CREATED_AT = 2;
+  DASHBOARD_APP_SORT_BY_INVOCATIONS = 3;
+}
+
+enum DashboardAppSortOrder {
+  DASHBOARD_APP_SORT_ORDER_UNSPECIFIED = 0;
+  DASHBOARD_APP_SORT_ORDER_ASCENDING = 1;
+  DASHBOARD_APP_SORT_ORDER_DESCENDING = 2;
+}
+
+message ListAppsRequest {
+  optional string search = 1 [(validate.rules).string.max_len = 128];
+  repeated string workspace_ids = 2
+      [(validate.rules).repeated.items.string.uuid = true];
+  repeated AppType app_types = 3 [(validate.rules).repeated.items.enum = {
+    defined_only: true,
+    not_in: [ 0 ]
+  }];
+  int32 page_number = 4 [(validate.rules).int32 = { gte: 1 }];
+  int32 results_per_page = 5 [(validate.rules).int32 = { gte: 1, lte: 100 }];
+  optional DashboardAppSortBy sort_by = 6 [(validate.rules).enum = {
+    defined_only: true,
+    not_in: [ 0 ]
+  }];
+  optional DashboardAppSortOrder sort_order = 7 [(validate.rules).enum = {
+    defined_only: true,
+    not_in: [ 0 ]
+  }];
+  repeated DashboardAppStatusFilter statuses = 8
+      [(validate.rules).repeated.items.enum = {
+        defined_only: true,
+        not_in: [ 0 ]
+      }];
+}
+
+message ListAppsResponse {
+  repeated DashboardApp data = 1 [(google.api.field_behavior) = REQUIRED];
+  pagination.Pagination pagination = 2 [(google.api.field_behavior) = REQUIRED];
+  bool invocations_unavailable = 3 [(google.api.field_behavior) = REQUIRED];
+}
+
+message DashboardApp {
+  string app_id = 1 [(google.api.field_behavior) = REQUIRED];
+  string name = 2 [(google.api.field_behavior) = REQUIRED];
+  AppType type = 3 [(google.api.field_behavior) = REQUIRED];
+  AppIcon icon = 4 [(google.api.field_behavior) = REQUIRED];
+  NamedRef workspace = 5 [(google.api.field_behavior) = REQUIRED];
+  optional SimpleAccount creator = 6;
+  google.protobuf.Timestamp created_at = 7
+      [(google.api.field_behavior) = REQUIRED];
+  repeated DashboardAppEnvironment environments = 8
+      [(google.api.field_behavior) = REQUIRED];
+  optional DashboardAppInvocations invocations = 9;
+}
+
+message DashboardAppInvocations {
+  int64 total = 1 [(google.api.field_behavior) = REQUIRED];
+  repeated DashboardAppEnvironmentInvocations environments = 2
+      [(google.api.field_behavior) = REQUIRED];
+}
+
+message DashboardAppEnvironmentInvocations {
+  optional NamedRef environment = 1;
+  bool built_in = 2 [(google.api.field_behavior) = REQUIRED];
+  int64 count = 3 [(google.api.field_behavior) = REQUIRED];
+}
+
+message DashboardAppEnvironment {
+  optional NamedRef environment = 1;
+  bool built_in = 2 [(google.api.field_behavior) = REQUIRED];
+  AppDeploymentStatus status = 3 [(google.api.field_behavior) = REQUIRED];
+}
+
+message GetAppRequest {
+  string app_id = 1 [(validate.rules).string.uuid = true];
+}
+
+message GetAppResponse {
+  DashboardApp app = 1 [(google.api.field_behavior) = REQUIRED];
+  repeated DashboardAppDeployment deployments = 2
+      [(google.api.field_behavior) = REQUIRED];
+}
+
+message DashboardAppDeployment {
+  optional NamedRef environment = 1;
+  bool built_in = 2 [(google.api.field_behavior) = REQUIRED];
+  AppDeploymentStatus status = 3 [(google.api.field_behavior) = REQUIRED];
+  optional WorkflowVersion version = 4;
+  optional uint32 versions_behind = 5;
+  optional google.protobuf.Timestamp deployed_at = 6;
+  DashboardAppAccess access = 7 [(google.api.field_behavior) = REQUIRED];
+}
+
+message DashboardAppAccess {
+  DashboardAppChannel web_app = 1 [(google.api.field_behavior) = REQUIRED];
+  DashboardAppChannel service_api = 2 [(google.api.field_behavior) = REQUIRED];
+  DashboardAppMCPChannel mcp = 3 [(google.api.field_behavior) = REQUIRED];
+  DashboardAppTriggerChannel trigger = 4
+      [(google.api.field_behavior) = REQUIRED];
+}
+
+message DashboardAppChannel {
+  bool enabled = 1 [(google.api.field_behavior) = REQUIRED];
+  string endpoint = 2 [(google.api.field_behavior) = REQUIRED];
+}
+
+// The server code in an MCP URL is its credential, so the console only ever
+// sees the URL with that code masked.
+message DashboardAppMCPChannel {
+  bool enabled = 1 [(google.api.field_behavior) = REQUIRED];
+  string masked_endpoint = 2 [(google.api.field_behavior) = REQUIRED];
+}
+
+// Enabled when any trigger can start the app. Webhook URLs are credentials
+// and are deliberately not carried.
+message DashboardAppTriggerChannel {
+  bool enabled = 1 [(google.api.field_behavior) = REQUIRED];
+  repeated DashboardAppTrigger triggers = 2
+      [(google.api.field_behavior) = REQUIRED];
+}
+
+enum DashboardAppTriggerType {
+  DASHBOARD_APP_TRIGGER_TYPE_UNSPECIFIED = 0;
+  DASHBOARD_APP_TRIGGER_TYPE_WEBHOOK = 1;
+  DASHBOARD_APP_TRIGGER_TYPE_SCHEDULE = 2;
+  DASHBOARD_APP_TRIGGER_TYPE_PLUGIN = 3;
+}
+
+enum DashboardAppTriggerStatus {
+  DASHBOARD_APP_TRIGGER_STATUS_UNSPECIFIED = 0;
+  DASHBOARD_APP_TRIGGER_STATUS_ENABLED = 1;
+  DASHBOARD_APP_TRIGGER_STATUS_DISABLED = 2;
+  DASHBOARD_APP_TRIGGER_STATUS_UNAUTHORIZED = 3;
+  DASHBOARD_APP_TRIGGER_STATUS_RATE_LIMITED = 4;
+}
+
+message DashboardAppTrigger {
+  DashboardAppTriggerType type = 1 [(google.api.field_behavior) = REQUIRED];
+  string title = 2 [(google.api.field_behavior) = REQUIRED];
+  optional string provider_name = 3;
+  DashboardAppTriggerStatus status = 4 [(google.api.field_behavior) = REQUIRED];
+}
+
+message GetAppActivityRequest {
+  string app_id = 1 [(validate.rules).string.uuid = true];
+}
+
+message GetAppActivityResponse {
+  google.protobuf.Timestamp since = 1 [(google.api.field_behavior) = REQUIRED];
+  repeated DashboardAppEnvironmentActivity environments = 2
+      [(google.api.field_behavior) = REQUIRED];
+}
+
+message DashboardAppEnvironmentActivity {
+  optional string environment_id = 1;
+  bool built_in = 2 [(google.api.field_behavior) = REQUIRED];
+  int64 invocation_count = 3 [(google.api.field_behavior) = REQUIRED];
+  int64 error_count = 4 [(google.api.field_behavior) = REQUIRED];
+  optional google.protobuf.Timestamp last_invoked_at = 5;
+}
+
+message AppIcon {
+  string type = 1;
+  string value = 2;
+  string background = 3;
+}

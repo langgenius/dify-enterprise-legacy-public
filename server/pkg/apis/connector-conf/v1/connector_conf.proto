@@ -1,0 +1,174 @@
+syntax = "proto3";
+package dify.enterprise.api.connector;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/connector-conf/v1;conf";
+
+import "google/protobuf/duration.proto";
+
+import "common/conf.proto";
+
+message Bootstrap {
+  Server server = 1;
+  Builder builder = 2;
+  Runner runner = 3;
+  Storage storage = 4;
+  Data data = 5;
+  string namespace = 6;
+  string custom_service_account = 7;
+  string runner_service_account = 8;
+  PluginScheduleInfo plugin_schedule_info = 9;
+  string security_context = 10;
+  PluginDR plugin_dr = 11;
+  CustomCA custom_ca = 12;
+  ScaleToZero scale_to_zero = 13;
+}
+
+// Default scale-to-zero policy stamped onto newly created DifyPlugins.
+// Existing instances are not touched.
+message ScaleToZero {
+  bool enabled = 1;
+  // Idle seconds before a plugin is scaled to zero. 0 uses the controller
+  // default.
+  int32 idle_seconds = 2;
+}
+
+message PluginDR {
+  bool enabled = 1;
+  google.protobuf.Duration reconcile_interval = 2;
+  int32 reconcile_batch_size = 3;
+  // Field 4 reserved (was lease_duration, now internal-only).
+  google.protobuf.Duration full_reconcile_interval = 5;
+  google.protobuf.Duration gc_interval = 6;
+  int32 dead_letter_threshold = 7;
+  google.protobuf.Duration soft_delete_retention = 8;
+}
+
+message Server {
+  uint32 server_port = 1;
+  string api_key = 2;
+  int32 max_wait_seconds = 3;
+  // Unset uses a conservative default. Set 0 to disable launch rate limiting.
+  optional int32 launch_rate_limit_per_minute = 4;
+  // If unset, the connector uses a conservative default burst.
+  optional int32 launch_rate_limit_burst = 5;
+}
+
+message Data {
+  // enterprise endition only
+  dify.enterprise.common.conf.DbInstance db_instance = 1;
+  optional dify.enterprise.common.conf.DatabaseRef enterprise_db = 2;
+  dify.enterprise.common.conf.DatabaseRef plugin_db = 3;
+}
+
+message Builder {
+  uint64 max_docker_context_size = 1;
+  string builder_name = 2;
+  BuilderGithub github = 3;
+  BuilderKaniko kaniko = 4;
+  string secret = 5;
+  string repo_type = 6;
+  string http_proxy = 7;
+  bool insecure_repo = 8;
+  BuilderNone none = 9;
+}
+
+message BuilderGithub {
+  string github_access_token = 1;
+  string repo_name = 2;
+  string action_file_name = 3;
+  string branch = 4;
+  string image_prefix = 5;
+  string org_name = 6;
+  string shader_image = 7;
+  string auth_method = 8;
+  message GithubApp {
+    int64 app_id = 1;
+    int64 installation_id = 2;
+    string private_key_file = 3;
+  }
+  GithubApp app = 9;
+}
+
+message BuilderKaniko {
+  string image_prefix = 1;
+  string shader_image = 2;
+  string ecr_region = 3;
+  bool use_aws_iam = 4;
+  string aws_cli_image = 5;
+}
+
+message BuilderNone {
+  string image_prefix = 1;
+}
+
+message Runner {
+  string runner_name = 1;
+  RunnerAWSLambda aws_lambda = 2;
+  RunnerK8s k8s = 3;
+  string plugin_daemon_public_url = 4;
+  string secret = 5;
+  string plugin_gateway_config_name = 6;
+  string gateway_image = 7;
+}
+
+message RunnerAWSLambda {
+  string aws_lambda_region = 1;
+  string aws_lambda_access_key = 2;
+  string aws_lambda_secret_key = 3;
+  string plugin_daemon_public_url = 4;
+  int32 function_memory_size = 5;
+  string ecr_prefix = 6;
+  string image = 7;
+  int32 keep_alive_duration = 8;
+  int32 function_timeout = 9;
+}
+
+message RunnerK8s {
+  bool use_ingress = 1;
+  IngressConfig ingress_config = 2;
+}
+
+message IngressConfig {
+  string host = 1;
+  string protocol = 2;
+  string ingress_class_name = 3;
+}
+
+message Storage {
+  StorageS3 remote_s3 = 1;
+  StorageS3 local_s3 = 2;
+}
+
+message StorageS3 {
+  string region = 1;
+  string access_key = 2;
+  string secret_key = 3;
+  string bucket = 4;
+  google.protobuf.Duration timeout = 5;
+  string endpoint = 6;
+  bool use_aws = 7;
+  bool use_iam = 8;
+  string path_prefix = 9;
+}
+
+message PluginScheduleInfo {
+  map<string, string> labels = 1;
+  map<string, string> node_selector = 2;
+  string affinity = 3;
+  string tolerations = 4;
+  Resources requests = 5;
+  Resources limits = 6;
+}
+
+message Resources {
+  string cpu = 1;
+  string memory = 2;
+  string ephemeral_storage = 3;
+}
+
+message CustomCA {
+  string existing_secret = 1;
+  string key = 2;
+  string mount_path = 3;
+  string init_image = 4;
+}

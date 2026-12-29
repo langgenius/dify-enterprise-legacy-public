@@ -1,0 +1,130 @@
+server:
+  serverPort: 5004
+  apiKey: $(Gen new jwt key)
+  # Unset defaults to 10/min with burst 3. Set launchRateLimitPerMinute: 0 to disable
+  # when trusted daemon traffic shares a small number of source IPs.
+  launchRateLimitPerMinute: 10
+  launchRateLimitBurst: 3
+data:
+  db_instance:
+    engine: ${DB_ENGINE:postgres}
+    host: ${DB_HOST:localhost}
+    port: ${DB_PORT:5432}
+    timezone: ${DB_TZ:UTC}
+
+    dialect_options:
+      postgres:
+        ssl_mode: ${DB_SSL_MODE:disable}
+        uri_scheme: ${DB_URI_SCHEME:postgresql}
+        extras: ${DB_EXTRAS:""}
+      mysql:
+        params: ${DB_PARAMS:"charset=utf8mb4&parseTime=true&loc=UTC"}
+        tls: ${DB_TLS:false}
+  enterprise_db:
+    name: ${ENTERPRISE_DB_NAME:enterprise}
+    user: ${ENTERPRISE_DB_USER:}
+    password: ${ENTERPRISE_DB_PASS:}
+  plugin_db:
+    name: ${PLUGIN_DB_NAME:dify_plugin_daemon}
+    user: ${PLUGIN_DB_USER:}
+    password: ${PLUGIN_DB_PASS:}
+builder:
+  maxDockerContextSize: 52428800
+  builderName: kaniko # options: kaniko, github, none (none = external builds, see docs/plugin-external-build)
+  transferStorage: s3
+  filenamePrefix: "custom prefix"
+  insecureRepo: false
+  github:
+    authMethod: "auto" # options: auto, pat, app
+    githubAccessToken: "github access token"
+    repoName: "repo name"
+    actionFileName: "your action file name"
+    branch: "action branch"
+    imagePrefix: "image prefix"
+    app:
+      appId: 123456 # GitHub App ID
+      installationId: 654321 # Installation ID for target org/repo
+      privateKeyFile: "/var/run/secrets/github/app.pem" # path to mounted PEM (or use privateKey inline)
+  kaniko:
+    workerNamespace: "builder namespace"
+    maxKeepTasks: 100
+    awsCliImage: "amazon/aws-cli"
+    imageRepo:
+      repoAddr: "image prefix"
+      ecr:
+        credentialsFile: /root/.aws
+  # none: external builds. The connector never builds images; you build and
+  # push them yourself (naming contract + workflow in docs/plugin-external-build).
+  # imagePrefix is required when builderName is none; not compatible with runner.runnerName: lambda.
+  none:
+    imagePrefix: registry.example.com/dify-plugins
+storage:
+  storageName: s3
+  localS3:
+    region: "region"
+    accessKey: "ak"
+    secretKey: "sk"
+    bucket: "bucket"
+    timeout: 5s
+    # pathPrefix: Optional folder prefix for all stored objects.
+    # Example: "dify-enterprise" will store files under "bucket/dify-enterprise/connector_build_caches/..."
+    pathPrefix: ""
+  remoteS3:
+    region: "region"
+    accessKey: "ak"
+    secretKey: "sk"
+    bucket: "bucket"
+    timeout: 5s
+    pathPrefix: ""
+runner:
+  runnerName: k8s # options: k8s, lambda
+  awsLambda:
+    awsLambdaRegion: "region"
+    awsLambdaAccessKey: "ak"
+    awsLambdaSecretKey: "sk"
+    pluginDaemonPublicUrl: "daemon url"
+    functionMemorySize: 512
+    ecrPrefix: "image prefix"
+  k8s:
+    runnerNamespace: "plugin-run"
+    useIngress: true
+    ingressConfig:
+      host: "youre ingres host"
+      protocol: https #http
+    imageRepo:
+      repoAddr: "imagre prefix"
+      ecr:
+        credentialsFile: /root/.aws
+namespace: default
+customServiceAccount: "default"
+runnerServiceAccount: "default"
+pluginScheduleInfo:
+  labels:
+    app: connector
+  requests:
+    cpu: 100m
+    memory: 50Mi
+  limits:
+    cpu: 1000m
+    memory: 500Mi
+scaleToZero:
+  # Opt newly created DifyPlugins into scale-to-zero (existing instances are untouched).
+  # The plugin daemon must have DIFY_PLUGIN_SERVERLESS_CONNECTOR_ACTIVATION_ENABLED=true.
+  enabled: false
+  # Idle seconds before scaling to zero; 0 uses the controller default (300).
+  idleSeconds: 300
+pluginDr:
+  # Whether the Disaster Recovery reconciler is enabled.
+  enabled: ${PLUGIN_DR_ENABLED:false}
+  # How often the incremental reconcile loop ticks.
+  reconcileInterval: ${PLUGIN_DR_RECONCILE_INTERVAL:5s}
+  # Max rows fetched per reconcile / GC pagination batch.
+  reconcileBatchSize: ${PLUGIN_DR_RECONCILE_BATCH_SIZE:100}
+  # Interval between full (non-incremental) reconcile sweeps.
+  fullReconcileInterval: ${PLUGIN_DR_FULL_RECONCILE_INTERVAL:1800s}
+  # Interval between garbage-collection runs.
+  gcInterval: ${PLUGIN_DR_GC_INTERVAL:300s}
+  # Consecutive apply failures before an instance is moved to dead_letter.
+  deadLetterThreshold: ${PLUGIN_DR_DEAD_LETTER_THRESHOLD:5}
+  # How long soft-deleted rows are kept before hard-deletion.
+  softDeleteRetention: ${PLUGIN_DR_SOFT_DELETE_RETENTION:86400s}

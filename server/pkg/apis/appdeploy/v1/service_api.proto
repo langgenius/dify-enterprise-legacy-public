@@ -1,0 +1,144 @@
+syntax = "proto3";
+package dify.enterprise.api.appdeploy.v1;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/appdeploy/v1;v1";
+
+import "google/api/annotations.proto";
+import "google/api/field_behavior.proto";
+import "google/protobuf/struct.proto";
+import "validate/validate.proto";
+
+service ServiceAPIService {
+  rpc ListServiceAPIConversations(ListServiceAPIConversationsRequest)
+      returns (google.protobuf.Struct) {
+    option (google.api.http) = {
+      get: "/v1/conversations"
+    };
+  }
+
+  rpc DeleteServiceAPIConversation(DeleteServiceAPIConversationRequest)
+      returns (DeleteServiceAPIConversationResponse) {
+    option (google.api.http) = {
+      delete: "/v1/conversations/{conversation_id}"
+      body: "*"
+    };
+  }
+
+  rpc RenameServiceAPIConversation(RenameServiceAPIConversationRequest)
+      returns (google.protobuf.Struct) {
+    option (google.api.http) = {
+      post: "/v1/conversations/{conversation_id}/name"
+      body: "*"
+    };
+  }
+
+  rpc ListServiceAPIMessages(ListServiceAPIMessagesRequest)
+      returns (google.protobuf.Struct) {
+    option (google.api.http) = {
+      get: "/v1/messages"
+    };
+  }
+
+  rpc ListServiceAPIConversationVariables(
+      ListServiceAPIConversationVariablesRequest)
+      returns (google.protobuf.Struct) {
+    option (google.api.http) = {
+      get: "/v1/conversations/{conversation_id}/variables"
+    };
+  }
+
+  rpc UpdateServiceAPIConversationVariable(
+      UpdateServiceAPIConversationVariableRequest)
+      returns (google.protobuf.Struct) {
+    option (google.api.http) = {
+      put: "/v1/conversations/{conversation_id}/variables/{variable_id}"
+      body: "*"
+    };
+  }
+}
+
+message ListServiceAPIConversationsRequest {
+  string user = 1 [
+    (validate.rules).string = { min_len: 1, max_len: 255 },
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string last_id = 2
+      [(validate.rules).string = { ignore_empty: true, uuid: true }];
+  optional int32 limit = 3 [(validate.rules).int32 = { gte: 1, lte: 100 }];
+  string sort_by = 4 [(validate.rules).string = {
+    ignore_empty: true,
+    in: [ "created_at", "-created_at", "updated_at", "-updated_at" ]
+  }];
+}
+
+message DeleteServiceAPIConversationRequest {
+  string conversation_id = 1 [
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string user = 2 [
+    (validate.rules).string = { min_len: 1, max_len: 255 },
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message DeleteServiceAPIConversationResponse {}
+
+message RenameServiceAPIConversationRequest {
+  string conversation_id = 1 [
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string user = 2 [
+    (validate.rules).string = { min_len: 1, max_len: 255 },
+    (google.api.field_behavior) = REQUIRED
+  ];
+  optional string name = 3 [(validate.rules).string.max_len = 255];
+  bool auto_generate = 4;
+}
+
+message ListServiceAPIMessagesRequest {
+  string user = 1 [
+    (validate.rules).string = { min_len: 1, max_len: 255 },
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string conversation_id = 2 [
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string first_id = 3
+      [(validate.rules).string = { ignore_empty: true, uuid: true }];
+  optional int32 limit = 4 [(validate.rules).int32 = { gte: 1, lte: 100 }];
+}
+
+message ListServiceAPIConversationVariablesRequest {
+  string user = 1 [
+    (validate.rules).string = { min_len: 1, max_len: 255 },
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string conversation_id = 2 [
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string last_id = 3
+      [(validate.rules).string = { ignore_empty: true, uuid: true }];
+  optional int32 limit = 4 [(validate.rules).int32 = { gte: 1, lte: 100 }];
+  optional string variable_name = 5
+      [(validate.rules).string = { min_len: 1, max_len: 255 }];
+}
+
+message UpdateServiceAPIConversationVariableRequest {
+  string conversation_id = 1 [
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string variable_id = 2 [
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string user = 3 [
+    (validate.rules).string = { min_len: 1, max_len: 255 },
+    (google.api.field_behavior) = REQUIRED
+  ];
+  google.protobuf.Value value = 4 [(google.api.field_behavior) = REQUIRED];
+}

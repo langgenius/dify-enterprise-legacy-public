@@ -1,0 +1,304 @@
+# Generated with protoc-gen-openapi
+# https://github.com/google/gnostic/tree/master/cmd/protoc-gen-openapi
+
+openapi: 3.0.3
+info:
+    title: ""
+    version: 0.0.1
+paths:
+    /v1/audit/logs:
+        get:
+            tags:
+                - AuditLog
+            operationId: AuditLog_ListEvents
+            parameters:
+                - name: startTime
+                  in: query
+                  schema:
+                    type: string
+                    format: date-time
+                - name: endTime
+                  in: query
+                  schema:
+                    type: string
+                    format: date-time
+                - name: workspaceId
+                  in: query
+                  schema:
+                    type: string
+                - name: resourceType
+                  in: query
+                  schema:
+                    enum:
+                        - RESOURCE_TYPE_APP
+                        - RESOURCE_TYPE_API_KEY
+                        - RESOURCE_TYPE_KNOWLEDGE_BASE
+                        - RESOURCE_TYPE_KNOWLEDGE_BASE_DOC
+                        - RESOURCE_TYPE_MEMBER
+                        - RESOURCE_TYPE_WORKSPACE
+                        - RESOURCE_TYPE_WORKSPACE_AUTH_CONFIG
+                        - RESOURCE_TYPE_WEB_APP_AUTH_CONFIG
+                        - RESOURCE_TYPE_GROUP
+                        - RESOURCE_TYPE_MEMBER_GROUP_SYNC
+                        - RESOURCE_TYPE_SYSTEM_USER
+                        - RESOURCE_TYPE_WEB_APP
+                        - RESOURCE_TYPE_EXTERNAL_USER
+                        - RESOURCE_TYPE_DASHBOARD_AUTH_CONFIG
+                        - RESOURCE_TYPE_MODEL_CREDENTIAL_JOB
+                        - RESOURCE_TYPE_TOOL_CREDENTIAL_JOB
+                    type: string
+                    format: enum
+                - name: resourceId
+                  in: query
+                  schema:
+                    type: string
+                - name: operationType
+                  in: query
+                  schema:
+                    enum:
+                        - OPERATION_TYPE_UNKNOWN
+                        - OPERATION_TYPE_CREATE
+                        - OPERATION_TYPE_UPDATE
+                        - OPERATION_TYPE_DELETE
+                        - OPERATION_TYPE_ENABLE
+                        - OPERATION_TYPE_DISABLE
+                        - OPERATION_TYPE_LOGIN
+                        - OPERATION_TYPE_LOGOUT
+                        - OPERATION_TYPE_EXPORT
+                        - OPERATION_TYPE_UPLOAD
+                        - OPERATION_TYPE_APP_IMPORT_DSL
+                        - OPERATION_TYPE_APP_EXPORT_DSL
+                        - OPERATION_TYPE_APP_PUBLISH
+                        - OPERATION_TYPE_APP_ENABLE_WEB_APP
+                        - OPERATION_TYPE_APP_DISABLE_WEB_APP
+                        - OPERATION_TYPE_APP_MODIFY_WEB_APP_ACCESS_MODE_PERMISSIONS
+                        - OPERATION_TYPE_APP_ENABLE_API
+                        - OPERATION_TYPE_APP_DISABLE_API
+                        - OPERATION_TYPE_KNOWLEDGE_BASE_MODIFY_ACCESS_PERMISSIONS
+                        - OPERATION_TYPE_MEMBER_INVITE
+                        - OPERATION_TYPE_SYSTEM_USER_BIND_2FA
+                        - OPERATION_TYPE_SYSTEM_USER_UNBIND_2FA
+                        - OPERATION_TYPE_SYSTEM_USER_ENABLE_2FA_AUTH
+                        - OPERATION_TYPE_SYSTEM_USER_DISABLE_2FA_AUTH
+                        - OPERATION_TYPE_SYSTEM_USER_GENERATE_BACKUP_CODE
+                        - OPERATION_TYPE_CHANGE_PASSWORD
+                    type: string
+                    format: enum
+                - name: pageSize
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: cursor
+                  in: query
+                  schema:
+                    type: string
+                - name: cursorDirection
+                  in: query
+                  schema:
+                    enum:
+                        - CURSOR_DIRECTION_NEXT
+                        - CURSOR_DIRECTION_PREV
+                    type: string
+                    format: enum
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.audit.ListEventsResponse'
+    /v1/healthz:
+        get:
+            tags:
+                - EnterpriseTelemetry
+            operationId: EnterpriseTelemetry_Healthz
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/dify.enterprise.api.audit.HealthzReply'
+components:
+    schemas:
+        dify.enterprise.api.audit.AuditEvent:
+            type: object
+            properties:
+                eventId:
+                    type: string
+                eventTime:
+                    type: string
+                    format: date-time
+                workspace:
+                    $ref: '#/components/schemas/dify.enterprise.api.audit.Workspace'
+                operator:
+                    $ref: '#/components/schemas/dify.enterprise.api.audit.Operator'
+                operation:
+                    enum:
+                        - OPERATION_TYPE_UNKNOWN
+                        - OPERATION_TYPE_CREATE
+                        - OPERATION_TYPE_UPDATE
+                        - OPERATION_TYPE_DELETE
+                        - OPERATION_TYPE_ENABLE
+                        - OPERATION_TYPE_DISABLE
+                        - OPERATION_TYPE_LOGIN
+                        - OPERATION_TYPE_LOGOUT
+                        - OPERATION_TYPE_EXPORT
+                        - OPERATION_TYPE_UPLOAD
+                        - OPERATION_TYPE_APP_IMPORT_DSL
+                        - OPERATION_TYPE_APP_EXPORT_DSL
+                        - OPERATION_TYPE_APP_PUBLISH
+                        - OPERATION_TYPE_APP_ENABLE_WEB_APP
+                        - OPERATION_TYPE_APP_DISABLE_WEB_APP
+                        - OPERATION_TYPE_APP_MODIFY_WEB_APP_ACCESS_MODE_PERMISSIONS
+                        - OPERATION_TYPE_APP_ENABLE_API
+                        - OPERATION_TYPE_APP_DISABLE_API
+                        - OPERATION_TYPE_KNOWLEDGE_BASE_MODIFY_ACCESS_PERMISSIONS
+                        - OPERATION_TYPE_MEMBER_INVITE
+                        - OPERATION_TYPE_SYSTEM_USER_BIND_2FA
+                        - OPERATION_TYPE_SYSTEM_USER_UNBIND_2FA
+                        - OPERATION_TYPE_SYSTEM_USER_ENABLE_2FA_AUTH
+                        - OPERATION_TYPE_SYSTEM_USER_DISABLE_2FA_AUTH
+                        - OPERATION_TYPE_SYSTEM_USER_GENERATE_BACKUP_CODE
+                        - OPERATION_TYPE_CHANGE_PASSWORD
+                    type: string
+                    format: enum
+                resourceType:
+                    enum:
+                        - RESOURCE_TYPE_APP
+                        - RESOURCE_TYPE_API_KEY
+                        - RESOURCE_TYPE_KNOWLEDGE_BASE
+                        - RESOURCE_TYPE_KNOWLEDGE_BASE_DOC
+                        - RESOURCE_TYPE_MEMBER
+                        - RESOURCE_TYPE_WORKSPACE
+                        - RESOURCE_TYPE_WORKSPACE_AUTH_CONFIG
+                        - RESOURCE_TYPE_WEB_APP_AUTH_CONFIG
+                        - RESOURCE_TYPE_GROUP
+                        - RESOURCE_TYPE_MEMBER_GROUP_SYNC
+                        - RESOURCE_TYPE_SYSTEM_USER
+                        - RESOURCE_TYPE_WEB_APP
+                        - RESOURCE_TYPE_EXTERNAL_USER
+                        - RESOURCE_TYPE_DASHBOARD_AUTH_CONFIG
+                        - RESOURCE_TYPE_MODEL_CREDENTIAL_JOB
+                        - RESOURCE_TYPE_TOOL_CREDENTIAL_JOB
+                    type: string
+                    format: enum
+                resource:
+                    $ref: '#/components/schemas/dify.enterprise.api.audit.Resource'
+                modelCredentialJob:
+                    $ref: '#/components/schemas/dify.enterprise.api.audit.ModelCredentialJobDetails'
+                toolCredentialJob:
+                    $ref: '#/components/schemas/dify.enterprise.api.audit.ModelCredentialJobDetails'
+        dify.enterprise.api.audit.HealthzReply:
+            type: object
+            properties:
+                message:
+                    type: string
+                status:
+                    type: string
+        dify.enterprise.api.audit.ListEventsResponse:
+            type: object
+            properties:
+                events:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/dify.enterprise.api.audit.AuditEvent'
+                pagination:
+                    $ref: '#/components/schemas/pagination.CursorPagination'
+        dify.enterprise.api.audit.ModelCredentialJobDetails:
+            type: object
+            properties:
+                operation:
+                    type: string
+                    description: create_and_assign, rotate, or assign_existing. Tool jobs use assign_existing.
+                pluginId:
+                    type: string
+                pluginVersion:
+                    type: string
+                workspaceIds:
+                    type: array
+                    items:
+                        type: string
+                itemCount:
+                    type: integer
+                    format: int32
+                jobStatus:
+                    type: string
+                    description: queued, running, succeeded, failed, or partially_succeeded when known.
+                succeeded:
+                    type: integer
+                    format: int32
+                failed:
+                    type: integer
+                    format: int32
+            description: An allowlisted view of a credential job. Credential inputs are excluded.
+        dify.enterprise.api.audit.Operator:
+            type: object
+            properties:
+                operatorType:
+                    enum:
+                        - OPERATOR_TYPE_UNKNOWN
+                        - OPERATOR_TYPE_MEMBER
+                        - OPERATOR_TYPE_SYSTEM_USER
+                        - OPERATOR_TYPE_API_KEY
+                        - OPERATOR_TYPE_SCIM2
+                        - OPERATOR_TYPE_SYSTEM
+                        - OPERATOR_TYPE_EXTERNAL_USER
+                    type: string
+                    format: enum
+                operatorName:
+                    type: string
+                operatorAvatarUrl:
+                    type: string
+                operatorId:
+                    type: string
+                ipAddress:
+                    type: string
+                    description: ID, system user ID, API key ID).
+        dify.enterprise.api.audit.Resource:
+            type: object
+            properties:
+                resourceId:
+                    type: string
+                resourceName:
+                    type: string
+                parentResource:
+                    allOf:
+                        - $ref: '#/components/schemas/dify.enterprise.api.audit.Resource'
+                    description: |-
+                        optional AuditResourceType resource_type = 3
+                          [(validate.rules).enum.defined_only = true]; // The type of resource
+                          (e.g., app, API key, knowledge base).
+        dify.enterprise.api.audit.Workspace:
+            type: object
+            properties:
+                workspaceId:
+                    type: string
+                workspaceName:
+                    type: string
+        pagination.CursorPagination:
+            type: object
+            properties:
+                pageSize:
+                    type: integer
+                    description: Requested page size
+                    format: int32
+                nextCursor:
+                    type: string
+                    description: Return to the front end to continue the request
+                prevCursor:
+                    type: string
+                    description: 'Optional: support backward pagination when provided'
+                hasNextPage:
+                    type: boolean
+                    description: 'Optional: can be computed without total_count'
+                hasPrevPage:
+                    type: boolean
+                totalCount:
+                    type: string
+                    description: 'Optional: only return when explicitly needed (and may be expensive)'
+            description: 'CursorPagination: pagination by cursor token'
+tags:
+    - name: AuditLog
+    - name: EnterpriseTelemetry

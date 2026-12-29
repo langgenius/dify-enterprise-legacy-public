@@ -1,0 +1,24 @@
+{
+  "app_id": "10000000-0000-0000-0000-000000000003",
+  "enable_site": true,
+  "site": {
+    "title": "Contract app",
+    "icon_type": "image",
+    "icon": "",
+    "icon_background": "#FFFFFF",
+    "icon_url": "https://files.example/icon.png",
+    "description": "",
+    "copyright": "",
+    "privacy_policy": "",
+    "custom_disclaimer": "Use carefully.",
+    "default_language": "en-US",
+    "show_workflow_steps": false,
+    "use_icon_as_answer_icon": true
+  },
+  "plan": "",
+  "can_replace_logo": false,
+  "custom_config": {
+    "remove_webapp_brand": false,
+    "replace_webapp_logo": ""
+  }
+}

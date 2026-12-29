@@ -1,0 +1,18 @@
+generator:
+  #repo: langgenius
+  repo: custom
+  python:
+    pipMirror: http://mirrors.aliyun.com/pypi/simple/
+    minimalSDK: 0.0.1b71
+    preCompile: true
+    versions:
+      python3.12:
+        lambda: public.ecr.aws/docker/library/python:3.12-slim-bookworm
+        dockerhub: docker.io/library/python:3.12
+        custom: docker.m.daocloud.io/library/python:3.12
+        langgenius: docker.io/langgenius/plugin-build-base-python:3.12
+      python3.10:
+        lambda: public.ecr.aws/docker/library/python:3.13.0-slim-bullseye
+        dockerhub: docker.io/library/python:3.13
+        custom: docker.m.daocloud.io/library/python:3.12
+        langgenius: docker.io/langgenius/plugin-build-base-python:3.10

@@ -1,0 +1,390 @@
+syntax = "proto3";
+package dify.enterprise.api.appdeploy.v1;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/appdeploy/v1;v1";
+
+import "google/api/annotations.proto";
+import "google/api/field_behavior.proto";
+import "google/protobuf/timestamp.proto";
+import "pagination/pagination.proto";
+import "validate/validate.proto";
+import "v1/appdeploy_common.proto";
+import "v1/deployment_operation.proto";
+
+service DashboardEnvironmentService {
+  rpc GetEnvironmentCapabilities(GetEnvironmentCapabilitiesRequest)
+      returns (GetEnvironmentCapabilitiesResponse) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/app-deploy/environment-capabilities"
+    };
+  }
+
+  rpc GetEnvironmentActivity(GetEnvironmentActivityRequest)
+      returns (GetEnvironmentActivityResponse) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/app-deploy/environment-activity"
+    };
+  }
+
+  rpc ListEnvironments(ListEnvironmentsRequest)
+      returns (ListEnvironmentsResponse) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/app-deploy/environments"
+    };
+  }
+
+  rpc CreateEnvironment(CreateEnvironmentRequest)
+      returns (CreateEnvironmentResponse) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/app-deploy/environments"
+      body: "*"
+    };
+  }
+
+  rpc GetEnvironment(GetEnvironmentRequest) returns (GetEnvironmentResponse) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/app-deploy/environments/{environment_id}"
+    };
+  }
+
+  rpc UpdateEnvironment(UpdateEnvironmentRequest)
+      returns (UpdateEnvironmentResponse) {
+    option (google.api.http) = {
+      patch: "/v1/dashboard/api/app-deploy/environments/{environment_id}"
+      body: "*"
+    };
+  }
+
+  rpc DeleteEnvironment(DeleteEnvironmentRequest)
+      returns (DeleteEnvironmentResponse) {
+    option (google.api.http) = {
+      delete: "/v1/dashboard/api/app-deploy/environments/{environment_id}"
+    };
+  }
+
+  rpc RetryEnvironmentBootstrap(RetryEnvironmentBootstrapRequest)
+      returns (RetryEnvironmentBootstrapResponse) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/app-deploy/environments/{environment_id}:retry"
+      body: "*"
+    };
+  }
+
+  rpc TestConnection(TestConnectionRequest) returns (TestConnectionResponse) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/app-deploy/environments/{environment_id}:testConnection"
+      body: "*"
+    };
+  }
+
+  rpc CreateDockerComposeBundle(CreateDockerComposeBundleRequest)
+      returns (CreateDockerComposeBundleResponse) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/app-deploy/environments/{environment_id}/docker-compose-bundles"
+      body: "*"
+    };
+  }
+
+  rpc ListEnvironmentDeployedApps(ListEnvironmentDeployedAppsRequest)
+      returns (ListEnvironmentDeployedAppsResponse) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/app-deploy/environments/{environment_id}/deployments"
+    };
+  }
+
+  // Forces an app out of an environment.
+  rpc UndeployEnvironmentApp(UndeployEnvironmentAppRequest)
+      returns (UndeployEnvironmentAppResponse) {
+    option (google.api.http) = {
+      delete: "/v1/dashboard/api/app-deploy/environments/{environment_id}/deployments/{deployment_id}"
+    };
+  }
+
+  // Sizes one deployment's own runner, which only an isolated environment
+  // gives it.
+  rpc UpdateEnvironmentDeployedAppResources(
+      UpdateEnvironmentDeployedAppResourcesRequest)
+      returns (UpdateEnvironmentDeployedAppResourcesResponse) {
+    option (google.api.http) = {
+      patch: "/v1/dashboard/api/app-deploy/environments/{environment_id}/deployments/{deployment_id}/resources"
+      body: "*"
+    };
+  }
+}
+
+message UndeployEnvironmentAppRequest {
+  reserved 3;
+  reserved "expected_source_version_id";
+
+  string environment_id = 1 [
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string deployment_id = 2 [
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message UndeployEnvironmentAppResponse {
+  string operation_id = 1 [(google.api.field_behavior) = REQUIRED];
+}
+
+message UpdateEnvironmentDeployedAppResourcesRequest {
+  string environment_id = 1 [
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string deployment_id = 2 [
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  int32 isolated_cpu_millicores = 3 [
+    (validate.rules).int32.gte = 100,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  // This request is a whole runner spec, so an absent ceiling means none and
+  // zero means nothing. Contrast UpdateEnvironmentRequest.max_memory_mib.
+  optional int64 max_memory_mib = 4 [(validate.rules).int64.gt = 0];
+}
+
+message UpdateEnvironmentDeployedAppResourcesResponse {
+  string deployment_id = 1 [(google.api.field_behavior) = REQUIRED];
+  int32 isolated_cpu_millicores = 2 [
+    (validate.rules).int32.gte = 100,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  // allocated_cpu_millicores and pool_cpu_millicores let the caller show what
+  // is left without a second round trip.
+  int32 allocated_cpu_millicores = 3
+      [(validate.rules).int32.gte = 0, (google.api.field_behavior) = REQUIRED];
+  int32 pool_cpu_millicores = 4 [
+    (validate.rules).int32.gte = 100,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  RunnerMemory memory = 5 [(google.api.field_behavior) = REQUIRED];
+}
+
+message ListEnvironmentsRequest {
+  optional string environment_id = 1 [(validate.rules).string.uuid = true];
+  optional string display_name = 2 [(validate.rules).string.max_len = 128];
+  int32 page_number = 3 [(validate.rules).int32 = { gte: 1 }];
+  int32 results_per_page = 4 [(validate.rules).int32 = { gte: 1, lte: 100 }];
+  optional EnvironmentMode mode = 5 [(validate.rules).enum = {
+    defined_only: true,
+    not_in: [ 0 ]
+  }];
+  optional EnvironmentStatus status = 6 [(validate.rules).enum = {
+    defined_only: true,
+    not_in: [ 0 ]
+  }];
+  optional string namespace = 7 [(validate.rules).string.max_len = 253];
+}
+
+message GetEnvironmentActivityRequest {
+  repeated string environment_ids = 1
+      [(validate.rules).repeated.items.string.uuid = true];
+}
+
+message GetEnvironmentActivityResponse {
+  repeated EnvironmentActivity data = 1
+      [(google.api.field_behavior) = REQUIRED];
+}
+
+// EnvironmentActivity reports a numerator and a denominator rather than a rate,
+// so a caller can tell a healthy environment from one nothing has called.
+message EnvironmentActivity {
+  string environment_id = 1 [(google.api.field_behavior) = REQUIRED];
+  int64 invocation_count = 2 [(google.api.field_behavior) = REQUIRED];
+  int64 failed_invocation_count = 3 [(google.api.field_behavior) = REQUIRED];
+  int64 failed_deployment_count = 4 [(google.api.field_behavior) = REQUIRED];
+  // deployed_app_count is here rather than on Environment.usage because usage
+  // describes a divided pool and a shared environment divides none, yet both
+  // modes have apps to count.
+  int64 deployed_app_count = 5 [(google.api.field_behavior) = REQUIRED];
+}
+
+message GetEnvironmentCapabilitiesRequest {}
+
+message GetEnvironmentCapabilitiesResponse {
+  EnvironmentBackend backend = 1 [(google.api.field_behavior) = REQUIRED];
+  repeated EnvironmentMode supported_modes = 2
+      [(google.api.field_behavior) = REQUIRED];
+  bool namespace_required = 3 [(google.api.field_behavior) = REQUIRED];
+}
+
+message ListEnvironmentsResponse {
+  repeated Environment data = 1 [(google.api.field_behavior) = REQUIRED];
+  pagination.Pagination pagination = 2 [(google.api.field_behavior) = REQUIRED];
+}
+
+message CreateEnvironmentRequest {
+  string display_name = 1 [
+    (validate.rules).string = { min_len: 1, max_len: 128 },
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string description = 2 [(validate.rules).string.max_len = 512];
+  EnvironmentMode mode = 3 [
+    (validate.rules).enum = {
+      defined_only: true,
+      not_in: [ 0 ]
+    },
+    (google.api.field_behavior) = REQUIRED
+  ];
+  int32 cpu_pool_millicores = 4 [
+    (validate.rules).int32.gte = 100,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string namespace = 5 [(validate.rules).string = { max_len: 253 }];
+  optional int64 max_memory_mib = 6 [(validate.rules).int64.gt = 0];
+}
+
+message CreateEnvironmentResponse {
+  Environment environment = 1 [(google.api.field_behavior) = REQUIRED];
+}
+
+message GetEnvironmentRequest {
+  string environment_id = 1 [(validate.rules).string.uuid = true];
+}
+
+message GetEnvironmentResponse {
+  Environment environment = 1 [(google.api.field_behavior) = REQUIRED];
+  // pool is present only where the environment divides one.
+  optional EnvironmentPoolComposition pool = 2;
+}
+
+message UpdateEnvironmentRequest {
+  string environment_id = 1 [(validate.rules).string.uuid = true];
+  optional string display_name = 2
+      [(validate.rules).string = { min_len: 1, max_len: 128 }];
+  optional string description = 3 [(validate.rules).string.max_len = 512];
+  optional int32 cpu_pool_millicores = 4 [(validate.rules).int32.gte = 100];
+  // This request is a patch, so an absent ceiling means unchanged and zero
+  // means remove it. Contrast
+  // UpdateEnvironmentDeployedAppResourcesRequest.max_memory_mib.
+  optional int64 max_memory_mib = 5 [(validate.rules).int64.gte = 0];
+}
+
+message UpdateEnvironmentResponse {
+  Environment environment = 1 [(google.api.field_behavior) = REQUIRED];
+}
+
+message DeleteEnvironmentRequest {
+  string environment_id = 1 [(validate.rules).string.uuid = true];
+}
+
+message DeleteEnvironmentResponse {}
+
+message RetryEnvironmentBootstrapRequest {
+  string environment_id = 1 [(validate.rules).string.uuid = true];
+}
+
+message RetryEnvironmentBootstrapResponse {
+  Environment environment = 1 [(google.api.field_behavior) = REQUIRED];
+}
+
+message TestConnectionRequest {
+  string environment_id = 1 [(validate.rules).string.uuid = true];
+}
+
+message TestConnectionResponse {
+  bool reachable = 1;
+  string message = 2;
+}
+
+message CreateDockerComposeBundleRequest {
+  string environment_id = 1 [(validate.rules).string.uuid = true];
+  string docker_network = 2 [
+    (validate.rules).string = { min_len: 1, max_len: 128 },
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message DockerComposeBundle {
+  string filename = 1 [(google.api.field_behavior) = REQUIRED];
+  bytes archive = 2 [(google.api.field_behavior) = REQUIRED];
+  string compose_yaml = 3 [(google.api.field_behavior) = REQUIRED];
+  string config_yaml = 4 [(google.api.field_behavior) = REQUIRED];
+}
+
+message CreateDockerComposeBundleResponse {
+  DockerComposeBundle bundle = 1 [(google.api.field_behavior) = REQUIRED];
+}
+
+message ListEnvironmentDeployedAppsRequest {
+  string environment_id = 1 [
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  optional string search = 2 [(validate.rules).string.max_len = 128];
+  repeated string workspace_ids = 3
+      [(validate.rules).repeated.items.string.uuid = true];
+  repeated RuntimeState runtime_states = 4
+      [(validate.rules).repeated.items.enum = {
+        defined_only: true,
+        not_in: [ 0 ]
+      }];
+  int32 page_number = 5 [(validate.rules).int32 = { gte: 1 }];
+  int32 results_per_page = 6 [(validate.rules).int32 = { gte: 1, lte: 100 }];
+  repeated string app_ids = 7
+      [(validate.rules).repeated.items.string.uuid = true];
+  optional EnvironmentDeployedAppSortBy sort_by = 8 [(validate.rules).enum = {
+    defined_only: true,
+    not_in: [ 0 ]
+  }];
+  optional EnvironmentDeployedAppSortOrder sort_order = 9
+      [(validate.rules).enum = {
+        defined_only: true,
+        not_in: [ 0 ]
+      }];
+}
+
+enum EnvironmentDeployedAppSortBy {
+  ENVIRONMENT_DEPLOYED_APP_SORT_BY_UNSPECIFIED = 0;
+  ENVIRONMENT_DEPLOYED_APP_SORT_BY_RECENT_INVOCATION_COUNT = 1;
+  ENVIRONMENT_DEPLOYED_APP_SORT_BY_CPU = 2;
+}
+
+enum EnvironmentDeployedAppSortOrder {
+  ENVIRONMENT_DEPLOYED_APP_SORT_ORDER_UNSPECIFIED = 0;
+  ENVIRONMENT_DEPLOYED_APP_SORT_ORDER_ASCENDING = 1;
+  ENVIRONMENT_DEPLOYED_APP_SORT_ORDER_DESCENDING = 2;
+}
+
+message ListEnvironmentDeployedAppsResponse {
+  repeated EnvironmentDeployedApp data = 1
+      [(google.api.field_behavior) = REQUIRED];
+  pagination.Pagination pagination = 2 [(google.api.field_behavior) = REQUIRED];
+  repeated NamedRef workspace_options = 3
+      [(google.api.field_behavior) = REQUIRED];
+}
+
+message EnvironmentDeployedApp {
+  string deployment_id = 1 [(google.api.field_behavior) = REQUIRED];
+  NamedRef workspace = 2 [(google.api.field_behavior) = REQUIRED];
+  NamedRef app = 3 [(google.api.field_behavior) = REQUIRED];
+  RuntimeState runtime_state = 4 [(google.api.field_behavior) = REQUIRED];
+  WorkflowVersion current_version = 5;
+  google.protobuf.Timestamp deployed_at = 6;
+  Operator deployed_by = 7;
+  EnvironmentDeployedAppAttempt latest_attempt = 8;
+  optional RunnerSizing sizing = 9;
+  // occupies_pool says whether this app is holding its share right now. Runtime
+  // state cannot answer it: a failed row may still be serving an older
+  // revision.
+  bool occupies_pool = 10;
+  int64 recent_invocation_count = 11;
+  optional int32 versions_behind = 12;
+}
+
+message EnvironmentDeployedAppAttempt {
+  string operation_id = 1 [(google.api.field_behavior) = REQUIRED];
+  DeploymentOperationType type = 2 [(google.api.field_behavior) = REQUIRED];
+  DeploymentOperationOutcome outcome = 3
+      [(google.api.field_behavior) = REQUIRED];
+  DeploymentOperationFailureCode failure_code = 4;
+  string failure_message = 7;
+  google.protobuf.Timestamp requested_at = 5
+      [(google.api.field_behavior) = REQUIRED];
+  google.protobuf.Timestamp finalized_at = 6;
+}

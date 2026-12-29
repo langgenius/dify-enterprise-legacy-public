@@ -1,0 +1,412 @@
+syntax = "proto3";
+package dify.enterprise.api.enterprise;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/enterprise/v1;v1";
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "validate/validate.proto";
+import "v1/common.proto";
+
+service WebAppAuth {
+  rpc GetWebAppAccessMode(GetWebAppAccessModeReq)
+      returns (GetWebAppAccessModeRes) {
+    option (google.api.http) = {
+      get: "/console/api/enterprise/webapp/app/access-mode"
+    };
+  }
+
+  rpc GetGroupSubjects(GetGroupSubjectsReq) returns (GetGroupSubjectsRes) {
+    option (google.api.http) = {
+      get: "/console/api/enterprise/webapp/group/subjects"
+    };
+  }
+
+  rpc SearchForWhilteListCandidates(SearchForWhilteListCandidatesReq)
+      returns (SearchForWhilteListCandidatesRes) {
+    option (google.api.http) = {
+      get: "/console/api/enterprise/webapp/app/subject/search"
+    };
+  }
+
+  rpc IsUserAllowedToAccessWebApp(IsUserAllowedToAccessWebAppReq)
+      returns (IsUserAllowedToAccessWebAppRes) {
+    option (google.api.http) = {
+      get: "/console/api/enterprise/webapp/permission"
+    };
+  }
+
+  // CRUD for Groups
+  rpc GetRootGroups(google.protobuf.Empty) returns (GetGroupsRes) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/webapp/groups"
+    };
+  }
+
+  rpc CreateNewGroups(CreateNewGroupsReq) returns (CreateNewGroupsRes) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/webapp/groups"
+      body: "*"
+    };
+  }
+
+  rpc UpdateGroups(UpdateGroupsReq) returns (UpdateGroupsRes) {
+    option (google.api.http) = {
+      put: "/v1/dashboard/api/webapp/groups"
+      body: "*"
+    };
+  }
+
+  rpc DeleteGroups(DeleteGroupsReq) returns (DeleteGroupsRes) {
+    option (google.api.http) = {
+      delete: "/v1/dashboard/api/webapp/groups"
+    };
+  }
+
+  rpc UpdateGroupSubjects(UpdateGroupSubjectsReq)
+      returns (UpdateGroupSubjectsRes) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/webapp/group/subjects"
+      body: "*"
+    };
+  }
+
+  rpc GetWebAppAuthInfo(google.protobuf.Empty) returns (GetWebAppAuthInfoRes) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/webapp/auth/info"
+    };
+  }
+
+  rpc UpdateWebAppAuthInfo(UpdateWebAppAuthInfoReq)
+      returns (UpdateWebAppAuthInfoRes) {
+    option (google.api.http) = {
+      put: "/v1/dashboard/api/webapp/auth/info"
+      body: "*"
+    };
+  }
+
+  rpc GetJoinedGroups(GetJoinedGroupsReq) returns (GetJoinedGroupsRes) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/webapp/joined-groups"
+    };
+  }
+
+  rpc UpdateJoinedGroups(UpdateJoinedGroupsReq)
+      returns (UpdateJoinedGroupsRes) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/webapp/joined-groups"
+      body: "*"
+    };
+  }
+
+  rpc UpdateMembersInGroups(UpdateMembersInGroupsReq)
+      returns (UpdateMembersInGroupsRes) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/webapp/group/batch"
+      body: "*"
+    };
+  }
+
+  // Inner API
+  rpc InnerGetWebAppAccessModeByID(InnerGetWebAppAccessModeByIDReq)
+      returns (InnerGetWebAppAccessModeByIDRes) {
+    option (google.api.http) = {
+      get: "/inner/api/webapp/access-mode/id"
+    };
+  }
+
+  rpc InnerBatchGetWebAppAccessModesByID(InnerBatchGetWebAppAccessModesByIDReq)
+      returns (InnerBatchGetWebAppAccessModesByIDRes) {
+    option (google.api.http) = {
+      post: "/inner/api/webapp/access-mode/batch/id"
+      body: "*"
+    };
+  }
+
+  rpc InnerGetWebAppAccessModeByCode(InnerGetWebAppAccessModeByCodeReq)
+      returns (InnerGetWebAppAccessModeByCodeRes) {
+    option (google.api.http) = {
+      get: "/inner/api/webapp/access-mode/code"
+    };
+  }
+
+  rpc InnerIsUserAllowedToAccessWebApp(InnerIsUserAllowedToAccessWebAppReq)
+      returns (InnerIsUserAllowedToAccessWebAppRes) {
+    option (google.api.http) = {
+      get: "/inner/api/webapp/permission"
+    };
+  }
+
+  rpc InnerBatchIsUserAllowedToAccessWebApp(
+      InnerBatchIsUserAllowedToAccessWebAppReq)
+      returns (InnerBatchIsUserAllowedToAccessWebAppRes) {
+    option (google.api.http) = {
+      post: "/inner/api/webapp/permission/batch"
+      body: "*"
+    };
+  }
+
+  rpc InnerGetWebAppWhitelistSubjects(GetWebAppWhitelistSubjectsReq)
+      returns (GetWebAppWhitelistSubjectsRes) {
+    option (google.api.http) = {
+      get: "/inner/api/webapp/subjects"
+    };
+  }
+
+  // The caller has checked who may change the app's access.
+  rpc InnerUpdateAccessMode(UpdateAccessModeReq) returns (UpdateAccessModeRes) {
+    option (google.api.http) = {
+      post: "/inner/api/webapp/access-mode"
+      body: "*"
+    };
+  }
+
+  rpc InnerCleanApp(InnerCleanAppReq) returns (InnerCleanAppRes) {
+    option (google.api.http) = {
+      delete: "/inner/api/webapp/clean"
+    };
+  }
+
+  rpc InnerListExternallyAccessibleApps(InnerListExternallyAccessibleAppsReq)
+      returns (InnerListExternallyAccessibleAppsRes) {
+    option (google.api.http) = {
+      post: "/inner/api/webapp/externally-accessible-apps"
+      body: "*"
+    };
+  }
+}
+
+// Web app access control messages
+message IsUserAllowedToAccessWebAppReq {
+  string app_id = 1;
+}
+
+message IsUserAllowedToAccessWebAppRes {
+  bool result = 1;
+}
+
+// Group management messages
+message DeleteGroupsReq {
+  repeated string group_ids = 1;
+}
+
+message DeleteGroupsRes {
+  string message = 1;
+}
+
+message UpdateGroupsReq {
+  message Group {
+    string id = 1;
+    optional string name = 2;
+  }
+  repeated Group groups = 1;
+}
+
+message UpdateGroupsRes {
+  repeated Subject.GroupData groups = 1;
+}
+
+message CreateNewGroupsReq {
+  message Group {
+    string name = 1;
+  }
+  repeated Group groups = 1;
+}
+
+message CreateNewGroupsRes {
+  repeated Subject.GroupData groups = 1;
+}
+
+message GetGroupsRes {
+  repeated Subject.GroupData groups = 1;
+}
+
+message UpdateMembersInGroupsReq {
+  string group_id = 1;
+  repeated string account_ids = 2;
+}
+
+message UpdateMembersInGroupsRes {
+  string message = 1;
+}
+
+message UpdateGroupSubjectsReq {
+  string group_id = 2;
+  repeated Subject subjects = 3;
+}
+
+message UpdateGroupSubjectsRes {
+  string message = 1;
+}
+
+message UpdateJoinedGroupsReq {
+  string account_id = 1;
+  repeated string group_ids = 2;
+}
+
+message UpdateJoinedGroupsRes {
+  string message = 1;
+}
+
+message GetJoinedGroupsReq {
+  string account_id = 1;
+}
+
+message GetJoinedGroupsRes {
+  repeated Subject.GroupData groups = 1;
+}
+
+// Web app clean messages
+message InnerCleanAppReq {
+  string app_id = 1;
+}
+
+message InnerCleanAppRes {
+  string message = 1;
+}
+
+// Web app auth info messages
+message UpdateWebAppAuthInfoReq {
+  optional bool allow_sso = 1;
+  optional bool allow_email_code_login = 2;
+  optional bool allow_email_password_login = 3;
+}
+
+message UpdateWebAppAuthInfoRes {
+  string message = 1;
+}
+
+message GetWebAppAuthInfoRes {
+  bool allow_sso = 1;
+  bool allow_email_code_login = 2;
+  bool allow_email_password_login = 3;
+}
+
+message WebAppAuthInfo {
+  bool allow_sso = 1;
+  bool allow_email_code_login = 2;
+  bool allow_email_password_login = 3;
+}
+
+// Access mode messages
+message GetWebAppAccessModeReq {
+  string app_id = 1;
+}
+
+message GetWebAppAccessModeRes {
+  string access_mode = 1;
+}
+
+message UpdateAccessModeReq {
+  string app_id = 1;
+  string access_mode = 2;
+  // Replaces the allowed groups and members when access_mode is private.
+  // Other modes keep the saved list.
+  repeated Subject subjects = 3;
+}
+
+message UpdateAccessModeRes {
+  string message = 1;
+}
+
+// Whitelist messages
+message GetWebAppWhitelistSubjectsReq {
+  string app_id = 1;
+}
+
+message GetWebAppWhitelistSubjectsRes {
+  message Member {
+    string id = 1;
+    string name = 2;
+    string email = 3;
+    string avatar = 4;
+  }
+
+  repeated Subject.GroupData groups = 1;
+  repeated Member members = 2;
+}
+
+message SearchForWhilteListCandidatesReq {
+  string keyword = 1;
+  int32 page_number = 2 [(validate.rules).int32 = { gte: 1 }];
+  int32 results_per_page = 3 [(validate.rules).int32 = { gte: 1, lte: 100 }];
+  optional string group_id = 4;
+}
+
+message SearchForWhilteListCandidatesRes {
+  repeated Subject subjects = 1;
+  int32 curr_page = 2;
+  bool has_more = 3;
+}
+
+message GetGroupSubjectsReq {
+  string group_id = 1;
+}
+
+message GetGroupSubjectsRes {
+  repeated Subject subjects = 1;
+}
+
+// Inner API messages
+message InnerGetWebAppAccessModeByIDReq {
+  string app_id = 1;
+}
+
+message InnerGetWebAppAccessModeByIDRes {
+  string access_mode = 1;
+}
+
+message InnerBatchGetWebAppAccessModesByIDReq {
+  repeated string app_ids = 1;
+}
+
+message InnerBatchGetWebAppAccessModesByIDRes {
+  map<string, string> access_modes = 1;
+}
+
+message InnerGetWebAppAccessModeByCodeReq {
+  string app_code = 1;
+}
+
+message InnerGetWebAppAccessModeByCodeRes {
+  string access_mode = 1;
+}
+
+message InnerIsUserAllowedToAccessWebAppReq {
+  string app_id = 1;
+  string user_id = 2;
+}
+
+message InnerIsUserAllowedToAccessWebAppRes {
+  bool result = 1;
+}
+
+message InnerBatchIsUserAllowedToAccessWebAppReq {
+  string user_id = 1;
+  repeated string app_ids = 2;
+}
+
+message InnerBatchIsUserAllowedToAccessWebAppRes {
+  map<string, bool> permissions = 1;  // app_id -> bool
+}
+
+message InnerListExternallyAccessibleAppsReq {
+  int32 page = 1 [(validate.rules).int32 = { gte: 1 }];
+  int32 limit = 2 [(validate.rules).int32 = { gte: 1, lte: 100 }];
+  string mode = 3;
+  string name = 4;
+}
+
+message ExternallyAccessibleApp {
+  string app_id = 1;
+  string tenant_id = 2;
+  string mode = 3;
+  string name = 4;
+  int64 updated_at = 5;
+}
+
+message InnerListExternallyAccessibleAppsRes {
+  repeated ExternallyAccessibleApp data = 1;
+  int32 total = 2;
+  bool has_more = 3;
+}

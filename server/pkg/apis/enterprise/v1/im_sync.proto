@@ -1,0 +1,197 @@
+syntax = "proto3";
+
+package dify.enterprise.api.enterprise;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/enterprise/v1;v1";
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+import "v1/contact.proto";
+import "v1/im_channel.proto";
+import "validate/validate.proto";
+
+// Only the latest run for the current Channel is available. Every method
+// requires an authenticated EE enterprise administrator.
+service EnterpriseIMSync {
+  // Starts a new asynchronous synchronization.
+  // Reuses a QUEUED or RUNNING run for the current Channel revision.
+  // Completed or failed runs do not prevent starting a new synchronization.
+  rpc CreateIMSyncRun(CreateIMSyncRunRequest)
+  returns (CreateIMSyncRunResponse) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/integrations/im/sync-runs"
+      body: "*"
+    };
+  }
+
+  // Returns HUMAN_INPUT_CHANNEL_NOT_CONFIGURED without a current Channel, or
+  // HUMAN_INPUT_IM_SYNC_RUN_NOT_FOUND when that Channel has no run.
+  rpc GetLatestIMSyncRun(GetLatestIMSyncRunRequest)
+  returns (GetLatestIMSyncRunResponse) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/integrations/im/sync-runs/latest"
+    };
+  }
+
+  // Returns HUMAN_INPUT_CHANNEL_NOT_CONFIGURED without a current Channel, or
+  // HUMAN_INPUT_IM_SYNC_RUN_NOT_FOUND when that Channel has no run.
+  // Latest is resolved independently; summary and result reads are not atomic.
+  rpc ListLatestIMSyncRunResults(ListLatestIMSyncRunResultsRequest)
+  returns (ListLatestIMSyncRunResultsResponse) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/integrations/im/sync-runs/latest/records"
+    };
+  }
+}
+
+// SUCCEEDED does not mean every directory entry was bound.
+// Inspect result_counts and result pages for individual outcomes.
+enum IMSyncRunStatus {
+  IM_SYNC_RUN_STATUS_UNSPECIFIED = 0;
+  IM_SYNC_RUN_STATUS_QUEUED      = 1;
+  IM_SYNC_RUN_STATUS_RUNNING     = 2;
+  IM_SYNC_RUN_STATUS_SUCCEEDED   = 3;
+  IM_SYNC_RUN_STATUS_FAILED      = 4;
+}
+
+enum IMSyncResultType {
+  IM_SYNC_RESULT_TYPE_UNSPECIFIED = 0;
+  // A directory entry was newly matched and bound to a Contact.
+  IM_SYNC_RESULT_TYPE_ADDED = 1;
+  // No Contact match was made; this does not create an External Contact.
+  IM_SYNC_RESULT_TYPE_NOT_MATCHED = 2;
+  IM_SYNC_RESULT_TYPE_FAILED      = 3;
+  // A prior binding was removed; this does not imply Contact deletion.
+  IM_SYNC_RESULT_TYPE_REMOVED = 4;
+  IM_SYNC_RESULT_TYPE_SKIPPED = 5;
+}
+
+enum IMSyncRemovalReason {
+  IM_SYNC_REMOVAL_REASON_UNSPECIFIED              = 0;
+  IM_SYNC_REMOVAL_REASON_NOT_PRESENT_IN_DIRECTORY = 1;
+  IM_SYNC_REMOVAL_REASON_BINDING_INVALIDATED      = 2;
+  IM_SYNC_REMOVAL_REASON_BINDING_REPLACED         = 3;
+}
+
+message IMSyncResultCounts {
+  int32 added       = 1;
+  int32 not_matched = 2;
+  int32 failed      = 3;
+  int32 removed     = 4;
+  int32 skipped     = 5;
+}
+
+message IMSyncRun {
+  string          id         = 1;
+  IMSyncRunStatus status     = 2;
+  IMProvider      provider   = 3;
+  string          channel_id = 4;
+  // Numeric revision captured by this run. Do not use it in place of the opaque
+  // expected_config_version required by Channel writes.
+  int64 channel_config_version = 5;
+  // Absent before execution starts, including while queued.
+  google.protobuf.Timestamp started_at = 6;
+  // Unset while unfinished. Use this as the displayed synchronization time.
+  google.protobuf.Timestamp finished_at = 7;
+  // Set only for FAILED.
+  optional string    error_message = 8;
+  IMSyncResultCounts result_counts = 9;
+
+  // the display name of the user who initiate the synchorization.
+  string initiator_display_name = 10;
+}
+
+// Describes a provider directory entry observed during this run.
+// It cannot be selected as a binding source; use a synchronized IMIdentity ID.
+message IMDirectoryEntry {
+  string          provider_user_id = 1;
+  optional string display_name     = 2;
+  optional string email            = 3;
+}
+
+// Historical identity data. The ID may no longer be available for binding.
+message IMSyncIdentitySnapshot {
+  string          identity_id      = 1;
+  string          provider_user_id = 2;
+  optional string display_name     = 3;
+  optional string email            = 4;
+}
+
+message IMSyncAddedResult {
+  // Always present.
+  ContactSummary contact = 1;
+  // Always present.
+  IMDirectoryEntry entry = 2;
+}
+
+message IMSyncNotMatchedResult {
+  // Absent when no provider entry was available.
+  IMDirectoryEntry entry = 1;
+}
+
+message IMSyncFailedResult {
+  // May be unset when no directory entry was available for this failure.
+  IMDirectoryEntry entry = 1;
+  // Display text; clients must not parse it as a machine-readable error code.
+  string reason = 2;
+}
+
+message IMSyncRemovedResult {
+  // Describes the Contact before removal of the binding; always present.
+  ContactSummary contact = 1;
+  // Describes the identity before removal of the binding; always present.
+  IMSyncIdentitySnapshot last_known_identity = 2;
+  IMSyncRemovalReason    reason              = 3;
+}
+
+message IMSyncSkippedResult {
+  // Always present.
+  ContactSummary contact = 1;
+  // May be unset; absence does not identify the reason for skipping.
+  IMDirectoryEntry entry = 2;
+}
+
+message IMSyncResult {
+  string id = 1;
+  oneof result {
+    IMSyncAddedResult      added       = 2;
+    IMSyncNotMatchedResult not_matched = 3;
+    IMSyncFailedResult     failed      = 4;
+    IMSyncRemovedResult    removed     = 5;
+    IMSyncSkippedResult    skipped     = 6;
+  }
+}
+
+message CreateIMSyncRunRequest {}
+
+message CreateIMSyncRunResponse {
+  IMSyncRun run = 1;
+}
+
+message GetLatestIMSyncRunRequest {}
+
+message GetLatestIMSyncRunResponse {
+  IMSyncRun run = 1;
+}
+
+message ListLatestIMSyncRunResultsRequest {
+  IMSyncResultType result = 1 [(validate.rules).enum = {
+    defined_only: true,
+    not_in: [ 0 ]
+  }];
+  // Zero selects page 1.
+  int32 page = 2 [(validate.rules).int32.gte = 0];
+  // Zero selects 20 entries.
+  int32 limit = 3 [(validate.rules).int32 = { gte: 0, lte: 100 }];
+}
+
+// Results and total refer to the same run and selected bucket. Page and limit
+// contain the effective values after defaulting. A page beyond the end is
+// empty.
+message ListLatestIMSyncRunResultsResponse {
+  repeated IMSyncResult data  = 1;
+  int32                 page  = 2;
+  int32                 limit = 3;
+  // Matching entry count for this bucket before pagination.
+  int32 total = 4;
+}

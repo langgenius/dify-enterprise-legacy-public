@@ -1,0 +1,36 @@
+server:
+  runtime_listen_addr: ":18080"
+  debug_listen_addr: "127.0.0.1:18081"
+  control_plane:
+    grpc_endpoint: "127.0.0.1:9000"
+  dsl_cache:
+    dir: "/tmp/dify-enterprise/apprunner/dsl"
+  plugin_daemon:
+    base_url: "http://127.0.0.1:5002"
+  ssrf_proxy:
+    all_url: ${SSRF_PROXY_ALL_URL:}
+    http_url: ${SSRF_PROXY_HTTP_URL:}
+    https_url: ${SSRF_PROXY_HTTPS_URL:}
+  runtime:
+    max_parallel_loads: 4
+    inflight_request_limit: 200
+    run_secrets_refresh_interval_sec: 60
+  advanced:
+    polling:
+      reconcile_interval_sec: 10
+    graphon:
+      python_bin: "/app/hack/runtime/app-runner/graphon/.venv/bin/python"
+      script_path: "/app/hack/runtime/app-runner/graphon_runner_server.py"
+      startup_timeout_ms: 10000
+      cancel_grace_ms: 5000
+      worker_pool_size: 4
+      slim_mode: "remote"
+  observability:
+    enabled: ${APP_RUNNER_OTEL_ENABLED:false}
+    otlp_endpoint: ${APP_RUNNER_OTEL_ENDPOINT:}
+    otlp_protocol: ${APP_RUNNER_OTEL_PROTOCOL:grpc}
+    otlp_auth_header: ${APP_RUNNER_OTLP_AUTH:}
+    traces_sampler_ratio: ${APP_RUNNER_OTEL_TRACES_SAMPLER_RATIO:1.0}
+    include_content: ${APP_RUNNER_OTEL_INCLUDE_CONTENT:false}
+    runtime_signals_enabled: ${APP_RUNNER_OTEL_RUNTIME_SIGNALS_ENABLED:false}
+    telemetry_logs_stdout_enabled: ${APP_RUNNER_TELEMETRY_LOGS_STDOUT_ENABLED:true}

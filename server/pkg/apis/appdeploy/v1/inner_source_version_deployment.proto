@@ -1,0 +1,41 @@
+syntax = "proto3";
+package dify.enterprise.api.appdeploy.v1;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/appdeploy/v1;v1";
+
+import "google/api/annotations.proto";
+import "validate/validate.proto";
+
+service InnerSourceVersionDeploymentService {
+  rpc BatchGetSourceVersionDeployments(BatchGetSourceVersionDeploymentsRequest)
+      returns (BatchGetSourceVersionDeploymentsResponse) {
+    option (google.api.http) = {
+      post: "/inner/api/app-deploy/apps/{app_id}/workflows/source-version-deployments:batchGet"
+      body: "*"
+    };
+  }
+}
+
+message BatchGetSourceVersionDeploymentsRequest {
+  string app_id = 1 [(validate.rules).string.uuid = true];
+  repeated string source_version_ids = 2 [(validate.rules).repeated = {
+    min_items: 1
+    max_items: 100
+    unique: true
+    items: { string: { uuid: true } }
+  }];
+}
+
+message BatchGetSourceVersionDeploymentsResponse {
+  repeated SourceVersionDeployment items = 1;
+}
+
+message SourceVersionDeployment {
+  string source_version_id = 1;
+  repeated SourceVersionDeploymentEnvironment environments = 2;
+}
+
+message SourceVersionDeploymentEnvironment {
+  string id = 1;
+  string name = 2;
+}

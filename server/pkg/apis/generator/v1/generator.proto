@@ -1,0 +1,27 @@
+syntax = "proto3";
+package connector.api;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/generator/v1;conf";
+
+message GeneratorBootstrap {
+  Generator generator = 1;
+}
+
+message Generator {
+  string repo = 1;
+  Python python = 2;
+}
+
+message Python {
+  string pipMirror = 1;
+  map<string, ImageAddr> versions = 2;
+  string minimalSDK = 3;
+  bool preCompile = 4;
+}
+
+message ImageAddr {
+  string lambda = 1;
+  string dockerhub = 2;
+  string custom = 3;
+  string langgenius = 4;
+}

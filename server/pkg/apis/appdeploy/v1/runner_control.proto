@@ -1,0 +1,418 @@
+syntax = "proto3";
+package dify.enterprise.api.appdeploy.v1;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/appdeploy/v1;v1";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/struct.proto";
+import "google/api/field_behavior.proto";
+import "validate/validate.proto";
+import "v1/appdeploy_common.proto";
+
+service RunnerControlService {
+  rpc ExchangeToken(ExchangeTokenRequest) returns (ExchangeTokenResponse);
+
+  rpc Reconcile(ReconcileRequest) returns (ReconcileResponse);
+
+  rpc FetchRevisionBundle(FetchRevisionBundleRequest)
+      returns (stream BundleChunk);
+
+  rpc ResolveRevisionSecrets(ResolveRevisionSecretsRequest)
+      returns (ResolveRevisionSecretsResponse);
+
+  rpc BeginRun(BeginRunRequest) returns (BeginRunResponse);
+
+  rpc CommitChatTurn(CommitChatTurnRequest) returns (CommitChatTurnResponse);
+}
+
+message ExchangeTokenRequest {
+  string join_token = 1 [(validate.rules).string.min_len = 1];
+}
+
+message ExchangeTokenResponse {
+  string access_token = 1;
+  google.protobuf.Timestamp expires_at = 2;
+}
+
+message ReconcileRequest {
+  AppliedRunnerState applied = 1;
+  repeated ServingObservation observed = 2
+      [(validate.rules).repeated = { max_items: 1000 }];
+  repeated RunnerReceipt receipts = 3
+      [(validate.rules).repeated = { max_items: 1000 }];
+}
+
+message AppliedRunnerState {
+  int64 assignment_revision = 1 [(validate.rules).int64.gte = 0];
+  RuntimePolicy runtime_policy = 2;
+}
+
+enum AssignmentResidency {
+  ASSIGNMENT_RESIDENCY_UNSPECIFIED = 0;
+  ASSIGNMENT_RESIDENCY_RESIDENT = 1;
+  ASSIGNMENT_RESIDENCY_LOADING = 2;
+  ASSIGNMENT_RESIDENCY_FAILED = 3;
+}
+
+message ServingObservation {
+  string deployment_id = 1 [(validate.rules).string.uuid = true];
+  string revision_id = 2 [(validate.rules).string.uuid = true];
+  AssignmentResidency state = 3;
+  string failure_stage = 4 [(validate.rules).string.max_len = 64];
+  string message = 5 [(validate.rules).string.max_len = 4096];
+}
+
+message RuntimePolicy {
+  int64 max_execution_time_ms = 1
+      [(validate.rules).int64 = { gte: 1, lte: 86400000 }];
+  // Zero is what a peer that predates the step limit sends.
+  int64 max_execution_steps = 2 [(validate.rules).int64.gte = 0];
+}
+
+message RunnerReceipt {
+  oneof receipt {
+    PreparationReceipt preparation = 1;
+  }
+  reserved 2;
+}
+
+message PreparationReceipt {
+  AssignedRevisionRef revision = 1 [
+    (validate.rules).message.required = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  oneof outcome {
+    google.protobuf.Empty succeeded = 2;
+    PreparationFailure failed = 3;
+  }
+}
+
+enum PreparationFailureKind {
+  PREPARATION_FAILURE_KIND_UNSPECIFIED = 0;
+  PREPARATION_FAILURE_KIND_REVISION_INVALID = 1;
+  PREPARATION_FAILURE_KIND_INPUT_INVALID = 2;
+  PREPARATION_FAILURE_KIND_CREDENTIAL_UNAVAILABLE = 3;
+  PREPARATION_FAILURE_KIND_RUNTIME_UNAVAILABLE = 4;
+  PREPARATION_FAILURE_KIND_INTERNAL = 5;
+}
+
+message PreparationFailure {
+  PreparationFailureKind kind = 1;
+  string message = 2;
+}
+
+message RevisionRetirement {
+  string retirement_id = 1 [(validate.rules).string.uuid = true];
+  string revision_id = 2 [(validate.rules).string.uuid = true];
+  int64 assignment_generation = 3 [(validate.rules).int64.gte = 1];
+}
+
+message RevisionAssignment {
+  string revision_id = 1 [(validate.rules).string.uuid = true];
+  int64 generation = 2 [(validate.rules).int64.gte = 1];
+}
+
+message DeploymentAssignment {
+  string tenant_id = 1 [(validate.rules).string.uuid = true];
+  string app_id = 2 [(validate.rules).string.uuid = true];
+  string environment_id = 3 [(validate.rules).string.uuid = true];
+  string deployment_id = 4 [(validate.rules).string.uuid = true];
+  int64 control_generation = 5 [(validate.rules).int64.gte = 1];
+  RevisionAssignment serving = 6;
+  RevisionAssignment preparing = 7;
+  repeated RevisionRetirement retirements = 8;
+}
+
+message DesiredAssignments {
+  int64 assignment_revision = 1 [(validate.rules).int64.gte = 1];
+  repeated DeploymentAssignment deployments = 2;
+}
+
+message DrainDirective {}
+
+message ReconcileResponse {
+  google.protobuf.Timestamp server_time = 1 [
+    (validate.rules).timestamp.required = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  oneof desired {
+    DesiredAssignments apply = 2;
+    DrainDirective drain = 3;
+  }
+  RuntimePolicy runtime_policy = 4 [
+    (validate.rules).message.required = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  bool receipts_acknowledged = 5;
+}
+
+message AssignedRevisionRef {
+  string deployment_id = 1 [(validate.rules).string.uuid = true];
+  string revision_id = 2 [(validate.rules).string.uuid = true];
+  int64 assignment_generation = 3 [(validate.rules).int64.gte = 1];
+}
+
+message FetchRevisionBundleRequest {
+  AssignedRevisionRef revision = 1 [
+    (validate.rules).message.required = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message RuntimeCredentialSlot {
+  string provider_id = 1;
+  PluginCategory category = 2;
+}
+
+message RuntimeEnvValue {
+  string key = 1;
+  string value = 2;
+  EnvVarValueType value_type = 3;
+  string template_id = 4;
+  string plugin_unique_identifier = 5;
+}
+
+message TemplateSecretEnvName {
+  string template_id = 1;
+  string key = 2;
+}
+
+message TemplateSecretEnv {
+  string template_id = 1;
+  string key = 2;
+  string value = 3;
+}
+
+message FileVariablePolicy {
+  string name = 1;
+  bool list = 2;
+  int64 max_length = 3;
+  repeated string allowed_file_types = 4;
+  repeated string allowed_file_extensions = 5;
+  repeated string allowed_file_upload_methods = 6;
+}
+
+message FilePolicy {
+  bool enabled = 1;
+  int64 number_limits = 2;
+  int64 image_number_limits = 3;
+  repeated string allowed_file_types = 4;
+  repeated string allowed_file_extensions = 5;
+  repeated string allowed_file_upload_methods = 6;
+  repeated FileVariablePolicy file_variables = 7;
+  repeated string plain_variables = 8;
+}
+
+message WorkflowTemplateRef {
+  string id = 1;
+  string source_app_id = 2;
+  string source_workflow_id = 3;
+  string source_version = 4;
+  string dsl_hash = 5;
+  string source_app_name = 6;
+}
+
+message WorkflowToolBinding {
+  string caller_template_id = 1;
+  string tool_node_id = 2;
+  string callee_template_id = 3;
+}
+
+message WorkflowTemplateChunk {
+  string template_id = 1;
+  bytes dsl = 2;
+}
+
+message BundleHeader {
+  string tenant_id = 1;
+  string app_id = 2;
+  string environment_id = 3;
+  string deployment_id = 4;
+  string revision_id = 5;
+  int64 assignment_generation = 6;
+  string source_version_id = 7;
+  string kind = 8;
+  repeated RuntimeCredentialSlot credentials = 9;
+  repeated RuntimeEnvValue env = 10;
+  repeated string secret_env_names = 11;
+  string dsl_hash = 12 [
+    (validate.rules).string = { min_len: 1, max_len: 255 },
+    (google.api.field_behavior) = REQUIRED
+  ];
+  FilePolicy file_policy = 13;
+  repeated WorkflowTemplateRef workflow_templates = 14;
+  repeated WorkflowToolBinding workflow_tool_bindings = 15;
+  repeated TemplateSecretEnvName template_secret_env_names = 16;
+  string source_version = 17 [
+    (validate.rules).string = { min_len: 1, max_len: 255 },
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string app_name = 18;
+  string workspace_name = 19;
+}
+
+message BundleChunk {
+  oneof value {
+    BundleHeader header = 1;
+    bytes dsl = 2;
+    WorkflowTemplateChunk workflow_template = 3;
+  }
+}
+
+message ResolveRevisionSecretsRequest {
+  AssignedRevisionRef revision = 1 [
+    (validate.rules).message.required = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message Credential {
+  string provider_id = 1;
+  PluginCategory category = 2;
+  bytes payload = 3;
+}
+
+message ResolveRevisionSecretsResponse {
+  map<string, string> secret_env = 1;
+  repeated Credential credentials = 2;
+  repeated TemplateSecretEnv template_secret_env = 3;
+}
+
+message RunFileRef {
+  string id = 1 [(validate.rules).string.uuid = true];
+  string kind = 2 [
+    (validate.rules).string = { min_len: 1, max_len: 32 },
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message ChatMessageFile {
+  string id = 1 [(validate.rules).string.uuid = true];
+  string kind = 2 [
+    (validate.rules).string = { min_len: 1, max_len: 32 },
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string name = 3;
+  int64 size = 4;
+  string extension = 5;
+  string mime_type = 6;
+  string belongs_to = 7
+      [(validate.rules).string = { in: [ "user", "assistant" ] }];
+}
+
+message ChatVariable {
+  string name = 1 [
+    (validate.rules).string = { min_len: 1, max_len: 255 },
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string value_type = 2 [(validate.rules).string.max_len = 64];
+  string data = 3;
+}
+
+message ChatHistoryTurn {
+  string query = 1;
+  string answer = 2;
+  repeated ChatMessageFile files = 3;
+}
+
+message BeginRunChat {
+  string conversation_id = 1
+      [(validate.rules).string = { uuid: true, ignore_empty: true }];
+  string query = 2 [
+    (validate.rules).string.min_len = 1,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  google.protobuf.Struct inputs = 3;
+  string task_id = 4 [
+    (validate.rules).string = { min_len: 1, max_len: 255 },
+    (google.api.field_behavior) = REQUIRED
+  ];
+  optional string parent_message_id = 5 [(validate.rules).string.uuid = true];
+}
+
+message BeginRunRequest {
+  AssignedRevisionRef revision = 1 [
+    (validate.rules).message.required = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string principal_id = 2 [(validate.rules).string.max_len = 255];
+  string principal_type = 3 [
+    (validate.rules).string = { min_len: 1, max_len: 64 },
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string user = 4 [(validate.rules).string.max_len = 512];
+  repeated RunFileRef files = 5
+      [(validate.rules).repeated = { max_items: 100 }];
+  int64 deadline_unix = 6 [(validate.rules).int64.gte = 0];
+  BeginRunChat chat = 7;
+  bool is_anonymous = 8;
+}
+
+message RunFileLimits {
+  int64 file_size_limit = 1;
+  int64 image_file_size_limit = 2;
+  int64 audio_file_size_limit = 3;
+  int64 video_file_size_limit = 4;
+  int64 workflow_file_upload_limit = 5;
+  int64 batch_count_limit = 6;
+}
+
+message RunProduceLimits {
+  int64 max_output_files = 1;
+}
+
+message RunFile {
+  string id = 1;
+  string kind = 2;
+  string name = 3;
+  int64 size = 4;
+  string extension = 5;
+  string mime_type = 6;
+}
+
+message RunFileContext {
+  string grant = 1;
+  int64 expires_at = 2;
+  RunFileLimits limits = 3;
+  RunProduceLimits produce_limits = 4;
+  repeated RunFile files = 5;
+}
+
+message ChatTurnContext {
+  string conversation_id = 1;
+  string message_id = 2;
+  int64 dialogue_count = 3;
+  repeated ChatHistoryTurn history = 4;
+  repeated ChatVariable conversation_variables = 5;
+}
+
+message BeginRunResponse {
+  RunFileContext file_context = 1;
+  ChatTurnContext chat = 2;
+}
+
+message CommitChatTurnRequest {
+  AssignedRevisionRef revision = 1 [
+    (validate.rules).message.required = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string message_id = 2 [
+    (validate.rules).string.uuid = true,
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string status = 3 [
+    (validate.rules).string = { in: [ "normal", "stopped", "error" ] },
+    (google.api.field_behavior) = REQUIRED
+  ];
+  string answer = 4;
+  string error = 5;
+  int64 total_tokens = 6 [(validate.rules).int64.gte = 0];
+  google.protobuf.Struct usage = 7;
+  repeated ChatMessageFile files = 8
+      [(validate.rules).repeated = { max_items: 150 }];
+  repeated ChatVariable variable_updates = 9
+      [(validate.rules).repeated = { max_items: 100 }];
+}
+
+message CommitChatTurnResponse {}

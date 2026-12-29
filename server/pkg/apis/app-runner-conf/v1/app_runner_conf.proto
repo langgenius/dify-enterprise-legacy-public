@@ -1,0 +1,106 @@
+syntax = "proto3";
+
+package dify.enterprise.api.app_runner_conf;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/app-runner-conf/v1;conf";
+
+message Bootstrap {
+  Server server = 1;
+}
+
+message Server {
+  message ControlPlane {
+    string grpc_endpoint = 1;
+    string inner_secret = 5;
+    string join_token = 6;
+  }
+
+  message DSLCache {
+    string dir = 1;
+  }
+
+  message PluginDaemon {
+    string base_url = 1;
+  }
+
+  message DifyFileApi {
+    string base_url = 1;
+  }
+
+  message SsrfProxy {
+    string all_url = 1;
+    string http_url = 2;
+    string https_url = 3;
+  }
+
+  message Runtime {
+    reserved 2;
+    reserved "max_assigned_deployments";
+    int32 max_parallel_loads = 3;
+    int32 inflight_request_limit = 8;
+    int32 run_secrets_refresh_interval_sec = 9;
+  }
+
+  message Advanced {
+    message Polling {
+      int32 reconcile_interval_sec = 1;
+    }
+
+    message Graphon {
+      string python_bin = 1;
+      string script_path = 2;
+      int32 startup_timeout_ms = 3;
+      int32 worker_pool_size = 4;
+      int32 cancel_grace_ms = 5;
+      string slim_mode = 6;
+      string source_dir = 7;
+      string slim_binary = 8;
+      string slim_plugin_dir = 9;
+    }
+
+    Polling polling = 1;
+    Graphon graphon = 2;
+  }
+
+  message Observability {
+    bool enabled = 1;
+    // OTLP endpoint URL, e.g. "http://enterprise-collector:4318" (http) or
+    // "enterprise-collector:4317" (grpc). Required when enabled=true.
+    string otlp_endpoint = 2;
+    // OTLP wire protocol. Empty defaults to "grpc". Allowed: "grpc",
+    // "http/protobuf".
+    string otlp_protocol = 3;
+    // Additional non-sensitive headers attached to OTLP export requests.
+    // Sensitive keys (e.g. "authorization") are rejected by ValidateConfig;
+    // use otlp_auth_header for the Authorization credential.
+    map<string, string> otlp_headers = 4;
+    // Trace sampler ratio in [0,1]. Wrapped in ParentBased so upstream
+    // sampling decisions are honored across services. Default 1.0.
+    double traces_sampler_ratio = 5;
+    // OTLP Authorization header value. In Kubernetes deployments this should be
+    // configured as an env placeholder, e.g. "${APP_RUNNER_OTLP_AUTH:}", while
+    // the real value is injected from a Secret-backed env.
+    string otlp_auth_header = 7;
+    // Whether run-level content (workflow inputs/outputs) is attached to
+    // telemetry. Default false. Gated off replaces content with a ref to the
+    // workflow, node execution, or message identity. Structure, identity, and
+    // token fields are always emitted.
+    bool include_content = 8;
+    // Export AppRunner process, worker, IPC, and control-plane signals.
+    // Default false; business workflow telemetry is independent of this flag.
+    bool runtime_signals_enabled = 9;
+    // Write Dify-compatible business telemetry records to stdout.
+    bool telemetry_logs_stdout_enabled = 10;
+  }
+
+  string runtime_listen_addr = 1;
+  string debug_listen_addr = 2;
+  ControlPlane control_plane = 3;
+  DSLCache dsl_cache = 4;
+  PluginDaemon plugin_daemon = 5;
+  Runtime runtime = 6;
+  Advanced advanced = 7;
+  Observability observability = 10;
+  DifyFileApi dify_file_api = 12;
+  SsrfProxy ssrf_proxy = 13;
+}

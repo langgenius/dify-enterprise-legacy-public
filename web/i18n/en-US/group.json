@@ -1,0 +1,13 @@
+{
+  "manageButton": "Group Management",
+  "manageDialog.title": "Group Management",
+  "manageDialog.description": "Manage your groups",
+  "manageDialog.modifyTip": "Update successful",
+  "manageDialog.createTip": "Creation successful",
+  "manageDialog.memberNotEmpty": "Group contains members and cannot be deleted",
+  "deleteDialog.title": "Delete Group",
+  "deleteDialog.description": "Are you sure you want to delete this group?",
+  "deleteDialog.inputDelete": "Type [DELETE] to confirm deletion",
+  "deleteDialog.deleteTip": "Deletion successful",
+  "joinedGroup": "Joined Groups"
+}

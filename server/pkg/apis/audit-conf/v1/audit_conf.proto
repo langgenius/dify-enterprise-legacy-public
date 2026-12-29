@@ -1,0 +1,113 @@
+syntax = "proto3";
+package dify.enterprise.api.audit_conf;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/audit-conf/v1;conf";
+import "google/protobuf/duration.proto";
+import "common/conf.proto";
+
+message Bootstrap {
+  Server server = 1;
+  Data data = 2;
+}
+
+message Server {
+  message HTTP {
+    string network = 1;
+    string addr = 2;
+    google.protobuf.Duration timeout = 3;
+    int32 port = 4;
+  }
+  message GRPC {
+    string network = 1;
+    string addr = 2;
+    google.protobuf.Duration timeout = 3;
+    int32 port = 4;
+  }
+  message Audit {
+    string oss_solidify_cron = 1;
+    int32 oss_migration_delay_days = 2;
+    google.protobuf.Duration oss_solidify_timeout = 3;
+    string cors_origins = 4;
+    string enterprise_jwt_token = 5;
+    int32 mq_shard_count = 6;
+    int32 mq_sync_threshold = 7;
+    google.protobuf.Duration mq_check_interval = 8;
+    google.protobuf.Duration mq_sync_max_wait = 9;
+    google.protobuf.Duration download_audit_logs_timeout = 10;
+    string audit_oss_path_prefix = 11;
+    int32 dispenser_pool_size = 12;
+    google.protobuf.Duration dispenser_handler_timeout = 13;
+    string otel_endpoint = 14;
+    string otel_protocol = 15;
+    string otel_api_key = 16;
+  }
+  HTTP http = 1;
+  GRPC grpc = 2;
+  Audit audit = 3;
+}
+
+message Data {
+  message OSS {
+    string storage_type = 1;
+    string storage_bucket_name = 2;
+
+    // Local storage
+    string storage_local_path = 3;
+
+    // S3 storage
+    bool s3_use_aws_managed_iam = 4;
+    string s3_endpoint = 5;
+    string s3_region = 6;
+    string s3_access_key = 7;
+    string s3_secret_key = 8;
+    bool s3_use_path_style = 9;
+    bool use_aws_s3 = 10;
+
+    // Azure Blob storage
+    string azure_blob_account_name = 11;
+    string azure_blob_account_key = 12;
+    string azure_blob_container_name = 13;
+    string azure_blob_account_url = 14;
+    string azure_blob_storage_container_name = 15;
+    string azure_blob_storage_connection_string = 16;
+    bool azure_blob_storage_use_managed_identity = 17;
+
+    // Aliyun OSS
+    string aliyun_oss_access_key = 18;
+    string aliyun_oss_secret_key = 19;
+    string aliyun_oss_endpoint = 20;
+    string aliyun_oss_region = 21;
+    string aliyun_oss_auth_version = 22;
+    string aliyun_oss_path = 23;
+
+    // Google Cloud Storage
+    string google_storage_service_account_json_base64 = 24;
+    string gcs_credentials = 25;
+
+    // Tencent COS
+    string tencent_cos_secret_id = 26;
+    string tencent_cos_secret_key = 27;
+    string tencent_cos_region = 28;
+    string tencent_cos_scheme = 29;
+
+    // Huawei OBS
+    string huawei_obs_access_key = 30;
+    string huawei_obs_secret_key = 31;
+    string huawei_obs_server = 32;
+
+    // Volcengine TOS
+    string volcengine_tos_secret_key = 33;
+    string volcengine_tos_access_key = 34;
+    string volcengine_tos_endpoint = 35;
+    string volcengine_tos_region = 36;
+  }
+
+  dify.enterprise.common.conf.DbInstance db_instance = 1;
+  dify.enterprise.common.conf.DatabaseRef audit_db = 2;
+  dify.enterprise.common.conf.DatabaseRef dify_db = 3;
+  dify.enterprise.common.conf.DatabaseRef enterprise_db = 4;
+  dify.enterprise.common.conf.Redis redis = 5;
+  OSS oss = 7;
+  // Defaults to true when omitted. Set false for check-only startup.
+  optional bool auto_migrate = 8;
+}

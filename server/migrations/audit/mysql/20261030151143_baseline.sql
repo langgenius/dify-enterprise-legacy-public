@@ -1,0 +1,8 @@
+-- Create "audit_logs" table
+CREATE TABLE `audit_logs` (`id` char(36) NOT NULL, `operator_id` char(36) NOT NULL, `operator_name` varchar(255) NULL, `operator_type` int NULL, `workspace_id` char(36) NULL, `workspace_name` varchar(255) NULL, `resource_type` int NULL, `operation_type` int NULL, `resource_id` char(36) NULL, `resource_name` varchar(255) NULL, `parent_resource_id` char(36) NULL, `parent_resource_name` varchar(255) NULL, `ip_address` varchar(255) NULL, `extras` json NULL, `operated_at` timestamp NULL, `created_at` timestamp NOT NULL, PRIMARY KEY (`id`), INDEX `auditlog_operated_at_id` (`operated_at`, `id`)) CHARSET utf8mb4 COLLATE utf8mb4_bin;
+-- Create "audit_oss_metadata" table
+CREATE TABLE `audit_oss_metadata` (`id` char(36) NOT NULL, `name` varchar(255) NOT NULL, `rows` bigint NOT NULL, `from` timestamp NOT NULL, `to` timestamp NOT NULL, `created_at` timestamp NOT NULL, PRIMARY KEY (`id`)) CHARSET utf8mb4 COLLATE utf8mb4_bin;
+-- Create "audit_resource_lookups" table
+CREATE TABLE `audit_resource_lookups` (`id` char(36) NOT NULL, `subject_id` varchar(255) NOT NULL, `subject_name` varchar(255) NOT NULL, `tenant_id` varchar(255) NULL, `tenant_name` varchar(255) NULL, `parent_id` varchar(255) NULL, `parent_name` varchar(255) NULL, `scope` varchar(255) NOT NULL, `created_at` timestamp NOT NULL, PRIMARY KEY (`id`)) CHARSET utf8mb4 COLLATE utf8mb4_bin;
+-- Create "sys_settings" table
+CREATE TABLE `sys_settings` (`id` char(36) NOT NULL, `key` varchar(255) NOT NULL, `value` longtext NOT NULL, `created_at` timestamp NOT NULL, `updated_at` timestamp NOT NULL, PRIMARY KEY (`id`)) CHARSET utf8mb4 COLLATE utf8mb4_bin;

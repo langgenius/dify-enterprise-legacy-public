@@ -1,0 +1,23 @@
+package: gen
+output: inner_api.gen.go
+generate:
+  models: true
+  client: true
+output-options:
+  # schemas such as EnterpriseAppDetailResponse collide with the default
+  # "<OperationId>Response" wrapper names.
+  response-type-suffix: HTTPResponse
+  # Only generate the operations enterprise calls; schemas they do not
+  # reference are pruned. Add an operationId here before using a new endpoint.
+  include-operation-ids:
+    - create_enterprise_workspace
+    - create_enterprise_workspace_ownerless
+    - join_enterprise_workspace_member
+    - send_enterprise_mail
+    - enterprise_app_dsl_import
+    - enterprise_app_dsl_export
+    - enterprise_runtime_credentials_resolve
+    - enterprise_model_credential_activate
+    - enterprise_mint_file_grant
+    - enterprise_app_list
+    - enterprise_app_detail

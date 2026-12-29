@@ -1,0 +1,54 @@
+syntax = "proto3";
+package dify.enterprise.api.enterprise;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/enterprise/v1;v1";
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "validate/validate.proto";
+
+service Plugin {
+  rpc GetPluginInstallationSettings(google.protobuf.Empty)
+      returns (PluginInstallationSettingsReply) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/plugin/settings"
+    };
+  }
+
+  rpc UpdatePluginInstallationSettings(UpdatePluginInstallationSettingsRequest)
+      returns (PluginInstallationSettingsReply) {
+    option (google.api.http) = {
+      put: "/v1/dashboard/api/plugin/settings"
+      body: "*"
+    };
+  }
+}
+
+message UpdatePluginInstallationSettingsRequest {
+  PluginInstallationScope plugin_installation_scope = 1
+      [(validate.rules).enum.defined_only = true];
+  bool restrict_to_marketplace_only = 2;
+}
+
+message PluginInstallationSettingsReply {
+  PluginInstallationScope plugin_installation_scope = 1
+      [(validate.rules).enum.defined_only = true];
+  bool restrict_to_marketplace_only = 2;
+}
+
+enum PluginInstallationScope {
+  // Allow installation of all plugins.
+  PLUGIN_INSTALLATION_SCOPE_ALL = 0;
+  // Only allow installation of Dify official plugins
+  PLUGIN_INSTALLATION_SCOPE_OFFICIAL_ONLY = 1;
+  // Allow installation of Dify official plugins and plugins from specific
+  // partners.
+  PLUGIN_INSTALLATION_SCOPE_OFFICIAL_AND_SPECIFIC_PARTNERS = 2;
+  // Prohibit installation of any plugins.
+  PLUGIN_INSTALLATION_SCOPE_NONE = 3;
+}
+
+message PluginInstallationPermissionInfo {
+  string plugin_installation_scope = 1;
+  bool restrict_to_marketplace_only = 2;
+}

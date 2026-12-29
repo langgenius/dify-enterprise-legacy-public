@@ -1,0 +1,493 @@
+syntax = "proto3";
+package dify.enterprise.api.enterprise;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/enterprise/v1;v1";
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+import "v1/common.proto";
+import "v1/license.proto";
+import "v1/branding.proto";
+import "v1/webapp.proto";
+import "v1/plugin.proto";
+
+service ConsoleSSO {
+  rpc SAMLLogin(google.protobuf.Empty) returns (SAMLLoginReply) {
+    option (google.api.http) = {
+      get: "/console/api/enterprise/sso/saml/login",
+    };
+  }
+
+  // rpc SAMLAcs(SAMLAcsReq) returns (SAMLAcsReply) {
+  //   option (google.api.http) = {
+  //     post: "/console/api/enterprise/sso/saml/acs",
+  //     body: "*",
+  //   };
+  // }
+
+  rpc OIDCLogin(google.protobuf.Empty) returns (OIDCReply) {
+    option (google.api.http) = {
+      get: "/console/api/enterprise/sso/oidc/login",
+    };
+  }
+
+  // rpc OIDCCallback(OIDCCallbackReq) returns (OIDCCallbackReply){
+  //   option (google.api.http) = {
+  //     get: "/console/api/enterprise/sso/oidc/callback",
+  //   };
+  // }
+
+  rpc OAuth2Login(google.protobuf.Empty) returns (OAuth2LoginReply) {
+    option (google.api.http) = {
+      get: "/console/api/enterprise/sso/oauth2/login",
+    };
+  }
+
+  // rpc OAuth2Callback(OAuth2CallbackReq) returns (OAuth2CallbackReply) {
+  //   option (google.api.http) = {
+  //     get: "/console/api/enterprise/sso/oauth2/callback",
+  //   };
+  // }
+}
+
+message SAMLLoginReply {
+  string url = 1;
+}
+
+message SAMLAcsReq {
+  string saml_response = 1;
+}
+
+message SAMLAcsReply {
+  string redirect = 1;
+}
+
+message OIDCCallbackReq {
+  string state = 1;
+  string code = 2;
+}
+
+message OIDCReply {
+  string url = 1;
+  string state = 2;
+}
+
+message OIDCCallbackReply {
+  string redirect = 1;
+}
+
+message OAuth2LoginReply {
+  string url = 1;
+  string state = 2;
+}
+
+message OAuth2CallbackReq {
+  string state = 1;
+  string code = 2;
+}
+
+message OAuth2CallbackReply {
+  string redirect = 1;
+}
+
+service WebSSO {
+  rpc WebSAMLLogin(WebSAMLLoginReq) returns (WebSAMLLoginReply) {
+    option (google.api.http) = {
+      get: "/api/enterprise/sso/members/saml/login",
+    };
+  }
+
+  // rpc WebSAMLAcs(WebSAMLAcsReq) returns (WebSAMLAcsReply) {
+  //   option (google.api.http) = {
+  //     post: "/v1/api/enterprise/sso/saml/acs",
+  //     body: "*"
+  //   };
+  // }
+
+  rpc WebSAMLExternalLogin(WebSAMLLoginReq) returns (WebSAMLLoginReply) {
+    option (google.api.http) = {
+      get: "/api/enterprise/sso/saml/login",
+    };
+  }
+
+  rpc WebOIDCLogin(WebOIDCLoginReq) returns (WebOIDCLoginReply) {
+    option (google.api.http) = {
+      get: "/api/enterprise/sso/members/oidc/login",
+    };
+  }
+
+  // rpc WebOIDCCallback(WebOIDCCallbackReq) returns (WebOIDCCallbackReply) {
+  //   option (google.api.http) = {
+  //     get: "/v1/api/enterprise/sso/oidc/callback",
+  //   };
+  // }
+
+  rpc WebOIDCExternalLogin(WebOIDCLoginReq) returns (WebOIDCLoginReply) {
+    option (google.api.http) = {
+      get: "/api/enterprise/sso/oidc/login",
+    };
+  }
+
+  rpc WebOauth2Login(WebOAuth2LoginReq) returns (WebOAuth2LoginReply) {
+    option (google.api.http) = {
+      get: "/api/enterprise/sso/members/oauth2/login"
+    };
+  }
+
+  // rpc WebOauth2Callback(WebOAuth2CallbackReq) returns
+  // (WebOAuth2CallbackReply) {
+  //   option (google.api.http) = {
+  //     post: "/v1/api/enterprise/sso/oauth2/callback",
+  //     body: "*"
+  //   };
+  // }
+
+  rpc WebOauth2ExternalLogin(WebOAuth2LoginReq) returns (WebOAuth2LoginReply) {
+    option (google.api.http) = {
+      get: "/api/enterprise/sso/oauth2/login"
+    };
+  }
+}
+
+message WebSAMLLoginReq {
+  string redirect_url = 1;
+  string app_code = 2;
+}
+
+message WebSAMLLoginReply {
+  string url = 1;
+}
+
+message WebSAMLAcsReq {
+  string saml_response = 1;
+  string relay_state = 2;
+}
+
+message WebSAMLAcsReply {
+  string url = 1;
+}
+
+message WebOIDCLoginReq {
+  string redirect_url = 1;
+  string app_code = 2;
+}
+
+message WebOIDCLoginReply {
+  string url = 1;
+}
+
+message WebOIDCCallbackReq {
+  string code = 1;
+  string state = 2;
+}
+
+message WebOIDCCallbackReply {
+  string url = 1;
+}
+
+message WebOAuth2LoginReq {
+  string redirect_url = 1;
+  string app_code = 2;
+}
+
+message WebOAuth2LoginReply {
+  string url = 1;
+  string state = 2;
+}
+
+message WebOAuth2CallbackReq {
+  string code = 1;
+  string state = 2;
+}
+
+message WebOAuth2CallbackReply {
+  string url = 1;
+}
+
+service DashboardSSOLogin {
+  rpc SAMLLogin(google.protobuf.Empty) returns (DashboardSSOSAMLLoginReply) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/sso/saml/login",
+    };
+  }
+
+  // rpc SAMLAcs(SAMLAcsReq) returns (SAMLAcsReply) {
+  //   option (google.api.http) = {
+  //     post: "/console/api/enterprise/sso/saml/acs",
+  //     body: "*",
+  //   };
+  // }
+
+  rpc OIDCLogin(google.protobuf.Empty) returns (DashboardSSOOIDCLoginReply) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/sso/oidc/login",
+    };
+  }
+
+  // rpc OIDCCallback(OIDCCallbackReq) returns (OIDCCallbackReply){
+  //   option (google.api.http) = {
+  //     get: "/console/api/enterprise/sso/oidc/callback",
+  //   };
+  // }
+
+  rpc OAuth2Login(google.protobuf.Empty)
+      returns (DashboardSSOOauth2LoginReply) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/sso/oauth2/login",
+    };
+  }
+}
+
+service EnterpriseSSO {
+  rpc GetAuthSettings(google.protobuf.Empty) returns (AuthSettingsReply) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/authentication",
+    };
+  }
+
+  rpc UpdateAuthSettings(AuthSettingsReq) returns (AuthSettingsReply) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/authentication",
+      body: "*",
+    };
+  }
+
+  rpc DeleteAuthSettings(AuthSettingsReq) returns (AuthSettingsReply) {
+    option (google.api.http) = {
+      delete: "/v1/dashboard/api/authentication",
+    };
+  }
+
+  rpc GetLoginTypes(google.protobuf.Empty) returns (LoginTypesReply) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/login-types",
+    };
+  }
+
+  rpc UpdateLoginTypes(LoginTypesReq) returns (LoginTypesReply) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/login-types",
+      body: "*",
+    };
+  }
+
+  rpc GetSystemUserSetting(google.protobuf.Empty)
+      returns (SystemUserSettingReply) {
+    option (google.api.http) = {
+      get: "/v1/dashboard/api/system-user-setting",
+    };
+  }
+
+  rpc UpdateSystemUserSetting(SystemUserSettingReq)
+      returns (SystemUserSettingReply) {
+    option (google.api.http) = {
+      post: "/v1/dashboard/api/system-user-setting",
+      body: "*",
+    };
+  }
+
+  rpc Info(google.protobuf.Empty) returns (InfoConfigReply) {
+    option (google.api.http) = {
+      get: "/inner/api/info",
+    };
+  }
+
+  rpc WorkspaceInfo(WorkspaceInfoReq) returns (WorkspaceInfoReply) {
+    option (google.api.http) = {
+      get: "/inner/api/workspace/{workspace_id}/info",
+    };
+  }
+
+  rpc SSOSettings(SSOSettingsReq) returns (SSOSettingsReply) {
+    option (google.api.http) = {
+      get: "/inner/api/app-sso-setting",
+    };
+  }
+
+  rpc InnerGetAppSSOLastUpdateTime(google.protobuf.Empty)
+      returns (google.protobuf.Timestamp) {
+    option (google.api.http) = {
+      get: "/inner/api/sso/app/last-update-time",
+    };
+  }
+
+  rpc InnerGetWorkspaceSSOLastUpdateTime(google.protobuf.Empty)
+      returns (google.protobuf.Timestamp) {
+    option (google.api.http) = {
+      get: "/inner/api/sso/workspace/last-update-time",
+    };
+  }
+}
+
+// SSO Configuration messages
+message SAMLConfig {
+  string idp_sso_url = 1;
+  string certificate = 2;
+}
+
+message OIDCConfig {
+  string issuer_url = 1;
+  string client_id = 2;
+  string client_secret = 3;
+  bool enable_pkce = 4;
+}
+
+message OAuth2Config {
+  string client_id = 1;
+  string client_secret = 2;
+  string auth_url = 3;
+  string token_url = 4;
+  string userinfo_url = 5;
+  string scopes = 6;
+  bool enable_pkce = 7;
+}
+
+message SSOIdPProvider {
+  string protocol = 1;
+  string provider = 2;
+  SAMLConfig saml_config = 3;
+  OIDCConfig oidc_config = 4;
+  OAuth2Config oauth2_config = 5;
+}
+
+message SSOSettings {
+  bool sso_enforced = 1;
+  int32 session_timeout = 2;
+  SSOIdPProvider sso_idp_provider = 3;
+}
+
+message AuthSettingsReq {
+  string sso_type = 1;
+  SSOSettings sso_settings = 2;
+}
+
+message AuthSettingsReply {
+  SSOSettings user_sso_settings = 1;
+  SSOSettings web_sso_settings = 2;
+  SSOSettings dashboard_sso_settings = 3;
+  string user_sso_saml_acs_url = 4;
+  string user_sso_oidc_callback_url = 5;
+  string user_sso_oauth2_callback_url = 6;
+  string web_sso_saml_acs_url = 7;
+  string web_sso_oidc_callback_url = 8;
+  string web_sso_oauth2_callback_url = 9;
+  string web_sso_members_saml_acs_url = 10;
+  string web_sso_members_oidc_callback_url = 11;
+  string web_sso_members_oauth2_callback_url = 12;
+  string dashboard_sso_saml_acs_url = 13;
+  string dashboard_sso_oidc_callback_url = 14;
+  string dashboard_sso_oauth2_callback_url = 15;
+}
+
+message LoginTypesReq {
+  bool enabled_email_code_login = 1;
+  bool enable_email_password_login = 2;
+  bool is_allow_register = 3;
+  bool is_allow_create_workspace = 4;
+}
+
+message LoginTypesReply {
+  bool enabled_email_code_login = 1;
+  bool enable_email_password_login = 2;
+  bool is_allow_register = 3;
+  bool is_allow_create_workspace = 4;
+}
+
+message SystemUserSettingReq {
+  bool is_allow_register = 1;
+  bool enable_email_password_login = 2;
+}
+
+message SystemUserSettingReply {
+  bool is_allow_register = 1;
+  bool enable_email_password_login = 2;
+}
+
+message AppSSOSettingGetReq {
+  string app_id = 1 [json_name = "appID"];
+}
+
+message AppSSOSettingsReq {
+  string app_id = 1;
+  bool enabled = 2;
+}
+
+message AppSSOSettingsReply {
+  string app_id = 1;
+  bool enabled = 2;
+}
+
+message SSOSettingsReq {
+  string appid = 1;
+  string app_code = 2;
+}
+
+message SSOSettingsReply {
+  bool enabled = 1;
+}
+
+message WorkspaceInfoReq {
+  string workspace_id = 1;
+}
+
+message WorkspaceInfoReply {
+  ResourceQuota WorkspaceMembers = 1;
+}
+
+// Dashboard SSO Login messages
+message DashboardSSOSAMLLoginReply {
+  string url = 1;
+}
+
+message DashboardSSOSAMLAcsReq {
+  string saml_response = 1;
+}
+
+message DashboardSSOSAMLAcsReply {
+  string redirect = 1;
+}
+
+message DashboardSSOOIDCCallbackReq {
+  string state = 1;
+  string code = 2;
+}
+
+message DashboardSSOOIDCLoginReply {
+  string url = 1;
+  string state = 2;
+}
+
+message DashboardSSOOIDCCallbackReply {
+  string redirect = 1;
+}
+
+message DashboardSSOOauth2LoginReply {
+  string url = 1;
+  string state = 2;
+}
+
+message DashboardSSOOauth2CallbackReq {
+  string state = 1;
+  string code = 2;
+}
+
+message DashboardSSOOauth2CallbackReply {
+  string redirect = 1;
+}
+
+// Info configuration messages
+message InfoConfigReply {
+  bool SSOEnforcedForSignin = 1;
+  string SSOEnforcedForSigninProtocol = 2;
+  bool SSOEnforcedForWeb = 3;
+  string SSOEnforcedForWebProtocol = 4;
+  bool EnableEmailCodeLogin = 5;
+  bool EnableEmailPasswordLogin = 6;
+  bool IsAllowRegister = 7;
+  bool IsAllowCreateWorkspace = 8;
+  LicenseStatus License = 9;
+  BrandingInfo Branding = 10;
+  WebAppAuthInfo WebAppAuth = 11;
+  PluginInstallationPermissionInfo PluginInstallationPermission = 12;
+}

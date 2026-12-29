@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package dify.enterprise.api.enterprise;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/enterprise/v1;v1";
+
+import "google/api/annotations.proto";
+
+// EnterpriseMCPToken issues short-lived, audience-scoped IdP-issued id_tokens
+// for downstream MCP services. Called server-to-server by the OSS Dify api/
+// during workflow execution to forward the calling user's identity to MCP
+// servers. Gated by the Enterprise-Api-Secret-Key middleware applied to the
+// InnerRouter.
+service EnterpriseMCPToken {
+  rpc IssueMCPToken(IssueMCPTokenReq) returns (IssueMCPTokenReply) {
+    option (google.api.http) = {
+      post: "/inner/api/mcp/issue-token"
+      body: "*"
+    };
+  }
+}
+
+message IssueMCPTokenReq {
+  // UUID of the SSO-authenticated user the token should represent.
+  string user_id = 1;
+  // UUID of the tenant context for the workflow execution.
+  string tenant_id = 2;
+  // Optional app_id for audit context.
+  string app_id = 3;
+  // RFC 8707 resource indicator. Becomes the `aud` claim of the issued
+  // id_token. Typically the MCP server's OIDC client_id.
+  string audience = 4;
+}
+
+message IssueMCPTokenReply {
+  // The IdP-issued id_token, ready to forward as `Authorization: Bearer ...`
+  // to the MCP server.
+  string token = 1;
+  // Unix seconds at which the token expires. Callers should not cache past
+  // this point.
+  int64 expires_at = 2;
+  // Typically "Bearer".
+  string token_type = 3;
+}

@@ -1,0 +1,49 @@
+name: App Runner Quality
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'server/hack/runtime/app-runner/**'
+      - 'server/hack/dockerfiles/app-runner/Dockerfile'
+      - '.github/workflows/app-runner-quality.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: depot-ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      UV_LOCKED: 'true'
+    defaults:
+      run:
+        working-directory: server/hack/runtime/app-runner
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.11.15'
+          enable-cache: true
+          cache-dependency-glob: server/hack/runtime/app-runner/uv.lock
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Run quality checks
+        run: make check
+
+      - name: Run tests
+        run: make test

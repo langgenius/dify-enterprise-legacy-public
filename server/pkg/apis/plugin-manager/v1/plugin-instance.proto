@@ -1,0 +1,291 @@
+syntax = "proto3";
+package dify.enterprise.api.plugin_manager;
+
+option go_package = "github.com/langgenius/dify-enterprise/pkg/apis/plugin-manager/v1;v1";
+
+import "google/api/annotations.proto";
+import "google/api/httpbody.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/struct.proto";
+import "validate/validate.proto";
+import "v1/plugin-manager-common.proto";
+
+service PluginInstance {
+  rpc GetPluginInstanceMetadata(PluginInstanceSimpleRequest)
+      returns (PluginInstanceMetadataReply) {
+    option (google.api.http) = {
+      get: "/v1/plugin-manager/plugin-instances/{id}/metadata"
+    };
+  }
+
+  rpc ListPluginInstances(ListPluginInstancesRequest)
+      returns (ListPluginInstancesReply) {
+    option (google.api.http) = {
+      get: "/v1/plugin-manager/plugin-instances"
+    };
+  }
+
+  // Get currently active plugin instance
+  rpc GetActivePluginInstance(GetActivePluginInstanceRequest)
+      returns (GetActivePluginInstanceReply) {
+    option (google.api.http) = {
+      get: "/v1/plugin-manager/plugin-instances/active"
+    };
+  }
+
+  rpc GetPluginInstanceConfig(PluginInstanceSimpleRequest)
+      returns (GetPluginInstanceConfigReply) {
+    option (google.api.http) = {
+      get: "/v1/plugin-manager/plugin-instances/{id}/configs"
+    };
+  }
+
+  rpc ListPluginInstancePods(PluginInstanceSimpleRequest)
+      returns (ListPluginInstancePodsReply) {
+    option (google.api.http) = {
+      get: "/v1/plugin-manager/plugin-instances/{id}/pods"
+    };
+  }
+
+  // Apply all changes and restart the plugin instance
+  rpc RestartPluginInstance(PluginInstanceSimpleRequest)
+      returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/v1/plugin-manager/plugin-instances/{id}/restart",
+      body: "*"
+    };
+  }
+
+  // Update plugin instance resource config without applying any changes
+  rpc UpdatePluginInstanceResourceConfig(
+      UpdatePluginInstanceResourceConfigRequest)
+      returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/v1/plugin-manager/plugin-instances/{id}/resource-config",
+      body: "*"
+    };
+  }
+
+  // Scale out a plugin instance without applying any changes
+  rpc ScalePluginInstance(PluginInstanceScaleRequest)
+      returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/v1/plugin-manager/plugin-instances/{id}/scale",
+      body: "*"
+    };
+  }
+
+  // Save env for a plugin instance. This is an idempotent operation.
+  // If it already exists, it will be updated
+  // Otherwise, it will be created
+  rpc SavePluginInstanceEnv(PluginInstanceEnvRequest)
+      returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      put: "/v1/plugin-manager/plugin-instances/{id}/env",
+      body: "*"
+    };
+  }
+
+  // Delete a env given its name
+  rpc DeletePluginInstanceEnv(DeletePluginInstanceEnvRequest)
+      returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      delete: "/v1/plugin-manager/plugin-instances/{id}/env",
+    };
+  }
+
+  // Abort all env config changes made that are not applied
+  rpc AbortPluginInstanceEnvConfig(PluginInstanceSimpleRequest)
+      returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/v1/plugin-manager/plugin-instances/{id}/env/abort",
+    };
+  }
+
+  // Abort all resource config changes made that are not applied
+  rpc AbortPluginInstanceResourceConfig(PluginInstanceSimpleRequest)
+      returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/v1/plugin-manager/plugin-instances/{id}/resource-config/abort",
+    };
+  }
+
+  // Reinstall a plugin, a new instance will be created and set to active
+  // automatically
+  rpc ReinstallPlugin(dify.enterprise.api.plugin_manager.PluginSimpleRequest)
+      returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/v1/plugin-manager/plugins/reinstall",
+      body: "*"
+    };
+  }
+
+  // Rollback a plugin to a given instance id
+  // the target instance will be the active instance on success
+  rpc RollbackPlugin(PluginRollbackRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/v1/plugin-manager/plugins/rollback",
+      body: "*"
+    };
+  }
+
+  // List global environment variables
+  // Global environment variables are applied to plugin instances when they are
+  // installed
+  rpc ListGlobalEnv(google.protobuf.Empty) returns (Env) {
+    option (google.api.http) = {
+      get: "/v1/plugin-manager/plugin-instances/global-env"
+    };
+  }
+
+  // Create or update a global environment variable
+  // If the environment variable already exists, it will be updated
+  // Otherwise, it will be created
+  rpc CreateOrUpdateGlobalEnv(PluginInstanceEnvRequest)
+      returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/v1/plugin-manager/plugin-instances/global-env",
+      body: "*"
+    };
+  }
+
+  rpc DeleteGlobalEnv(DeleteGlobalEnvRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      delete: "/v1/plugin-manager/plugin-instances/global-env",
+    };
+  }
+
+  rpc DeletePluginInstance(PluginInstanceSimpleRequest)
+      returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      delete: "/v1/plugin-manager/plugin-instances/{id}",
+    };
+  }
+
+  rpc GetPluginInstanceRequests(google.protobuf.Empty)
+      returns (GetPluginInstanceRequestsReply) {
+    option (google.api.http) = {
+      get: "/v1/plugin-manager/plugin-instances/requests",
+    };
+  }
+}
+
+message GetPluginInstanceRequestsReply {
+  // cpu vcores
+  float cpu_request = 1;
+  // memory in bytes
+  int64 memory_request = 2;
+}
+
+message PluginInstanceMetadataReply {
+  string id = 1;
+  string plugin_unique_identifier = 2;
+  dify.enterprise.api.plugin_manager.PluginInstanceStatus status = 3;
+  google.protobuf.Timestamp created_at = 4;
+  string plugin_id = 5;
+  string version = 6;
+}
+
+message DeleteGlobalEnvRequest {
+  string name = 1;
+}
+
+message ListPluginInstancesRequest {
+  string plugin_unique_identifier = 1;
+}
+
+message ListPluginInstancesReply {
+  repeated dify.enterprise.api.plugin_manager.PluginInstanceItem data = 1;
+}
+
+message GetActivePluginInstanceReply {
+  string id = 1;
+  string plugin_unique_identifier = 2;
+  dify.enterprise.api.plugin_manager.PluginInstanceStatus status = 3;
+  google.protobuf.Timestamp created_at = 4;
+}
+
+message GetActivePluginInstanceRequest {
+  string plugin_unique_identifier = 1;
+}
+
+message PluginInstanceSimpleRequest {
+  string id = 1;
+}
+
+message UpdatePluginInstanceResourceConfigRequest {
+  string id = 1;
+  // cpu is a float number in most cases. unit can also be accepted, such like
+  // 100m, which is equivalent to 0.1
+  string cpu_limit = 2;
+  // memory must be a string with proper unit, e.g. 1024Mi
+  // if unit is not provided, it will be treated as bytes
+  string memory_limit = 3;
+}
+
+message GetPluginInstanceConfigReply {
+  ResourceConfig resource_config = 1;
+  Env env = 2;
+  int32 replicas = 3;
+  bool dirty = 4;
+}
+
+message PluginInstancePodItem {
+  string id = 1;
+  string namespace = 2;
+  string name = 3;
+  PodStatus status = 4;
+  google.protobuf.Timestamp created_at = 5;
+  double cpu_usage_percentage = 6;
+  double memory_usage_percentage = 7;
+  double network_tx = 8;
+  double network_rx = 9;
+}
+
+enum PodStatus {
+  POD_STATUS_UNKNOWN = 0;
+  POD_STATUS_PENDING = 1;
+  POD_STATUS_RUNNING = 2;
+  POD_STATUS_SUCCEEDED = 3;
+  POD_STATUS_FAILED = 4;
+}
+
+message ResourceConfig {
+  double cpu_limit = 1;
+  double memory_limit = 2;
+}
+message EnvItem {
+  string name = 1;
+  string value = 2;
+}
+message Env {
+  repeated EnvItem items = 1;
+}
+message ListPluginInstancePodsReply {
+  repeated PluginInstancePodItem runners = 1;
+  repeated PluginInstancePodItem builders = 2;
+  // desired replicas of plugin instance
+  // number of pod can exceed this value, for example, while scaling out or
+  // rolling restart
+  int32 replicas = 3;
+}
+
+message PluginInstanceScaleRequest {
+  string id = 1;
+  int32 replicas = 2;
+}
+
+message PluginInstanceEnvRequest {
+  string id = 1;
+  EnvItem env = 2;
+}
+
+message DeletePluginInstanceEnvRequest {
+  string id = 1;
+  string name = 2;
+}
+
+message PluginRollbackRequest {
+  string instance_id = 1;
+}
