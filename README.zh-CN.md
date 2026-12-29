@@ -1,8 +1,8 @@
-# Dify Enterprise Legacy
+# Dify Enterprise
 
 [English](README.md) · **简体中文**
 
-本仓库包含旧版 Dify 企业服务和管理前端，供客户、合作伙伴和社区自行排障、修改和维护。
+本仓库包含 Dify 企业版服务和管理前端，供客户、合作伙伴和社区自行排障、修改和维护。
 
 ## 许可与用途限制
 
@@ -55,4 +55,4 @@ brew install clang-format
 
 ## 相关仓库
 
-[权限服务](https://github.com/langgenius/dify-rbac-legacy-public) · [Docker Compose](https://github.com/langgenius/dify-enterprise-legacy-docker-compose-public) · [Helm](https://github.com/langgenius/dify-enterprise-legacy-helm-public)
+[权限服务](https://github.com/langgenius/dify-rbac-public) · [Docker Compose](https://github.com/langgenius/dify-enterprise-docker-compose-public) · [Helm](https://github.com/langgenius/dify-enterprise-helm-public)

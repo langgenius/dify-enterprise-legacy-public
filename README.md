@@ -1,8 +1,8 @@
-# Dify Enterprise Legacy
+# Dify Enterprise
 
 **English** · [简体中文](README.zh-CN.md)
 
-This repository contains the enterprise services and administration UI for the previous generation of Dify Enterprise. Customers and partners can inspect the code, diagnose issues and maintain their own deployments.
+This repository contains the enterprise services and administration UI for Dify Enterprise. Customers and partners can inspect the code, diagnose issues and maintain their own deployments.
 
 ## License and permitted uses
 
@@ -55,4 +55,4 @@ brew install clang-format
 
 ## Related repositories
 
-[RBAC](https://github.com/langgenius/dify-rbac-legacy-public) · [Docker Compose](https://github.com/langgenius/dify-enterprise-legacy-docker-compose-public) · [Helm](https://github.com/langgenius/dify-enterprise-legacy-helm-public)
+[RBAC](https://github.com/langgenius/dify-rbac-public) · [Docker Compose](https://github.com/langgenius/dify-enterprise-docker-compose-public) · [Helm](https://github.com/langgenius/dify-enterprise-helm-public)
